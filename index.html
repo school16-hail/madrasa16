@@ -211,7 +211,7 @@ const IC={stu:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.
 const TILES=[{k:'stu',t:'شؤون الطالبات',d:'حصر الغياب، الاستئذان، التأخر، الأعذار، التقارير'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'elearn',t:'التعليم الإلكتروني',d:'سجل أعمال منصة مدرستي والبيانات الشهرية والفصلية'},{k:'env',t:'البيئة المدرسية'}];
 function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.filter(c=>D.status[c]),ab=rec.reduce((s,c)=>s+D.status[c].count,0);
  const showSoon=m.admin||m.role==='مديرة المدرسة';
- const tiles=TILES.filter(t=>t.k==='stu'?hasStu():t.k==='elearn'?(m.el||showSoon):showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el);
+ const tiles=TILES.filter(t=>t.k==='stu'?hasStu():t.k==='elearn'?!!m.el:showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el);
   const sub=t.k==='elearn'?'':live?(vis.length?`${rec.length} من ${vis.length} فصول مرصودة · ${ab} غائبة`:`${D.leave.length} استئذان · ${D.late.length} تأخر اليوم`):'';
   return`<button class="tile ${live?'':'soon'}" ${live?`data-act="tab" data-t="${t.k==='stu'?'today':'el'}"`:'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg><b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
  const hr=new Date().getHours(),greet=hr<12?'صباح الخير':'مساء الخير';
