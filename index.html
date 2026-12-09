@@ -126,6 +126,17 @@ nav button{color:#D3E6E0}
 .login button{height:54px;font-size:17px}
 body.out .top{display:none}
 @media (prefers-color-scheme:dark){:root{--bg:#10201C;--card:#172B26;--line:#26403A;--navy:#0E5A4C}.tile.soon span{background:#26403A;color:#c9d6d1}.login .lg img{background:#fff}}
+
+.elg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.elc{background:#FBFAF7;color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:15px;min-height:44px;border-radius:12px;padding:0 12px}
+.elc.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.chkl{display:flex;gap:8px;align-items:center;color:var(--ink)}.chkl input{width:20px;min-height:20px;margin:0}
+.elh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;line-height:1.8;border-bottom:3px solid #C9A227;padding-bottom:8px}.elh img{width:120px}
+.elt{font-size:12px}.elt th{font-size:12px;padding:6px 3px}.elx{height:26px;padding:2px 3px!important;vertical-align:middle}.elx small{display:block;font-size:10px;line-height:1.3;color:#14203a}
+.ck{font-size:15px;color:#1F3864}.eld{font-size:12px;white-space:nowrap}.eld small{font-size:10px;color:#5b667c}.elw{font-size:12px;width:70px}.elw small{font-size:10px;font-weight:400}
+.sp.el .hb{grid-template-columns:11em 1fr 3em}
+@media(max-width:600px){.elh{font-size:10px}.elh img{width:70px}.elt th{font-size:9px;padding:3px 1px}.elx small{font-size:8px}}
+@media print{.sp.el{border:0;padding:0}.elt tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -185,22 +196,24 @@ function logout(){try{localStorage.removeItem('m16')}catch(e){}S.me=null;loginVi
 /* ---------- shell ---------- */
 function hasStu(){const m=me();return m.all||m.classes.length||m.leave||m.late||m.exc}
 function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);t.push(['rep','التقارير']);return t}
-function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&!tabs().some(x=>x[0]===S.tab))S.tab='home';
- $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="tab" data-t="home">→ الرئيسية</button>`+tabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
+const EL_TABS=[['el','سجل اليوم'],['elrep','البيانات والتقارير']];
+const secTabs=()=>S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):tabs();
+function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
+ $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="tab" data-t="home">→ الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
- const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic}[S.tab];if(S.tab==='exc')loadExc();
+ const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic}[S.tab];if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();
  $('#view').innerHTML=(st?st():'')+'<div id="dyn"></div>';refresh()}
-function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn}[S.tab])()}
+function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn}[S.tab])()}
 async function loadDay(date){try{S.day=await run('getDay',S.u,S.p,date||S.date);S.date=S.day.date;refresh()}catch(e){toast(emsg(e))}}
 
 /* ---------- home ---------- */
 const IC={stu:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>',guide:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 4l2-2M19 8h2"/>',health:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',elearn:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l2 2 4-4"/>',env:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12l2 2 4-4"/>'};
-const TILES=[{k:'stu',t:'شؤون الطالبات',d:'حصر الغياب، الاستئذان، التأخر، الأعذار، التقارير'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'elearn',t:'التعليم الإلكتروني'},{k:'env',t:'البيئة المدرسية'}];
+const TILES=[{k:'stu',t:'شؤون الطالبات',d:'حصر الغياب، الاستئذان، التأخر، الأعذار، التقارير'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'elearn',t:'التعليم الإلكتروني',d:'سجل أعمال منصة مدرستي والبيانات الشهرية والفصلية'},{k:'env',t:'البيئة المدرسية'}];
 function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.filter(c=>D.status[c]),ab=rec.reduce((s,c)=>s+D.status[c].count,0);
  const showSoon=m.admin||m.role==='مديرة المدرسة';
- const tiles=TILES.filter(t=>t.k==='stu'?hasStu():showSoon).map(t=>{const live=t.k==='stu';
-  const sub=live?(vis.length?`${rec.length} من ${vis.length} فصول مرصودة · ${ab} غائبة`:`${D.leave.length} استئذان · ${D.late.length} تأخر اليوم`):'';
-  return`<button class="tile ${live?'':'soon'}" ${live?'data-act="tab" data-t="today"':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg><b>${t.t}</b><span>${live?esc(t.d):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
+ const tiles=TILES.filter(t=>t.k==='stu'?hasStu():t.k==='elearn'?(m.el||showSoon):showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el);
+  const sub=t.k==='elearn'?'':live?(vis.length?`${rec.length} من ${vis.length} فصول مرصودة · ${ab} غائبة`:`${D.leave.length} استئذان · ${D.late.length} تأخر اليوم`):'';
+  return`<button class="tile ${live?'':'soon'}" ${live?`data-act="tab" data-t="${t.k==='stu'?'today':'el'}"`:'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg><b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
  const hr=new Date().getHours(),greet=hr<12?'صباح الخير':'مساء الخير';
  const nums=[];if(vis.length){nums.push([`${rec.length}/${vis.length}`,'فصول مرصودة']);nums.push([ab,'غائبة اليوم'])}
  if(D.excPending!=null)nums.push([D.excPending,'بانتظار العذر']);if(m.all||m.leave)nums.push([D.leave.length,'استئذان اليوم']);if(m.all||m.late)nums.push([D.late.length,'تأخر اليوم']);
@@ -381,8 +394,59 @@ function repExc(R){const rs=R.rows.filter(x=>!R.cls||x[2]===R.cls),cl=R.cls?[R.c
  ${cl.length>1?`<h3>الأعذار حسب الفصل</h3>${hbars(cl.map(c=>({k:c,v:rs.filter(x=>x[2]===c).length})))}`:''}
  <h3>سجل الأعذار</h3>${tbl(['تاريخ الاستلام','الطالبة','الفصل','أيام الغياب','النوع','استلمته'],[...rs].sort((a,b)=>b[0].localeCompare(a[0])).map(x=>`<tr><td>${hd(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(String(x[3]).split('،').map(d=>hd(d.trim())).join('، '))}</td><td>${esc(x[4])}</td><td>${esc(x[6])}</td></tr>`))}`+sig(R)}
 
+/* ---------- التعليم الإلكتروني ---------- */
+const ELM=['متابعة تحضير المعلمات','رفع بلاغ','ربط طلاب بالفصول','إعلان','تعديل توقيت','تحديث بيانات','طباعة تقارير','خدمات متفرقة'];
+const ELY=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','ربط طلاب بالفصول','تعديل الجدول','تحديث بيانات','طباعة تقارير','خدمات متفرقة'];
+const ELALL=[...ELM,'إسناد المواد للمعلمات','ربط المعلمات بالفصول','تعديل الجدول'];
+const WORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون'];
+const GD=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const gd=s=>{try{return GD.format(pd(s))}catch(e){return s}};
+const both=s=>gd(s)+'م · '+hd(s);
+const monthRange=ds=>{const d=pd(ds);const f=new Date(d.getFullYear(),d.getMonth(),1),t=new Date(d.getFullYear(),d.getMonth()+1,0);return{from:ymd(f),to:ymd(t)}};
+async function loadEl(){S.elDate=S.elDate||today();const r=monthRange(S.elDate);try{S.elD=await run('elList',S.u,S.p,r.from,r.to);refresh()}catch(e){toast(emsg(e))}}
+function elStatic(){return`<h2>سجل أعمال منصة مدرستي</h2><div class="row" style="margin-bottom:6px"><label style="max-width:220px">اليوم<input type="date" id="eldate" value="${S.elDate||today()}" max="${today()}"></label></div>`}
+function elDyn(){const D=S.elD;if(!D)return'<p class="note">جاري التحميل…</p>';const day=S.elDate||today();const list=D.rows.filter(x=>x.d===day);
+ const chip=t=>`<button class="elc ${S.elT===t?'on':''}" data-act="elpick" data-t="${esc(t)}">${esc(t)}${list.some(x=>x.t===t)?' ✓':''}</button>`;
+ let h=`<p class="note">${esc(both(day))}</p><div class="card"><b>وش سويتي؟</b><div class="elg">${ELM.map(chip).join('')}</div><span class="note">أعمال الربط والإسناد</span><div class="elg">${['إسناد المواد للمعلمات','ربط المعلمات بالفصول','تعديل الجدول'].map(chip).join('')}</div>
+ <label style="margin-top:10px">ملاحظة (اختياري)<input id="elnote" placeholder="مثل: إعلان تعديل الجدول، تفعيل ١٠٠٪"></label><button style="margin-top:12px;width:100%" data-act="eladd" ${S.elT?'':'disabled'}>${S.elT?'تسجيل: '+esc(S.elT):'اختاري العمل أول'}</button></div>`;
+ h+=`<h3>المسجّل في هذا اليوم (${list.length})</h3>`+(list.length?list.map(x=>`<div class="xrow"><div><b>${esc(x.t)}</b>${x.n?`<div class="note">${esc(x.n)}</div>`:''}</div><button class="ghost" data-act="eldel" data-id="${esc(x.id)}">${S.sure==='e'+x.id?'متأكدة؟':'حذف'}</button></div>`).join(''):'<p class="note">ما سجلتي شي لهذا اليوم.</p>');
+ const md=new Set(D.rows.map(x=>x.d)).size;h+=`<p class="note" style="margin-top:14px">هذا الشهر: ${D.rows.length} عمل مسجّل في ${md} يوم.</p>`;return h}
+async function elAddRec(b){const t=S.elT;if(!t)return;b.disabled=true;const r=monthRange(S.elDate||today());
+ try{S.elD=await run('elAdd',S.u,S.p,S.elDate||today(),t,($('#elnote')||{}).value||'',r.from,r.to);S.elT=null;toast('تم التسجيل ✓');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
+function gMonths(){const out=[];const d=new Date();for(let i=0;i<12;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(ymd(x))}return out}
+function elRepStatic(){const ms=gMonths();
+ return`<h2 class="noprint">البيانات والتقارير</h2><div class="card noprint"><div class="rcard">
+ <label>نوع التقرير<select id="elty"><option value="m">بيان الأعمال المنفذة (شهري)</option><option value="y">بيان ربط المعلمات والطالبات بالفصول (فصلي)</option><option value="a">تقرير إنجاز للملف (أرقام فقط)</option></select></label>
+ <label id="elmow">الشهر<select id="elmo">${ms.map(m=>{const d=pd(m);return`<option value="${m}">شهر ${d.getMonth()+1} / ${d.getFullYear()}م</option>`}).join('')}</select></label>
+ <label id="elsemw" style="display:none">الفصل الدراسي<select id="elsem"><option>الأول</option><option>الثاني</option></select></label>
+ <label id="elfw" style="display:none">من<input type="date" id="elf"></label><label id="eltw" style="display:none">إلى<input type="date" id="elt" value="${today()}"></label>
+ <label id="elnw" class="chkl"><input type="checkbox" id="elnotes" checked> إظهار الملاحظات</label>
+ <button data-act="elrep">عرض التقرير</button></div></div>`}
+function elRepUI(){const v=$('#elty').value;$('#elmow').style.display=v==='m'?'':'none';$('#elsemw').style.display=v==='y'?'':'none';$('#elfw').style.display=$('#eltw').style.display=v==='m'?'none':'';$('#elnw').style.display=v==='a'?'none':''}
+async function elRunRep(){const v=$('#elty').value;let from,to;if(v==='m'){const r=monthRange($('#elmo').value);from=r.from;to=r.to}else{from=$('#elf').value;to=$('#elt').value}
+ if(!from||!to||from>to)return toast('تأكدي من تاريخ البداية والنهاية');
+ try{const R=await run('elList',S.u,S.p,from,to);R.kind=v;R.notes=$('#elnotes').checked;R.sem=$('#elsem').value;S.elR=R;refresh()}catch(e){toast(emsg(e))}}
+function elHead(title,sub){return`<div class="elh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>الإدارة العامة للتعليم بحائل<br>الإدارة المدرسية<br>الابتدائية السادسة عشر للطفولة المبكرة</div><img src="${MOE}" alt="وزارة التعليم"></div><div class="spt">${title}</div>${sub?`<div class="spd">${sub}</div>`:''}`}
+const elSig=R=>`<div class="sps"><div><b>مسؤولة المنصة:</b> ${esc(R.by)}<br>التوقيع: ..............................</div><div><b>المدير المباشر:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ..............................</div></div>`;
+function cell(R,ds,t){const L=R.rows.filter(x=>x.d===ds&&x.t===t);if(!L.length)return'<td class="elx"></td>';const n=R.notes?L.map(x=>x.n).filter(Boolean):[];return`<td class="elx"><span class="ck">☑</span>${n.length?`<small>${esc(n.join('، '))}</small>`:''}</td>`}
+function elMonth(R){const d=pd(R.from),last=pd(R.to).getDate();let hm='';try{const a=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long'}).format(pd(R.from)),b=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long',year:'numeric'}).format(pd(R.to));hm=a===b.split(' ')[0]?b:a+' – '+b}catch(e){}
+ const rows=[];for(let i=1;i<=last;i++){const ds=ymd(new Date(d.getFullYear(),d.getMonth(),i));rows.push(`<tr><th class="sl">${i}</th>${ELM.map(t=>cell(R,ds,t)).join('')}</tr>`)}
+ return`<div class="sp el">${elHead(`بيان للأعمال المنفذة على منصة مدرستي لشهر ( ${d.getMonth()+1} ) للعام ${d.getFullYear()}م`,hm?'الموافق: '+esc(hm):'')}<table class="stt elt"><thead><tr><th>م</th>${ELM.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${elSig(R)}</div>`}
+function elYear(R){let y='';try{y=HY.format(pd(R.from))}catch(e){}const g=pd(R.from).getFullYear();
+ const s0=pd(R.from);s0.setDate(s0.getDate()-s0.getDay());const end=pd(R.to);const rows=[];let w=0;
+ for(let ws=new Date(s0);ws<=end;ws.setDate(ws.getDate()+7)){const days=[];for(let i=0;i<5;i++){const x=new Date(ws);x.setDate(ws.getDate()+i);days.push(ymd(x))}
+  days.forEach((ds,i)=>rows.push(`<tr>${i===0?`<th class="sl elw" rowspan="5">الأسبوع ${WORD[w]||w+1}<br><small>${esc(gd(days[0]))} – ${esc(gd(days[4]))}</small></th>`:''}<td class="eld">${DAYS[i]}<br><small>${esc(hdm(ds))}</small></td>${ELY.map(t=>cell(R,ds,t)).join('')}</tr>`));w++}
+ return`<div class="sp el">${elHead(`بيان سنوي لربط المعلمات والطالبات بالفصول في منصة مدرستي – الفصل الدراسي ${esc(R.sem)} للعام ${esc(y)} / ${g}م`,'من '+esc(both(R.from))+' إلى '+esc(both(R.to)))}<table class="stt elt"><thead><tr><th>الأسبوع</th><th>اليوم</th>${ELY.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${elSig(R)}</div>`}
+function elAch(R){const C={};ELALL.forEach(t=>C[t]=0);R.rows.forEach(x=>{if(C[x.t]!=null)C[x.t]++});const days=new Set(R.rows.map(x=>x.d)).size;const used=ELALL.filter(t=>C[t]);
+ return`<div class="sp el">${elHead('تقرير إنجاز أعمال منصة مدرستي','من '+esc(both(R.from))+' إلى '+esc(both(R.to)))}
+ <div class="kp" style="margin-top:12px"><div><b>${R.rows.length}</b><span>إجمالي الأعمال المنفذة</span></div><div><b>${days}</b><span>يوم عمل على المنصة</span></div><div><b>${C['تحديث بيانات']}</b><span>تحديث بيانات ودعم فني</span></div><div><b>${C['متابعة تحضير المعلمات']}</b><span>يوم متابعة تحضير</span></div></div>
+ <table class="stt"><thead><tr><th>م</th><th>العمل</th><th>العدد</th></tr></thead><tbody>${ELALL.map((t,i)=>`<tr><td>${i+1}</td><th class="sl">${t}</th><td>${C[t]}</td></tr>`).join('')}<tr class="tot"><th colspan="2">الإجمالي</th><td>${R.rows.length}</td></tr></tbody></table>
+ ${used.length?`<h3 style="color:#1F3864">توزيع الأعمال</h3>${hbars(used.map(t=>({k:t,v:C[t]})))}`:''}${elSig(R)}</div>`}
+function elRepDyn(){const R=S.elR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري نوع التقرير والفترة، واضغطي «عرض التقرير».</p>';
+ return`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${({m:elMonth,y:elYear,a:elAch})[R.kind](R)}</div>`}
+
 /* ---------- events ---------- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel')S.sure=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel')S.sure=null;
  switch(a){
  case'login':doLogin($('#lu').value.trim(),$('#lp').value.trim());break;
  case'logout':logout();break;
@@ -410,9 +474,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   b.disabled=true;try{S.exc=await run('receiveExc',S.u,S.p,{name:n,cls:cl,dates,type:$('#xt').value,note:$('#xn').value.trim()});S.xopen=null;toast('تم استلام عذر '+n);refresh()}catch(err){b.disabled=false;toast(emsg(err))}break}
  case'xnoor':try{S.exc=await run('setExcNoor',S.u,S.p,b.dataset.id,b.dataset.v==='1');refresh()}catch(err){toast(emsg(err))}break;
  case'xdel':{const k='x'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.exc=await run('delExc',S.u,S.p,b.dataset.id);toast('تم حذف العذر ورجع الغياب بدون عذر');refresh()}catch(err){toast(emsg(err))}break}
+ case'elpick':S.elT=b.dataset.t;refresh();break;
+ case'eladd':elAddRec(b);break;
+ case'eldel':{const k='e'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.elD=await run('elDel',S.u,S.p,b.dataset.id,S.elD.from,S.elD.to);toast('تم الحذف');refresh()}catch(err){toast(emsg(err))}break}
+ case'elrep':elRunRep();break;
  case'print':try{window.print()}catch(err){toast('الطباعة ما اشتغلت من هنا، جربي من الكمبيوتر')}break;
  }});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='eldate'&&t.value){S.elDate=t.value;loadEl()}if(t.id==='elty'){elRepUI();S.elR=null;refresh()}if(t.id==='elmo'||t.id==='elf'||t.id==='elt'||t.id==='elsem'||t.id==='elnotes'){S.elR=null;refresh()}if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
 let xqt;document.addEventListener('input',e=>{if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lu'))doLogin($('#lu').value.trim(),$('#lp').value.trim())});
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
