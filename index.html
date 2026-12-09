@@ -144,6 +144,19 @@ body.out .top{display:none}
 .sp.el .hb{grid-template-columns:11em 1fr 3em}
 @media(max-width:600px){.elh{font-size:10px}.elh img{width:70px}.elt th{font-size:9px;padding:3px 1px}.elx small{font-size:8px}}
 @media print{.sp.el{border:0;padding:0}.elt tr{break-inside:avoid}}
+
+/* البيان الشهري: صفحة وحدة عند الطباعة */
+@media print{
+.sp.elm{padding:0!important;border:0!important;font-size:10px}
+.sp.elm .elh{font-size:9px;line-height:1.35;padding-bottom:3px;border-bottom-width:2px}.sp.elm .elh img{width:62px}
+.sp.elm .elti{font-size:16px;margin:4px 0 0}.sp.elm .spd{font-size:9px;margin:0 0 4px}
+.sp.elm .elt{font-size:10px}.sp.elm .elt th{font-size:10px;padding:2px 1px;line-height:1.2}
+.sp.elm .elt td,.sp.elm .elt tbody th{padding:0 2px!important;height:26px;line-height:1.15}
+.sp.elm .ck{font-size:12px}.sp.elm .elx small{font-size:8.5px;line-height:1.1;display:inline;margin-inline-start:3px}
+.sp.elm .sps{margin-top:6px;gap:10px}.sp.elm .sps div{padding:4px 10px;font-size:10px;line-height:1.6}
+.sp.elm .elt tr{break-inside:avoid}
+}
+.elmt{table-layout:fixed}.elmt th{white-space:normal;word-break:break-word}
 </style>
 </head>
 <body>
@@ -408,6 +421,7 @@ const EL_DAILY=['متابعة تحضير المعلمات','ربط طلاب با
 const EL_SUP=['تعديل كلمة مرور','إرسال بريد إلكتروني','تعديل بريد إلكتروني','رفع بلاغ','إرسال رابط المنصة','إرسال دليل أو شرح'];
 const EL_YEAR=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي'];
 const ELM=['متابعة تحضير المعلمات','ربط طلاب بالفصول','إعلان','تعديل وقت الجدول الدراسي',SUP,'طباعة تقارير','خدمات متفرقة'];
+const ELMW={'متابعة تحضير المعلمات':10,'ربط طلاب بالفصول':10,'إعلان':26,'تعديل وقت الجدول الدراسي':9,'دعم فني':15,'طباعة تقارير':11,'خدمات متفرقة':14};
 const ELY=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','ربط طلاب بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي',SUP,'طباعة تقارير','خدمات متفرقة'];
 const ELALL=[...EL_DAILY,SUP,...EL_YEAR];
 const HDR={'تعديل وقت الجدول الدراسي':'تعديل توقيت'};
@@ -466,7 +480,7 @@ function cell(R,ds,t){const L=R.rows.filter(x=>x.d===ds&&x.t===t);if(!L.length)r
 const th=t=>`<th>${esc(HDR[t]||t)}</th>`;
 function elMonth(R){const d=pd(R.from),last=pd(R.to).getDate();let hm='';try{const a=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long'}).format(pd(R.from)),b=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long',year:'numeric'}).format(pd(R.to));hm=b.indexOf(a)===0?b:a+' – '+b}catch(e){}
  const rows=[];for(let i=1;i<=last;i++){const ds=ymd(new Date(d.getFullYear(),d.getMonth(),i));rows.push(`<tr><th class="sl">${i}</th>${ELM.map(t=>cell(R,ds,t)).join('')}</tr>`)}
- return`<div class="sp el">${elHead(`بيان للأعمال المنفذة على منصة مدرستي لشهر ( ${d.getMonth()+1} ) للعام ${d.getFullYear()}م`,hm?'الموافق: '+esc(hm):'')}<table class="stt elt"><thead><tr><th>م</th>${ELM.map(th).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${elSig(R)}</div>`}
+ return`<style>@media print{@page{size:A4 portrait;margin:5mm}}</style><div class="sp el elm">${elHead(`بيان للأعمال المنفذة على منصة مدرستي لشهر ( ${d.getMonth()+1} ) للعام ${d.getFullYear()}م`,hm?'الموافق: '+esc(hm):'')}<table class="stt elt elmt"><colgroup><col style="width:5%">${ELM.map(t=>`<col style="width:${ELMW[t]}%">`).join('')}</colgroup><thead><tr><th>م</th>${ELM.map(th).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${elSig(R)}</div>`}
 function elYear(R){let y='';try{y=HY.format(pd(R.from))}catch(e){}const g=pd(R.from).getFullYear();
  const s0=pd(R.from);s0.setDate(s0.getDate()-s0.getDay());const end=pd(R.to);const rows=[];let w=0;
  for(let ws=new Date(s0);ws<=end;ws.setDate(ws.getDate()+7)){const days=[];for(let i=0;i<5;i++){const x=new Date(ws);x.setDate(ws.getDate()+i);days.push(ymd(x))}
