@@ -200,7 +200,7 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .hrbs{display:flex;flex-direction:column;gap:3px;align-items:flex-end}.hrb.m{background:#EDE6F7;color:#5B3A99}
 .hrpm{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.hrpm>b{font-size:14px}.hrds{font-size:10px;text-align:right!important;white-space:normal!important;line-height:1.5}
 .pubc{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;min-height:56px;padding:8px 12px;margin-bottom:8px;text-align:start;font-weight:500}.pubc span:first-child{display:flex;flex-direction:column}.pubc small{color:var(--mut);font-size:12px}
-body.pdfmode .rep .sp{width:760px;max-width:760px;border:0;padding:0}body.pdfmode .hrgt .hrc{letter-spacing:0}
+
 @media screen{.rep{overflow-x:auto}}
 </style>
 </head>
@@ -656,7 +656,7 @@ function hrMid(R){const G={};R.recs.filter(r=>r.m&&r.k==='mid').sort((a,b)=>a.d<
  <p class="hrleg" style="display:block">لا يشمل التأخير في بداية الدوام.</p>${hrSig(R)}</div>`}
 function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري التقرير والشهر، واضغطي «عرض».</p>';
  const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات',true),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
- return`<div class="row noprint" style="margin-top:16px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button>${['qa','ql'].includes(R.kind)?'':`<button class="ghost" data-act="pubopen">إرسال للمديرة والوكيلة في التطبيق</button>`}</div>
+ return`<div class="row noprint" style="margin-top:16px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button>${['qa','ql'].includes(R.kind)?'':`<button class="ghost" data-act="pubopen">إرسال للمديرة والوكيلة في التطبيق</button>`}</div>${S.pdfTip?pdfTipBox():''}
  ${S.pubOpen?`<div class="card noprint upt"><b>لمن يظهر التقرير في التطبيق؟</b><label class="chkl"><input type="checkbox" id="pubP" checked> مديرة المدرسة</label><label class="chkl"><input type="checkbox" id="pubV" checked> وكيلة الشؤون الطلابية</label><div class="row" style="margin-top:6px"><button data-act="pubsend">إرسال</button><button class="ghost" data-act="pubopen">إلغاء</button></div></div>`:''}
  <div class="rep" style="padding:0;background:transparent">${body}</div>${pubSentList()}`}
 
@@ -690,18 +690,12 @@ function pubHome(){const m=me();if(m.admin)return'';if(S.pubs===undefined){S.pub
 function pubStatic(){return'<h2 class="noprint">تقرير</h2>'}
 async function loadPub(){try{S.pubR=null;const R=await run('pubGet',S.u,S.p,S.pubId);S.pubR=R;try{const z=JSON.parse(localStorage.getItem('m16seen')||'{}');z[S.pubId]=1;localStorage.setItem('m16seen',JSON.stringify(z))}catch(e){}refresh()}catch(e){toast(emsg(e))}}
 function pubDyn(){const R=S.pubR;if(!R)return'<p class="note">جاري التحميل…</p>';
- return`<div class="row noprint" style="margin-top:10px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button></div><div class="rep" style="padding:0;background:transparent">${repBody(R)}</div>`}
+ return`<div class="row noprint" style="margin-top:10px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button></div>${S.pdfTip?pdfTipBox():''}<div class="rep" style="padding:0;background:transparent">${repBody(R)}</div>`}
 function pubSentList(){const L=S.pubSent;if(!L||!L.length)return'';return`<div class="card noprint" style="margin-top:16px"><b>التقارير المرسلة في التطبيق</b>${L.map(x=>`<div class="upr"><span>${esc(x.title)} · <small>${esc(x.to)}</small></span><button class="ghost" data-act="pubdel" data-id="${esc(x.id)}">${S.sure==='p'+x.id?'متأكدة؟':'حذف'}</button></div>`).join('')}</div>`}
 async function pubSend(){const R=S.hrR,to=[];if($('#pubP')&&$('#pubP').checked)to.push('مديرة المدرسة');if($('#pubV')&&$('#pubV').checked)to.push('وكيلة الشؤون الطلابية');if(!to.length)return toast('اختاري لمن');
  try{S.pubSent=await run('pubAdd',S.u,S.p,{title:(HR_TITLES[R.kind]||(()=>'تقرير'))(R),kind:R.kind,from:R.from,to2:R.to,who:R.who||'',mname:R.mname||'',to});S.pubOpen=false;toast('تم الإرسال ✓ يظهر لهن في الصفحة الرئيسية');refresh()}catch(e){toast(emsg(e))}}
-let h2pP=null;const loadH2P=()=>h2pP||(h2pP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=res;sc.onerror=()=>{h2pP=null;rej(new Error('ما قدرت أجهز الملف، تأكدي من الإنترنت'))};document.head.appendChild(sc)}));
-async function pdfShare(b){const el=document.querySelector('.rep .sp');if(!el)return;const t=(el.querySelector('.elti')||{}).textContent||'تقرير';b.disabled=true;toast('جاري تجهيز الملف…');
- try{await loadH2P();document.body.classList.add('pdfmode');const land=false;
-  const blob=await html2pdf().set({margin:[6,6,6,6],image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(el).outputPdf('blob');
-  const f=new File([blob],t.trim().replace(/[\\/:*?"<>|]/g,'')+'.pdf',{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:t.trim()});
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('انحفظ الملف، أرسليه من الواتساب')}}
- catch(e){if(e&&e.name!=='AbortError')toast(emsg(e))}finally{document.body.classList.remove('pdfmode');b.disabled=false}}
+const pdfTipBox=()=>`<div class="card noprint upt"><b>طريقة الإرسال:</b> في شاشة الطباعة اللي تطلع لك، اضغطي زر المشاركة ⬆️ فوق، واختاري <b>واتساب</b>، ثم المحادثة. ويروح التقرير ملف PDF بنفس الشكل.</div>`;
+function pdfShare(b){S.pdfTip=true;refresh();setTimeout(()=>window.print(),350)}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel'&&a!=='pubdel')S.sure=null;
  switch(a){
@@ -759,6 +753,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 25</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 26</div>
 </body>
 </html>
