@@ -643,8 +643,8 @@ async function loadUp(){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD
 const upExcluded=n=>{const h=hnorm(n),pw=hnorm((S.upD&&S.upD.principal)||S.principal||'').split(' ').filter(Boolean);return(pw.length&&pw.every(w=>h.includes(w)))||(h.includes('مشاعل')&&h.includes('اللحيدان'))};
 function upPending(){const D=S.upD;if(!D)return[];const G={};D.recs.filter(r=>UP_TYPES.includes(r.t)&&!r.up).sort((a,b)=>a.d<b.d?-1:1).forEach(r=>{(G[r.n]=G[r.n]||[]).push(r)});return Object.entries(G)}
 function upRanges(L){const out=[];L.forEach(r=>{const g=out[out.length-1];if(g&&(pd(r.d)-pd(g.to))/864e5<=3){g.to=r.d;g.k++}else out.push({t:r.t,from:r.d,to:r.d,k:1})});return out}
-function upMsg(n,L){const dd=d=>`${DAYN[pd(d).getDay()]} الموافق ${hnum(d)}`;const RG=upRanges(L),lines=RG.map(g=>g.k>1?`• من يوم ${dd(g.from)} إلى يوم ${dd(g.to)} (${g.k===2?'يومان':g.k<=10?g.k+' أيام':g.k+' يومًا'})`:`• يوم ${dd(g.from)}`).join('\n');
- return`السلام عليكم ورحمة الله وبركاته\nالأستاذة الفاضلة/ ${n} حفظها الله\n\nنود تذكيركِ برفع الإجازة في النظام عن ${RG.length>1||RG[0].k>1?'الأيام التالية':'اليوم التالي'}:\n${lines}\n\nنظرًا لوجود متابعة أسبوعية من إدارة المتابعة، نأمل منكِ رفعها في أقرب وقت ممكن.\nشاكرين لكِ تعاونكِ وحرصكِ الدائم، وجزاكِ الله خيرًا.\n\nمسؤولة الغياب/ مشاعل اللحيدان`}
+function upMsg(n,L){const lines=L.map(r=>`• يوم ${DAYN[pd(r.d).getDay()]} الموافق ${hnum(r.d)}`).join('\n');
+ return`السلام عليكم ورحمة الله وبركاته\nالأستاذة الفاضلة/ ${n} حفظها الله\n\nنود تذكيركِ برفع الإجازة في النظام ${L.length>1?'للأيام التالية':'لليوم التالي'}:\n${lines}\n\nنظرًا لوجود متابعة أسبوعية من إدارة المتابعة، نأمل منكِ رفعها في أقرب وقت ممكن.\nشاكرين لكِ تعاونكِ وحرصكِ الدائم، وجزاكِ الله خيرًا.\n\nمسؤولة الغياب/ مشاعل اللحيدان`}
 function upStatic(){return`<h2>متابعة رفع الإجازات</h2><p class="note">أيام الغياب (بعذر وبدون عذر) اللي ما انرفعت لها إجازة في النظام، خلال آخر ٦ أشهر.</p>`}
 function upDyn(){const D=S.upD;if(!D)return'<p class="note">جاري التحميل…</p>';const G=upPending();
  if(!G.length)return'<div class="card"><b>كل الإجازات مرفوعة ✓</b><p class="note">ما فيه شي ينتظر الرفع.</p></div>';
@@ -707,6 +707,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 17</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 18</div>
 </body>
 </html>
