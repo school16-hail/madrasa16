@@ -644,8 +644,7 @@ function hrPunct(R){const pw=hnorm(R.principal||S.principal||'').split(' ').filt
  const ok=staff.filter(s=>!X[s.n]),pc=staff.length?Math.round(ok.length/staff.length*100):0;
  const rows=ok.map((s,i)=>`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td><td class="pok">✓ منضبطة</td></tr>`).join('');
  return LAND+`<div class="sp el hrg">${hrHead('بيان الموظفات المنضبطات لشهر '+esc(R.mname),hrPer(R))}${hrStats([[ok.length,'موظفة منضبطة'],[staff.length,'إجمالي الموظفات'],[pc+'%','نسبة الانضباط']]).replace('class="hrst"','class="hrst h3"')}
- <table class="stt hrt hrp"><thead><tr><th>م</th><th>الاسم</th><th>المسمى الوظيفي</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="4">لا يوجد</td></tr>'}</tbody></table>
- <p class="hrleg" style="display:block">يشمل البيان الموظفات اللي ما سُجّل عليهن أي غياب أو إجازة أو استئذان خلال الشهر.</p>${hrSig(R)}</div>`}
+ <table class="stt hrt hrp"><thead><tr><th>م</th><th>الاسم</th><th>المسمى الوظيفي</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="4">لا يوجد</td></tr>'}</tbody></table>${hrSig(R)}</div>`}
 function hrMid(R){const G={};R.recs.filter(r=>r.m&&r.k==='mid').sort((a,b)=>a.d<b.d?-1:1).forEach(r=>{(G[r.n]=G[r.n]||[]).push(r)});
  const staff=R.staff.filter(s=>G[s.n]);let tm=0,tc=0;
  const rows=staff.map((s,i)=>{const L=G[s.n],m=L.reduce((a,r)=>a+r.m,0);tm+=m;tc+=L.length;return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td><td>${L.length}</td><td><b>${hhmm(m)}</b></td><td class="hrds">${L.map(r=>esc(hparts(r.d).d+'/'+hparts(r.d).m)+' ('+esc(durTxt(r.m))+')').join('، ')}</td></tr>`}).join('');
@@ -728,6 +727,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 22</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 23</div>
 </body>
 </html>
