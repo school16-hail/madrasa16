@@ -199,6 +199,9 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .hrst.h3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hrbs{display:flex;flex-direction:column;gap:3px;align-items:flex-end}.hrb.m{background:#EDE6F7;color:#5B3A99}
 .hrpm{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.hrpm>b{font-size:14px}.hrds{font-size:10px;text-align:right!important;white-space:normal!important;line-height:1.5}
+.pubc{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;min-height:56px;padding:8px 12px;margin-bottom:8px;text-align:start;font-weight:500}.pubc span:first-child{display:flex;flex-direction:column}.pubc small{color:var(--mut);font-size:12px}
+body.pdfmode .rep .sp{width:760px;max-width:760px;border:0;padding:0}body.pdfmode .hrgt .hrc{letter-spacing:0}
+@media screen{.rep{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -260,13 +263,13 @@ function hasStu(){const m=me();return m.all||m.classes.length||m.leave||m.late||
 function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);t.push(['rep','التقارير']);return t}
 const EL_TABS=[['el','مهام اليوم'],['elrep','البيانات والتقارير']];
 const HR_TABS=[['hr','رصد اليوم'],['hrup','متابعة رفع الإجازات'],['hrrep','التقارير والمساءلات']];
-const secTabs=()=>S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):tabs();
-function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
+const secTabs=()=>S.tab==='pub'?[]:S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):tabs();
+function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&S.tab!=='pub'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
  $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="tab" data-t="home">→ الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
- const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic}[S.tab];if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
+ const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic}[S.tab];if(S.tab==='hrrep'&&!S.pubSent)run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
  $('#view').innerHTML=(st?st():'')+'<div id="dyn"></div>';refresh()}
-function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrup:upDyn,hrrep:hrRepDyn}[S.tab])()}
+function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrup:upDyn,hrrep:hrRepDyn,pub:pubDyn}[S.tab])()}
 async function loadDay(date){try{S.day=await run('getDay',S.u,S.p,date||S.date);S.date=S.day.date;refresh()}catch(e){toast(emsg(e))}}
 
 /* ---------- home ---------- */
@@ -281,7 +284,7 @@ function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.fi
  const hr=new Date().getHours(),greet=hr<12?'صباح الخير':'مساء الخير';
  const nums=[];if(vis.length){nums.push([`${rec.length}/${vis.length}`,'فصول مرصودة']);nums.push([ab,'غائبة اليوم'])}
  if(D.excPending!=null)nums.push([D.excPending,'بانتظار العذر']);if(m.all||m.leave)nums.push([D.leave.length,'استئذان اليوم']);if(m.all||m.late)nums.push([D.late.length,'تأخر اليوم']);
- return`<div class="hello"><div><h2>${greet}، ${esc(m.name)}</h2><p class="note">${esc(m.role)}</p></div><button class="ghost" data-act="reload">تحديث</button></div><div class="tiles">${tiles||'<p class="note">ما فيه أقسام مسندة لك للحين.</p>'}</div>`}
+ return`<div class="hello"><div><h2>${greet}، ${esc(m.name)}</h2><p class="note">${esc(m.role)}</p></div><button class="ghost" data-act="reload">تحديث</button></div>${pubHome()}<div class="tiles">${tiles||'<p class="note">ما فيه أقسام مسندة لك للحين.</p>'}</div>`}
 function todayDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes;
  const rec=vis.filter(c=>D.status[c]);const ab=rec.reduce((s,c)=>s+D.status[c].count,0);const stu=rec.reduce((s,c)=>s+(S.students[c]||[]).length,0);
  const todo=m.admin?[]:m.classes.filter(c=>!D.status[c]);
@@ -573,7 +576,7 @@ async function hrSave(n,t,m,k){const ds=S.hrDate||today();try{S.hrD=await run('h
 /* التقارير */
 function hrRepStatic(){const ms=hMonths(),mo=ms.map(o=>`<option value="${o.from}|${o.to}">${o.name}</option>`).join('');
  return`<h2 class="noprint">تقارير الموظفات</h2><div class="card noprint"><div class="rcard">
- <label>التقرير<select id="hrty"><option value="g">رصد غياب الشهر</option><option value="l">الاستئذان الشهري (دقائق)</option><option value="p">المنضبطات (بدون غياب ولا استئذان)</option><option value="s">الملخص الشهري</option><option value="y">الملخص السنوي (لعدة أشهر)</option><option value="mid">الاستئذان أثناء الدوام (لعدة أشهر)</option><option value="e">تقرير موظفة</option><option value="qa">مساءلة غياب</option><option value="ql">مساءلة تأخر / استئذان</option></select></label>
+ <label>التقرير<select id="hrty"><option value="g">رصد غياب الشهر</option><option value="l">الاستئذان الشهري (دقائق)</option><option value="p">المنضبطات (بدون غياب)</option><option value="s">الملخص الشهري</option><option value="y">الملخص السنوي (لعدة أشهر)</option><option value="mid">الاستئذان أثناء الدوام (لعدة أشهر)</option><option value="e">تقرير موظفة</option><option value="qa">مساءلة غياب</option><option value="ql">مساءلة تأخر / استئذان</option></select></label>
  <label id="hrm1w">الشهر<select id="hrm1">${mo}</select></label><label id="hrm2w" style="display:none">إلى شهر<select id="hrm2">${mo}</select></label>
  <label id="hrsw" style="display:none">الموظفة<select id="hrs"></select></label>
  <label id="hrd1w" style="display:none">من يوم<input type="date" id="hrd1" max="${today()}"></label><label id="hrd2w" style="display:none">إلى يوم<input type="date" id="hrd2" max="${today()}"></label>
@@ -640,7 +643,7 @@ function hrQL(R){const s=staffOf(R),r={m:dayInf(R,R.from,s.n).late},pr=esc(R.pri
  <div class="hrl"><span>مديرة المدرسة: ${pr}</span><span>التوقيع: ....................</span></div>
  <div class="hrnote">ملاحظة: ترفق بطاقة المساءلة مع أصل القرار في حالة عدم قبول العذر لحفظها بملف الإدارة، وأصله لملفها بالمدرسة.</div></div>`}
 function hrPunct(R){const pw=hnorm(R.principal||S.principal||'').split(' ').filter(Boolean);const isP=n=>pw.length&&pw.every(w=>hnorm(n).includes(w));
- const staff=R.staff.filter(s=>!isP(s.n)),X={};R.recs.forEach(r=>{if(r.t||r.m)X[r.n]=1});
+ const staff=R.staff.filter(s=>!isP(s.n)),X={};R.recs.forEach(r=>{if(r.t)X[r.n]=1});
  const ok=staff.filter(s=>!X[s.n]),pc=staff.length?Math.round(ok.length/staff.length*100):0;
  const rows=ok.map((s,i)=>`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td><td class="pok">✓ منضبطة</td></tr>`).join('');
  return LAND+`<div class="sp el hrg">${hrHead('بيان الموظفات المنضبطات لشهر '+esc(R.mname),hrPer(R))}${hrStats([[ok.length,'موظفة منضبطة'],[staff.length,'إجمالي الموظفات'],[pc+'%','نسبة الانضباط']]).replace('class="hrst"','class="hrst h3"')}
@@ -653,7 +656,9 @@ function hrMid(R){const G={};R.recs.filter(r=>r.m&&r.k==='mid').sort((a,b)=>a.d<
  <p class="hrleg" style="display:block">لا يشمل التأخير في بداية الدوام.</p>${hrSig(R)}</div>`}
 function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري التقرير والشهر، واضغطي «عرض».</p>';
  const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات',true),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
- return`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${body}</div>`}
+ return`<div class="row noprint" style="margin-top:16px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button>${['qa','ql'].includes(R.kind)?'':`<button class="ghost" data-act="pubopen">إرسال للمديرة والوكيلة في التطبيق</button>`}</div>
+ ${S.pubOpen?`<div class="card noprint upt"><b>لمن يظهر التقرير في التطبيق؟</b><label class="chkl"><input type="checkbox" id="pubP" checked> مديرة المدرسة</label><label class="chkl"><input type="checkbox" id="pubV" checked> وكيلة الشؤون الطلابية</label><div class="row" style="margin-top:6px"><button data-act="pubsend">إرسال</button><button class="ghost" data-act="pubopen">إلغاء</button></div></div>`:''}
+ <div class="rep" style="padding:0;background:transparent">${body}</div>${pubSentList()}`}
 
 
 /* متابعة رفع الإجازات */
@@ -675,8 +680,30 @@ function upDyn(){const D=S.upD;if(!D)return'<p class="note">جاري التحم�
 const UP_LEAVE=HR_TYPES.filter(t=>!UP_TYPES.includes(t));
 const upTypes=k=>`<div class="upt"><b>وش نوع الإجازة اللي انرفعت؟</b><div class="elg">${UP_LEAVE.map(t=>`<button class="elc" data-act="upset" data-k="${esc(k)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><button class="ghost" data-act="uppick" data-k="">إلغاء</button></div>`;
 async function upMark(ids,type){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD=await run('hrUp',S.u,S.p,ids,true,ymd(t),today(),type);S.upPick=null;toast('تم الرفع ✓ ('+type+')');refresh()}catch(e){toast(emsg(e))}}
+
+/* ---------- التقارير المرسلة ---------- */
+const HR_TITLES={g:R=>'رصد غياب الموظفات لشهر '+R.mname,l:R=>'كشف التأخير لشهر '+R.mname,s:R=>'الملخص الشهري لغياب الموظفات – '+R.mname,y:R=>'الملخص السنوي لغياب الموظفات',e:R=>'تقرير غيابات '+R.who,p:R=>'بيان المنضبطات لشهر '+R.mname,mid:R=>'بيان الاستئذان أثناء الدوام'};
+const repBody=R=>({g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات',true),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R)}[R.kind]||(()=>''))();
+function pubHome(){const m=me();if(m.admin)return'';if(S.pubs===undefined){S.pubs=null;run('pubList',S.u,S.p).then(r=>{S.pubs=r;if(S.tab==='home')refresh()}).catch(()=>{S.pubs=[]})}
+ const L=S.pubs||[];if(!L.length)return'';let seen={};try{seen=JSON.parse(localStorage.getItem('m16seen')||'{}')}catch(e){}
+ return`<h3 style="margin:4px 0 8px">تقارير وصلتك</h3>${L.slice(0,8).map(x=>`<button class="pubc" data-act="pubview" data-id="${esc(x.id)}"><span><b>${esc(x.title)}</b><small>${esc(hd(x.date))}</small></span>${seen[x.id]?'':'<span class="hrb a">جديد</span>'}</button>`).join('')}<div style="height:8px"></div>`}
+function pubStatic(){return'<h2 class="noprint">تقرير</h2>'}
+async function loadPub(){try{S.pubR=null;const R=await run('pubGet',S.u,S.p,S.pubId);S.pubR=R;try{const z=JSON.parse(localStorage.getItem('m16seen')||'{}');z[S.pubId]=1;localStorage.setItem('m16seen',JSON.stringify(z))}catch(e){}refresh()}catch(e){toast(emsg(e))}}
+function pubDyn(){const R=S.pubR;if(!R)return'<p class="note">جاري التحميل…</p>';
+ return`<div class="row noprint" style="margin-top:10px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button></div><div class="rep" style="padding:0;background:transparent">${repBody(R)}</div>`}
+function pubSentList(){const L=S.pubSent;if(!L||!L.length)return'';return`<div class="card noprint" style="margin-top:16px"><b>التقارير المرسلة في التطبيق</b>${L.map(x=>`<div class="upr"><span>${esc(x.title)} · <small>${esc(x.to)}</small></span><button class="ghost" data-act="pubdel" data-id="${esc(x.id)}">${S.sure==='p'+x.id?'متأكدة؟':'حذف'}</button></div>`).join('')}</div>`}
+async function pubSend(){const R=S.hrR,to=[];if($('#pubP')&&$('#pubP').checked)to.push('مديرة المدرسة');if($('#pubV')&&$('#pubV').checked)to.push('وكيلة الشؤون الطلابية');if(!to.length)return toast('اختاري لمن');
+ try{S.pubSent=await run('pubAdd',S.u,S.p,{title:(HR_TITLES[R.kind]||(()=>'تقرير'))(R),kind:R.kind,from:R.from,to2:R.to,who:R.who||'',mname:R.mname||'',to});S.pubOpen=false;toast('تم الإرسال ✓ يظهر لهن في الصفحة الرئيسية');refresh()}catch(e){toast(emsg(e))}}
+let h2pP=null;const loadH2P=()=>h2pP||(h2pP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';sc.onload=res;sc.onerror=()=>{h2pP=null;rej(new Error('ما قدرت أجهز الملف، تأكدي من الإنترنت'))};document.head.appendChild(sc)}));
+async function pdfShare(b){const el=document.querySelector('.rep .sp');if(!el)return;const t=(el.querySelector('.elti')||{}).textContent||'تقرير';b.disabled=true;toast('جاري تجهيز الملف…');
+ try{await loadH2P();document.body.classList.add('pdfmode');const land=false;
+  const blob=await html2pdf().set({margin:[6,6,6,6],image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(el).outputPdf('blob');
+  const f=new File([blob],t.trim().replace(/[\\/:*?"<>|]/g,'')+'.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:t.trim()});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('انحفظ الملف، أرسليه من الواتساب')}}
+ catch(e){if(e&&e.name!=='AbortError')toast(emsg(e))}finally{document.body.classList.remove('pdfmode');b.disabled=false}}
 /* ---------- events ---------- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel')S.sure=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel'&&a!=='pubdel')S.sure=null;
  switch(a){
  case'login':doLogin($('#lu').value.trim(),$('#lp').value.trim());break;
  case'logout':logout();break;
@@ -712,6 +739,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
  case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
+ case'pubopen':S.pubOpen=!S.pubOpen;refresh();break;
+ case'pubsend':pubSend();break;
+ case'pubview':S.pubId=b.dataset.id;S.tab='pub';mount();break;
+ case'pdfshare':pdfShare(b);break;
+ case'pubdel':{const k='p'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.pubSent=await run('pubDel',S.u,S.p,b.dataset.id);toast('تم الحذف');refresh()}catch(err){toast(emsg(err))}break}
  case'uppick':S.upPick=b.dataset.k||null;refresh();break;
  case'upset':{const k=b.dataset.k;let ids=[k];if(k.indexOf('all:')===0){const g=upPending().find(x=>x[0]===k.slice(4));ids=g?g[1].map(r=>r.id):[]}if(ids.length)upMark(ids,b.dataset.t);break}
  case'eldel':{const k='e'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.elD=await run('elDel',S.u,S.p,b.dataset.id,S.elD.from,S.elD.to);toast('تم الحذف');refresh()}catch(err){toast(emsg(err))}break}
@@ -727,6 +759,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 23</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 25</div>
 </body>
 </html>
