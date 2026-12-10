@@ -640,7 +640,7 @@ function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="ma
 const UP_TYPES=['غياب بعذر','غياب بدون عذر'];
 async function loadUp(){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD=await run('hrData',S.u,S.p,ymd(t),today());refresh()}catch(e){toast(emsg(e))}}
 const upExcluded=n=>{const h=hnorm(n),pw=hnorm((S.upD&&S.upD.principal)||S.principal||'').split(' ').filter(Boolean);return(pw.length&&pw.every(w=>h.includes(w)))||(h.includes('مشاعل')&&h.includes('اللحيدان'))};
-function upPending(){const D=S.upD;if(!D)return[];const G={};D.recs.filter(r=>UP_TYPES.includes(r.t)&&!r.up&&!upExcluded(r.n)).sort((a,b)=>a.d<b.d?-1:1).forEach(r=>{(G[r.n]=G[r.n]||[]).push(r)});return Object.entries(G)}
+function upPending(){const D=S.upD;if(!D)return[];const G={};D.recs.filter(r=>UP_TYPES.includes(r.t)&&!r.up).sort((a,b)=>a.d<b.d?-1:1).forEach(r=>{(G[r.n]=G[r.n]||[]).push(r)});return Object.entries(G)}
 function upRanges(L){const out=[];L.forEach(r=>{const g=out[out.length-1];if(g&&(pd(r.d)-pd(g.to))/864e5<=3){g.to=r.d;g.k++}else out.push({t:r.t,from:r.d,to:r.d,k:1})});return out}
 function upMsg(n,L){const dd=d=>`${DAYN[pd(d).getDay()]} الموافق ${hnum(d)}`;const RG=upRanges(L),lines=RG.map(g=>g.k>1?`• من يوم ${dd(g.from)} إلى يوم ${dd(g.to)} (${g.k===2?'يومان':g.k<=10?g.k+' أيام':g.k+' يومًا'})`:`• يوم ${dd(g.from)}`).join('\n');
  return`السلام عليكم ورحمة الله وبركاته\nالأستاذة الفاضلة/ ${n} حفظها الله\n\nنود تذكيركِ برفع الإجازة في النظام عن ${RG.length>1||RG[0].k>1?'الأيام التالية':'اليوم التالي'}:\n${lines}\n\nنظرًا لوجود متابعة أسبوعية من إدارة المتابعة، نأمل منكِ رفعها في أقرب وقت ممكن.\nشاكرين لكِ تعاونكِ وحرصكِ الدائم، وجزاكِ الله خيرًا.\n\nمسؤولة الغياب/ مشاعل اللحيدان`}
@@ -651,7 +651,7 @@ function upDyn(){const D=S.upD;if(!D)return'<p class="note">جاري التحم�
  return`<p class="note"><b>${G.length}</b> موظفة · <b>${G.reduce((a,g)=>a+g[1].length,0)}</b> يوم ينتظر الرفع</p>`+G.map(([n,L])=>{const url='https://wa.me/'+(ph[n]||'')+'?text='+encodeURIComponent(upMsg(n,L));
   return`<div class="card upc"><div class="uph"><b>${esc(n)}</b><span class="hrb a">${L.length===1?'يوم':L.length===2?'يومان':L.length<=10?L.length+' أيام':L.length+' يومًا'}</span></div>
   ${L.map(r=>`<div class="upr"><span>${esc(r.t)} · ${DAYN[pd(r.d).getDay()]} ${esc(hnum(r.d))}</span><button class="ghost" data-act="upone" data-id="${esc(r.id)}">تم الرفع</button></div>`).join('')}
-  <div class="row" style="margin-top:8px"><a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a><button data-act="upall" data-n="${esc(n)}">تم رفع الكل</button></div></div>`}).join('')}
+  <div class="row" style="margin-top:8px">${upExcluded(n)?'':`<a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a>`}<button data-act="upall" data-n="${esc(n)}">تم رفع الكل</button></div></div>`}).join('')}
 async function upMark(ids){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD=await run('hrUp',S.u,S.p,ids,true,ymd(t),today());toast('تم ✓');refresh()}catch(e){toast(emsg(e))}}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel')S.sure=null;
