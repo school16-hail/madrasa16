@@ -148,15 +148,27 @@ body.out .top{display:none}
 /* البيان الشهري: صفحة وحدة عند الطباعة */
 @media print{
 .sp.elm{padding:0!important;border:0!important;font-size:10px}
-.sp.elm .elh{font-size:9px;line-height:1.35;padding-bottom:3px;border-bottom-width:2px}.sp.elm .elh img{width:62px}
+.sp.elm .elh{font-size:8.5px;line-height:1.25;padding-bottom:3px;border-bottom-width:2px}.sp.elm .elh img{width:54px}
 .sp.elm .elti{font-size:16px;margin:4px 0 0}.sp.elm .spd{font-size:9px;margin:0 0 4px}
 .sp.elm .elt{font-size:10px}.sp.elm .elt th{font-size:10px;padding:2px 1px;line-height:1.2}
-.sp.elm .elt td,.sp.elm .elt tbody th{padding:0 2px!important;height:26px;line-height:1.15}
+.sp.elm .elt td,.sp.elm .elt tbody th{padding:0 2px!important;height:21px;line-height:1.1}
 .sp.elm .ck{font-size:12px}.sp.elm .elx small{font-size:8.5px;line-height:1.1;display:inline;margin-inline-start:3px}
 .sp.elm .sps{margin-top:6px;gap:10px}.sp.elm .sps div{padding:4px 10px;font-size:10px;line-height:1.6}
-.sp.elm .elt tr{break-inside:avoid}
+.sp.elm .elt tr{break-inside:avoid}.sp.elm table.elt{break-inside:auto!important}.sp.elm .elh,.sp.elm .elti{break-after:avoid}
 }
 .elmt{table-layout:fixed}.elmt th{white-space:normal;word-break:break-word}
+
+.hrr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.hrh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:transparent;color:var(--ink);border:0;min-height:56px;padding:8px 12px;text-align:start;font-weight:500}
+.hrh span:first-child{display:flex;flex-direction:column}.hrh small{color:var(--mut);font-size:12px}
+.hrb{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}.hrb.p{background:#E3EFEB;color:#0E5A4C}.hrb.a{background:#FBEAE6;color:#A8321F}.hrb.l{background:#FFF1D9;color:#7A4F0B}
+.hrp{padding:4px 12px 12px;border-top:1px solid var(--line)}
+.hrt{font-size:10px}.hrt th,.hrt td{padding:2px 2px!important;text-align:center}.hrt .hdn{font-size:9px;font-weight:600}.hrn{white-space:nowrap;text-align:right!important;font-size:10px}.hrj{font-size:9px;white-space:nowrap}
+.hrc{font-size:9px;color:#A8321F;font-weight:700}.hrs th{font-size:9px;line-height:1.2}.hrleg{font-size:10px;color:#3a4560;line-height:1.7;margin:6px 0}
+.hrq th,.hrq td{text-align:center;font-size:12px}.hrf p{line-height:2;font-size:14px;margin:6px 0}.hrf h4{margin:10px 0 2px;color:#1F3864}
+.hrl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin:6px 0 10px}.dots{border-bottom:1px dotted #555;height:24px}
+.hrnote{font-size:12px;line-height:1.8;background:#f6f7fa;border-radius:8px;padding:6px 10px;margin:8px 0}
+@media print{.hrg table{break-inside:auto!important}.hrg .elh,.hrg .elti,.hrg .spd{break-after:avoid}.hrg .hrt td,.hrg .hrt tbody th{height:12px;line-height:1.05;font-size:8.5px;padding:0 2px!important}.hrg .hrt thead th{font-size:8px;padding:1px!important;line-height:1.1}.hrg .hrleg{font-size:8px;margin:3px 0;line-height:1.4}.hrg .elh{font-size:8px!important;line-height:1.2!important}.hrg .elh img{width:44px!important}.hrg .elti{font-size:13px!important;margin:2px 0!important}.hrg .sps div{padding:2px 8px!important;font-size:9px!important;line-height:1.5}.hrg{padding:0!important;border:0!important}.hrg .elh{font-size:9px;line-height:1.3}.hrg .elh img{width:56px}.hrg .elti{font-size:15px;margin:3px 0}.hrg .spd{font-size:9px}.hrg .sps{margin-top:6px}.hrg .sps div{padding:3px 10px;font-size:10px}.hrt tr{break-inside:avoid}.hrf{padding:0!important;border:0!important}}
 </style>
 </head>
 <body>
@@ -217,24 +229,25 @@ function logout(){try{localStorage.removeItem('m16')}catch(e){}S.me=null;loginVi
 function hasStu(){const m=me();return m.all||m.classes.length||m.leave||m.late||m.exc}
 function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);t.push(['rep','التقارير']);return t}
 const EL_TABS=[['el','مهام اليوم'],['elrep','البيانات والتقارير']];
-const secTabs=()=>S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):tabs();
+const HR_TABS=[['hr','رصد اليوم'],['hrrep','التقارير والمساءلات']];
+const secTabs=()=>S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):tabs();
 function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
  $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="tab" data-t="home">→ الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
- const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic}[S.tab];if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();
+ const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrrep:hrRepStatic}[S.tab];if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
  $('#view').innerHTML=(st?st():'')+'<div id="dyn"></div>';refresh()}
-function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn}[S.tab])()}
+function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrrep:hrRepDyn}[S.tab])()}
 async function loadDay(date){try{S.day=await run('getDay',S.u,S.p,date||S.date);S.date=S.day.date;refresh()}catch(e){toast(emsg(e))}}
 
 /* ---------- home ---------- */
-const IC={stu:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>',guide:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 4l2-2M19 8h2"/>',health:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',elearn:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l2 2 4-4"/>',env:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12l2 2 4-4"/>'};
-const TILES=[{k:'stu',t:'شؤون الطالبات',d:'الغياب، الاستئذان، التأخر، الأعذار، التقارير'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'elearn',t:'التعليم الإلكتروني',d:'مهام منصة مدرستي، البيانات الشهرية والفصلية'},{k:'env',t:'البيئة المدرسية'}];
+const IC={hr:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/><circle cx="8" cy="11" r=".5"/>',stu:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>',guide:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 4l2-2M19 8h2"/>',health:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',elearn:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l2 2 4-4"/>',env:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12l2 2 4-4"/>'};
+const TILES=[{k:'stu',t:'شؤون الطالبات',d:'الغياب، الاستئذان، التأخر، الأعذار، التقارير'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'hr',t:'حضور الموظفات',d:'رصد الغياب والاستئذان، الملخصات، المساءلات'},{k:'elearn',t:'التعليم الإلكتروني',d:'مهام منصة مدرستي، البيانات الشهرية والفصلية'},{k:'env',t:'البيئة المدرسية'}];
 function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.filter(c=>D.status[c]),ab=rec.reduce((s,c)=>s+D.status[c].count,0);
  const showSoon=m.admin||m.role==='مديرة المدرسة';
- const order=m.el?['elearn','stu','guide','health','elearn2','env']:['stu','guide','health','elearn','env'];
- const tiles=[...TILES].sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)).filter(t=>t.k==='stu'?hasStu():t.k==='elearn'?(m.el||showSoon):showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el);
+ const order=m.admin?['elearn','hr','stu','guide','health','env']:['stu','guide','health','elearn','hr','env'];
+ const tiles=[...TILES].sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)).filter(t=>t.k==='stu'?hasStu():t.k==='elearn'?(m.el||showSoon):showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el)||(t.k==='hr'&&m.admin);
   const sub=true?'':live?(vis.length?`${rec.length} من ${vis.length} فصول مرصودة · ${ab} غائبة`:`${D.leave.length} استئذان · ${D.late.length} تأخر اليوم`):'';
-  return`<button class="tile ${live?'':'soon'}" ${live?`data-act="tab" data-t="${t.k==='stu'?'today':'el'}"`:'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg><b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
+  return`<button class="tile ${live?'':'soon'}" ${live?`data-act="tab" data-t="${{stu:'today',elearn:'el',hr:'hr'}[t.k]}"`:'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg><b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
  const hr=new Date().getHours(),greet=hr<12?'صباح الخير':'مساء الخير';
  const nums=[];if(vis.length){nums.push([`${rec.length}/${vis.length}`,'فصول مرصودة']);nums.push([ab,'غائبة اليوم'])}
  if(D.excPending!=null)nums.push([D.excPending,'بانتظار العذر']);if(m.all||m.leave)nums.push([D.leave.length,'استئذان اليوم']);if(m.all||m.late)nums.push([D.late.length,'تأخر اليوم']);
@@ -496,6 +509,100 @@ function elAch(R){const C={},CS={};ELALL.forEach(t=>C[t]=0);EL_SUP.forEach(s=>CS
 function elRepDyn(){const R=S.elR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري نوع التقرير والفترة، واضغطي «عرض التقرير».</p>';
  return`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${({m:elMonth,y:elYear,a:elAch})[R.kind](R)}</div>`}
 
+const hnorm=v=>String(v||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+/* ---------- حضور الموظفات ---------- */
+const HR_TYPES=['غياب بعذر','غياب بدون عذر','إجازة اضطرارية','إجازة استثنائية','إجازة مرافق','إجازة اعتيادية','اختبارات أو حضور دورة','إجازة وفاة أو عدة','إجازة وضع','رعاية مولود','إجازة مرضية','أخرى'];
+const HR_SH={'غياب بعذر':'بعذر','غياب بدون عذر':'بدون','إجازة اضطرارية':'اضطراري','إجازة استثنائية':'استثنائي','إجازة مرافق':'مرافق','إجازة اعتيادية':'اعتيادي','اختبارات أو حضور دورة':'دورة','إجازة وفاة أو عدة':'وفاة','إجازة وضع':'وضع','رعاية مولود':'مولود','إجازة مرضية':'مرضي','أخرى':'أخرى'};
+const HMN=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HP=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const hparts=ds=>{const p=HP.formatToParts(pd(ds));const g=k=>+p.find(x=>x.type===k).value;return{y:g('year'),m:g('month'),d:g('day')}};
+const hnum=ds=>{try{const h=hparts(ds);return h.d+'/'+h.m+'/'+h.y+'هـ'}catch(e){return ds}};
+const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function hMonths(){const out=[],seen={};const t=pd(today());for(let i=0;i<420;i++){const d=new Date(t);d.setDate(t.getDate()-i);const ds=ymd(d),h=hparts(ds),k=h.y+'-'+h.m;
+ if(!seen[k]){seen[k]={k,y:h.y,m:h.m,name:HMN[h.m-1]+' '+h.y+'هـ',from:ds,to:ds};out.push(seen[k])}else seen[k].from=ds}
+ out.forEach(o=>{const e=pd(o.from);for(let i=1;i<32;i++){const d=new Date(e);d.setDate(e.getDate()+i);const ds=ymd(d),h=hparts(ds);if(h.y+'-'+h.m!==o.k)break;o.to=ds}});return out}
+const schoolDays=(f,t)=>{const out=[];for(let d=pd(f);d<=pd(t);d.setDate(d.getDate()+1))if(d.getDay()<5)out.push(ymd(d));return out};
+const recOf=(D,ds,n)=>D.recs.find(x=>x.d===ds&&x.n===n);
+const hhmm=m=>Math.floor(m/60)+':'+pad(m%60);
+async function loadHr(){S.hrDate=S.hrDate||today();try{S.hrD=await run('hrData',S.u,S.p,S.hrDate,S.hrDate);refresh()}catch(e){toast(emsg(e))}}
+function hrStatic(){return`<h2>رصد الموظفات</h2><div class="row" style="margin-bottom:6px"><label style="max-width:220px">اليوم<input type="date" id="hrdate" value="${S.hrDate||today()}" max="${today()}"></label></div><input id="hrq" placeholder="ابحثي باسم الموظفة" style="margin-bottom:10px">`}
+function hrDyn(){const D=S.hrD;if(!D)return'<p class="note">جاري التحميل…</p>';const ds=S.hrDate||today();
+ if(!D.staff.length)return'<div class="card"><b>ما فيه أسماء موظفات للحين.</b><p class="note">أضيفي صفحة «سجل الموظفات» في ملف قوقل من ملف الاستيراد.</p></div>';
+ const ab=D.recs.filter(x=>x.d===ds&&x.t).length,lt=D.recs.filter(x=>x.d===ds&&x.m).length;
+ let h=`<p class="note">${esc(DAYN[pd(ds).getDay()])} ${esc(hd(ds))} · غائبات ${ab} · استئذان ${lt}</p>`;
+ h+=D.staff.map(s=>{const r=recOf(D,ds,s.n),open=S.hrOpen===s.n;
+  const badge=r?(r.t?`<span class="hrb a">${esc(r.t)}</span>`:`<span class="hrb l">استئذان ${r.m} د</span>`):'<span class="hrb p">حاضرة</span>';
+  let x=`<div class="hrr ${open?'open':''}" data-n="${esc(hnorm(s.n))}"><button class="hrh" data-act="hrop" data-n="${esc(s.n)}"><span><b>${esc(s.n)}</b><small>${esc(s.job)}</small></span>${badge}</button>`;
+  if(open)x+=`<div class="hrp"><div class="elg"><button class="elc ${!r?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="">حاضرة</button>${HR_TYPES.map(t=>`<button class="elc ${r&&r.t===t?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+   <div class="row" style="align-items:flex-end"><label style="flex:1">استئذان (عدد الدقائق)<input type="number" inputmode="numeric" min="1" id="hrm" value="${r&&r.m?r.m:''}" placeholder="مثل: 5"></label><button data-act="hrmin" data-n="${esc(s.n)}">حفظ الاستئذان</button></div></div>`;
+  return x+'</div>'}).join('');return h}
+async function hrSave(n,t,m){const ds=S.hrDate||today();try{S.hrD=await run('hrSet',S.u,S.p,ds,n,t,m,'',ds,ds);S.hrOpen=null;toast('تم الحفظ ✓');refresh()}catch(e){toast(emsg(e))}}
+/* التقارير */
+function hrRepStatic(){const ms=hMonths(),mo=ms.map(o=>`<option value="${o.from}|${o.to}">${o.name}</option>`).join('');
+ return`<h2 class="noprint">تقارير الموظفات</h2><div class="card noprint"><div class="rcard">
+ <label>التقرير<select id="hrty"><option value="g">رصد غياب الشهر</option><option value="l">الاستئذان الشهري (دقائق)</option><option value="s">الملخص الشهري</option><option value="y">الملخص السنوي (لعدة أشهر)</option><option value="e">تقرير موظفة</option><option value="qa">مساءلة غياب</option><option value="ql">مساءلة تأخر / استئذان</option></select></label>
+ <label id="hrm1w">الشهر<select id="hrm1">${mo}</select></label><label id="hrm2w" style="display:none">إلى شهر<select id="hrm2">${mo}</select></label>
+ <label id="hrsw" style="display:none">الموظفة<select id="hrs"></select></label>
+ <label id="hrd1w" style="display:none">من يوم<input type="date" id="hrd1" max="${today()}"></label><label id="hrd2w" style="display:none">إلى يوم<input type="date" id="hrd2" max="${today()}"></label>
+ <button data-act="hrrep">عرض</button></div></div>`}
+function hrRepUI(){const v=$('#hrty').value,sh=(id,on)=>{$('#'+id).style.display=on?'':'none'};
+ sh('hrm1w',['g','l','s','y','e'].includes(v));sh('hrm2w',['y','e'].includes(v));sh('hrsw',['e','qa','ql'].includes(v));sh('hrd1w',['qa','ql'].includes(v));sh('hrd2w',v==='qa');
+ $('#hrm1w').firstChild.textContent=['y','e'].includes(v)?'من شهر':'الشهر';
+ if(['e','qa','ql'].includes(v)&&!$('#hrs').options.length)hrStaffOpts()}
+async function hrStaffOpts(){try{const D=S.hrD&&S.hrD.staff.length?S.hrD:await run('hrData',S.u,S.p,today(),today());$('#hrs').innerHTML=D.staff.map(s=>`<option>${esc(s.n)}</option>`).join('')}catch(e){toast(emsg(e))}}
+async function hrRunRep(){const v=$('#hrty').value;let from,to;
+ if(['qa','ql'].includes(v)){from=$('#hrd1').value;to=v==='qa'?($('#hrd2').value||from):from;if(!from)return toast('اختاري اليوم')}
+ else{const a=$('#hrm1').value.split('|');from=a[0];to=a[1];if(['y','e'].includes(v)){const b=$('#hrm2').value.split('|');if(b[0]<from){to=a[1];from=b[0]}else to=b[1]}}
+ if(from>to)return toast('تأكدي من التواريخ');
+ try{const R=await run('hrData',S.u,S.p,from,to);R.kind=v;R.who=$('#hrs').value;R.mname=$('#hrm1').selectedOptions[0].text;S.hrR=R;refresh()}catch(e){toast(emsg(e))}}
+function hrHead(title,sub){return`<div class="elh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر والروضة السابعة عشر</div><img src="${MOE}" alt="وزارة التعليم"></div><h2 class="elti">${title}</h2>${sub?`<div class="spd">${sub}</div>`:''}`}
+const hrSig=R=>`<div class="sps"><div><b>مسؤولة المتابعة:</b> ${esc(R.by)}<br>التوقيع: ..............................</div><div><b>مديرة المدرسة:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ..............................</div></div>`;
+const LAND='<style>@media print{@page{size:A4 landscape;margin:6mm}}</style>';
+const hrPer=R=>'من '+esc(hnum(R.from))+' إلى '+esc(hnum(R.to));
+function hrGrid(R,minutes){const days=schoolDays(R.from,R.to);
+ const head=`<tr><th rowspan="2">م</th><th rowspan="2">الاسم</th><th rowspan="2">المسمى</th>${days.map(d=>`<th class="hdn">${['أحد','اثنين','ثلاثاء','أربعاء','خميس'][pd(d).getDay()]}</th>`).join('')}${minutes?'<th rowspan="2">مجموع الدقائق</th><th rowspan="2">الساعات</th><th rowspan="2">الإجراء المتخذ</th>':'<th rowspan="2">عدد الأيام</th>'}</tr><tr>${days.map(d=>`<th class="hdn">${hparts(d).d}</th>`).join('')}</tr>`;
+ const rows=R.staff.map((s,i)=>{let tot=0;const cells=days.map(d=>{const r=recOf(R,d,s.n);if(!r)return'<td></td>';if(minutes){if(!r.m)return'<td></td>';tot+=r.m;return`<td>${r.m}</td>`}if(!r.t)return'<td></td>';tot++;return`<td class="hrc">${esc(HR_SH[r.t]||r.t)}</td>`}).join('');
+  return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td>${cells}${minutes?`<td><b>${tot||''}</b></td><td>${tot?hhmm(tot):''}</td><td></td>`:`<td><b>${tot||''}</b></td>`}</tr>`}).join('');
+ const legend=minutes?'':`<p class="hrleg">${HR_TYPES.map(t=>`<b>${esc(HR_SH[t])}</b>: ${esc(t)}`).join(' · ')}</p>`;
+ return LAND+`<div class="sp el hrg">${hrHead(minutes?`كشف الاستئذان (دقائق التأخير) لشهر ${esc(R.mname)}`:`رصد غياب الموظفات لشهر ${esc(R.mname)}`,hrPer(R))}<table class="stt hrt"><thead>${head}</thead><tbody>${rows}</tbody></table>${legend}${hrSig(R)}</div>`}
+function hrSum(R,title){const C={};R.staff.forEach(s=>{C[s.n]={m:0,tot:0};HR_TYPES.forEach(t=>C[s.n][t]=0)});
+ R.recs.forEach(r=>{const c=C[r.n];if(!c)return;if(r.t){c[r.t]++;c.tot++}if(r.m)c.m+=r.m});
+ const head=`<tr><th>م</th><th>الاسم</th><th>المسمى</th>${HR_TYPES.map(t=>`<th>${esc(t)}</th>`).join('')}<th>استئذان (دقيقة)</th><th>إجمالي الغياب</th></tr>`;
+ const rows=R.staff.map((s,i)=>{const c=C[s.n];return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td>${HR_TYPES.map(t=>`<td>${c[t]||''}</td>`).join('')}<td>${c.m||''}</td><td><b>${c.tot||''}</b></td></tr>`}).join('');
+ const T={m:0,tot:0};HR_TYPES.forEach(t=>T[t]=R.staff.reduce((a,s)=>a+C[s.n][t],0));T.m=R.staff.reduce((a,s)=>a+C[s.n].m,0);T.tot=R.staff.reduce((a,s)=>a+C[s.n].tot,0);
+ return LAND+`<div class="sp el hrg">${hrHead(title,hrPer(R))}<table class="stt hrt hrs"><thead>${head}</thead><tbody>${rows}<tr class="tot"><th colspan="3">الإجمالي</th>${HR_TYPES.map(t=>`<td>${T[t]||''}</td>`).join('')}<td>${T.m||''}</td><td>${T.tot||''}</td></tr></tbody></table>${hrSig(R)}</div>`}
+const staffOf=R=>R.staff.find(s=>s.n===R.who)||{n:R.who||''};
+const infoTbl=s=>`<table class="stt hrq"><tr><th>اسم المدرسة</th><td colspan="3">الابتدائية السادسة عشر والروضة السابعة عشر</td><th>السجل المدني</th><td colspan="2">${esc(s.cid||'')}</td></tr><tr><th>الاسم</th><th>المسمى الوظيفي</th><th>التخصص</th><th>الرقم الوظيفي</th><th>المستوى/ الدرجة</th><th colspan="2">العمل الحالي</th></tr><tr><td>${esc(s.n)}</td><td>${esc(s.job||'')}</td><td>${esc(s.spec||'')}</td><td>${esc(s.eno||'')}</td><td>${esc(s.lvl||'')}</td><td colspan="2">${esc(s.work||'')}</td></tr></table>`;
+function hrEmp(R){const s=staffOf(R),L=R.recs.filter(r=>r.n===s.n).sort((a,b)=>a.d<b.d?-1:1);const C={};let m=0;L.forEach(r=>{if(r.t)C[r.t]=(C[r.t]||0)+1;if(r.m)m+=r.m});
+ return`<div class="sp el">${hrHead('تقرير غيابات موظفة',hrPer(R))}${infoTbl(s)}
+ <div class="kp" style="margin:12px 0"><div><b>${L.filter(r=>r.t).length}</b><span>أيام الغياب والإجازات</span></div><div><b>${m}</b><span>دقائق الاستئذان</span></div><div><b>${m?hhmm(m):'0'}</b><span>ساعات الاستئذان</span></div></div>
+ ${Object.keys(C).length?`<table class="stt"><thead><tr><th>النوع</th><th>عدد الأيام</th></tr></thead><tbody>${Object.entries(C).map(([k,v])=>`<tr><th class="sl">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>`:''}
+ <table class="stt" style="margin-top:12px"><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${L.length?L.map((r,i)=>`<tr><td>${i+1}</td><td>${DAYN[pd(r.d).getDay()]}</td><td>${esc(hnum(r.d))}</td><td>${r.t?esc(r.t):'استئذان '+r.m+' دقيقة'}</td></tr>`).join(''):'<tr><td colspan="4">لا يوجد غياب أو استئذان في هذه الفترة</td></tr>'}</tbody></table>${hrSig(R)}</div>`}
+function hrQA(R){const s=staffOf(R),pr=esc(R.principal||S.principal||'');
+ return`<div class="sp el hrf">${hrHead('مساءلــة الغيـــاب','الاستمارة ( و . م . ع . ن -04-02 )')}${infoTbl(s)}
+ <p>أنه في يوم ( ${DAYN[pd(R.from).getDay()]} ) الموافق ${esc(hnum(R.from))} تغيبت عن العمل إلى يوم ( ${DAYN[pd(R.to).getDay()]} ) الموافق ${esc(hnum(R.to))}</p>
+ <h4>( 1 ) طلب الإفادة:</h4><p>المكرمة / ${esc(s.n)} &nbsp;&nbsp; وفقها الله<br>السلام عليكم ورحمة الله وبركاته ،،، وبعد:<br>من خلال متابعة سجل العمل تبين غيابكم خلال الفترة الموضحة أعلاه، نأمل الإفادة عن أسباب ذلك وعليكم تقديم ما يؤيد عذركم خلال أسبوع من تاريخه، علمًا بأنه في حالة عدم الالتزام سيتم اتخاذ اللازم حسب التعليمات.</p>
+ <div class="hrl"><span>مديرة المدرسة / ${pr}</span><span>التوقيع: ....................</span><span>التاريخ: &nbsp;&nbsp;/&nbsp;&nbsp;/ 1448هـ</span></div>
+ <h4>( 2 ) الإفادة:</h4><p>المكرمة قائدة المدرسة / ${pr} &nbsp;&nbsp; وفقها الله<br>السلام عليكم ورحمة الله وبركاته ،،، وبعد:<br>أفيدكم أن غيابي كان للأسباب التالية:</p><div class="dots"></div><div class="dots"></div><p>وسأقوم بتقديم ما يثبت ذلك خلال أسبوع من تاريخه.</p>
+ <div class="hrl"><span>اسم الموظفة: ${esc(s.n)}</span><span>التوقيع: ....................</span><span>التاريخ: &nbsp;&nbsp;/&nbsp;&nbsp;/ 1448هـ</span></div>
+ <h4>( 3 ) قرار قائدة المدرسة / المديرة المباشرة:</h4><p>[ &nbsp; ] تحتسب لها إجازة مرضية بعد التأكد من نظامية التقرير.<br>[ &nbsp; ] يحتسب غيابها من رصيدها للإجازات الاضطرارية لقبول عذرها إذا كان رصيدها يسمح وإلا يحسم عليها.<br>[ &nbsp; ] يعتمد الحسم لعدم قبول عذرها.</p>
+ <div class="hrnote"><b>ملاحظات هامة:</b><br>• تستكمل الاستمارة من المديرة المباشرة وإصدار القرار بموجبه.<br>• إذا سبق إجازة نهاية الأسبوع غياب وألحقها غياب احتسبت مدة الغياب كاملة.<br>• يجب أن توضح المتغيبة أسباب غيابها فور تسلمها الاستمارة وتعيدها لمديرتها المباشرة.<br>• تعطى المتغيبة مدة أسبوع لتقديم ما يؤيد عذرها، فإذا انقضت المدة الزمنية تستكمل الاستمارة ويتم الحسم.</div>
+ <div class="hrl"><span>اسم المديرة: ${pr}</span><span>التوقيع: ....................</span></div></div>`}
+function hrQL(R){const s=staffOf(R),r=recOf(R,R.from,s.n),pr=esc(R.principal||S.principal||'');
+ return`<div class="sp el hrf">${hrHead('مساءلة عن تأخر / انصراف','')}${infoTbl(s)}
+ <p>السلام عليكم ورحمة الله وبركاته<br>أنه في يوم ( ${DAYN[pd(R.from).getDay()]} ) الموافق ${esc(hnum(R.from))}</p>
+ <p>[ ${r&&r.m?'✓':'&nbsp;&nbsp;'} ] تأخركم عن بداية الدوام ${r&&r.m?`( ${r.m} دقيقة )`:'وحضوركم الساعة: ............'}<br>[ &nbsp;&nbsp; ] عدم تواجدكم أثناء الجولة التفقدية وذلك من الساعة ........ إلى الساعة ........<br>[ &nbsp;&nbsp; ] انصرافكم مبكرًا قبل نهاية الدوام من الساعة ........</p>
+ <div class="hrl"><span>مسؤولة المتابعة: ${esc(R.by)}</span><span>التوقيع: ....................</span><span>التاريخ: &nbsp;&nbsp;/&nbsp;&nbsp;/ 1448هـ</span></div>
+ <div class="hrl"><span>مديرة المدرسة: ${pr}</span><span>التوقيع: ....................</span><span>التاريخ: &nbsp;&nbsp;/&nbsp;&nbsp;/ 1448هـ</span></div>
+ <p>المكرمة مديرة المدرسة / ${pr}<br>السلام عليكم ورحمة الله وبركاته.<br>إجابة على استفساركم الموضح أعلاه أفيدكم:</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+ <div class="hrl"><span>الاسم: ${esc(s.n)}</span><span>التوقيع: ....................</span><span>التاريخ: &nbsp;&nbsp;/&nbsp;&nbsp;/ 1448هـ</span></div>
+ <h4>رأي مديرة المدرسة:</h4><p>[ &nbsp;&nbsp; ] عذرها مقبول<br>[ &nbsp;&nbsp; ] عذرها غير مقبول ويحسم عليها</p>
+ <div class="hrl"><span>مديرة المدرسة: ${pr}</span><span>التوقيع: ....................</span></div>
+ <div class="hrnote">ملاحظة: ترفق بطاقة المساءلة مع أصل القرار في حالة عدم قبول العذر لحفظها بملف الإدارة، وأصله لملفها بالمدرسة.</div></div>`}
+function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري التقرير والشهر، واضغطي «عرض».</p>';
+ const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات'),e:()=>hrEmp(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
+ return`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${body}</div>`}
+
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel')S.sure=null;
  switch(a){
@@ -528,12 +635,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'eltog':{const t=b.dataset.t;S.elW.on[t]=!S.elW.on[t];refresh();break}
  case'elcnt':{const k=b.dataset.s;S.elW.sup[k]=Math.max(0,(S.elW.sup[k]||0)+(+b.dataset.d));refresh();break}
  case'elsave':elSave(b);break;
+ case'hrop':S.hrOpen=S.hrOpen===b.dataset.n?null:b.dataset.n;refresh();break;
+ case'hrset':hrSave(b.dataset.n,b.dataset.t,0);break;
+ case'hrmin':{const v=+($('#hrm')||{}).value||0;if(v<1){toast('اكتبي عدد الدقائق');break}hrSave(b.dataset.n,'',v);break}
+ case'hrrep':hrRunRep();break;
  case'eldel':{const k='e'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.elD=await run('elDel',S.u,S.p,b.dataset.id,S.elD.from,S.elD.to);toast('تم الحذف');refresh()}catch(err){toast(emsg(err))}break}
  case'elrep':elRunRep();break;
  case'print':try{window.print()}catch(err){toast('الطباعة ما اشتغلت من هنا، جربي من الكمبيوتر')}break;
  }});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='eldate'&&t.value){S.elDate=t.value;loadEl()}if(t.id==='elty'){elRepUI();S.elR=null;refresh()}if(t.id==='elmo'||t.id==='elf'||t.id==='elt'||t.id==='elsem'||t.id==='elnotes'){S.elR=null;refresh()}if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
-let xqt;document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('eln')&&S.elW)S.elW.notes[e.target.dataset.t]=e.target.value;if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='hrdate'&&t.value){S.hrDate=t.value;S.hrOpen=null;loadHr()}if(t.id==='hrty'){hrRepUI();S.hrR=null;refresh()}if(t.id==='eldate'&&t.value){S.elDate=t.value;loadEl()}if(t.id==='elty'){elRepUI();S.elR=null;refresh()}if(t.id==='elmo'||t.id==='elf'||t.id==='elt'||t.id==='elsem'||t.id==='elnotes'){S.elR=null;refresh()}if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
+let xqt;document.addEventListener('input',e=>{if(e.target.id==='hrq'){const q=hnorm(e.target.value);document.querySelectorAll('.hrr').forEach(r=>r.style.display=!q||r.dataset.n.indexOf(q)>-1?'':'none')}if(e.target.classList&&e.target.classList.contains('eln')&&S.elW)S.elW.notes[e.target.dataset.t]=e.target.value;if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lu'))doLogin($('#lu').value.trim(),$('#lp').value.trim())});
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
 
