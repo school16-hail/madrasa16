@@ -194,6 +194,7 @@ body.out .top{display:none}
 .hrs thead th.v{width:4.8%}.hrs .hrj{font-size:8.5px}
 .upc{margin-bottom:10px}.uph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.upr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14px}.upr button{min-height:40px;padding:0 10px;font-size:13px}
 a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1A7F45;color:#fff;font-weight:700;text-decoration:none}
+.upt{background:var(--bg);border:1px dashed var(--mut);border-radius:12px;padding:8px 10px;margin:6px 0}.upt b{font-size:14px}
 </style>
 </head>
 <body>
@@ -650,9 +651,11 @@ function upDyn(){const D=S.upD;if(!D)return'<p class="note">جاري التحم�
  const ph={};D.staff.forEach(s=>ph[s.n]=s.ph);
  return`<p class="note"><b>${G.length}</b> موظفة · <b>${G.reduce((a,g)=>a+g[1].length,0)}</b> يوم ينتظر الرفع</p>`+G.map(([n,L])=>{const url='https://wa.me/'+(ph[n]||'')+'?text='+encodeURIComponent(upMsg(n,L));
   return`<div class="card upc"><div class="uph"><b>${esc(n)}</b><span class="hrb a">${L.length===1?'يوم':L.length===2?'يومان':L.length<=10?L.length+' أيام':L.length+' يومًا'}</span></div>
-  ${L.map(r=>`<div class="upr"><span>${esc(r.t)} · ${DAYN[pd(r.d).getDay()]} ${esc(hnum(r.d))}</span><button class="ghost" data-act="upone" data-id="${esc(r.id)}">تم الرفع</button></div>`).join('')}
-  <div class="row" style="margin-top:8px">${upExcluded(n)?'':`<a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a>`}<button data-act="upall" data-n="${esc(n)}">تم رفع الكل</button></div></div>`}).join('')}
-async function upMark(ids){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD=await run('hrUp',S.u,S.p,ids,true,ymd(t),today());toast('تم ✓');refresh()}catch(e){toast(emsg(e))}}
+  ${L.map(r=>`<div class="upr"><span>${esc(r.t)} · ${DAYN[pd(r.d).getDay()]} ${esc(hnum(r.d))}</span><button class="ghost" data-act="uppick" data-k="${esc(r.id)}">تم الرفع</button></div>${S.upPick===r.id?upTypes(r.id):''}`).join('')}
+  <div class="row" style="margin-top:8px">${upExcluded(n)?'':`<a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a>`}<button data-act="uppick" data-k="all:${esc(n)}">تم رفع الكل</button></div>${S.upPick==='all:'+n?upTypes('all:'+n):''}</div>`}).join('')}
+const UP_LEAVE=HR_TYPES.filter(t=>!UP_TYPES.includes(t));
+const upTypes=k=>`<div class="upt"><b>وش نوع الإجازة اللي انرفعت؟</b><div class="elg">${UP_LEAVE.map(t=>`<button class="elc" data-act="upset" data-k="${esc(k)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><button class="ghost" data-act="uppick" data-k="">إلغاء</button></div>`;
+async function upMark(ids,type){const t=pd(today());t.setDate(t.getDate()-180);try{S.upD=await run('hrUp',S.u,S.p,ids,true,ymd(t),today(),type);S.upPick=null;toast('تم الرفع ✓ ('+type+')');refresh()}catch(e){toast(emsg(e))}}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel')S.sure=null;
  switch(a){
@@ -689,8 +692,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrset':hrSave(b.dataset.n,b.dataset.t,0);break;
  case'hrmin':{const v=+($('#hrm')||{}).value||0;if(v<1){toast('اكتبي عدد الدقائق');break}hrSave(b.dataset.n,'',v);break}
  case'hrrep':hrRunRep();break;
- case'upone':upMark([b.dataset.id]);break;
- case'upall':{const g=upPending().find(x=>x[0]===b.dataset.n);if(g)upMark(g[1].map(r=>r.id));break}
+ case'uppick':S.upPick=b.dataset.k||null;refresh();break;
+ case'upset':{const k=b.dataset.k;let ids=[k];if(k.indexOf('all:')===0){const g=upPending().find(x=>x[0]===k.slice(4));ids=g?g[1].map(r=>r.id):[]}if(ids.length)upMark(ids,b.dataset.t);break}
  case'eldel':{const k='e'+b.dataset.id;if(S.sure!==k){S.sure=k;refresh();break}S.sure=null;try{S.elD=await run('elDel',S.u,S.p,b.dataset.id,S.elD.from,S.elD.to);toast('تم الحذف');refresh()}catch(err){toast(emsg(err))}break}
  case'elrep':elRunRep();break;
  case'print':try{window.print()}catch(err){toast('الطباعة ما اشتغلت من هنا، جربي من الكمبيوتر')}break;
