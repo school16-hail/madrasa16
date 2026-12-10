@@ -195,6 +195,10 @@ body.out .top{display:none}
 .upc{margin-bottom:10px}.uph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.upr{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0;font-size:14px}.upr button{min-height:40px;padding:0 10px;font-size:13px}
 a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1A7F45;color:#fff;font-weight:700;text-decoration:none}
 .upt{background:var(--bg);border:1px dashed var(--mut);border-radius:12px;padding:8px 10px;margin:6px 0}.upt b{font-size:14px}
+.hrp td,.hrp th{font-size:12px}.hrp .pok{color:#1A7F45;font-weight:700}@media print{#ver{display:none}.hrg .hrp td,.hrg .hrp tbody th{height:27px;font-size:12px}.hrg .hrp thead th{font-size:12px;padding:4px!important}.hrg .hrp .hrj{font-size:11px}}
+.hrst.h3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hrbs{display:flex;flex-direction:column;gap:3px;align-items:flex-end}.hrb.m{background:#EDE6F7;color:#5B3A99}
+.hrpm{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.hrpm>b{font-size:14px}.hrds{font-size:10px;text-align:right!important;white-space:normal!important;line-height:1.5}
 </style>
 </head>
 <body>
@@ -549,36 +553,39 @@ function hMonths(){const out=[],seen={};const t=pd(today());for(let i=0;i<420;i+
  out.forEach(o=>{const e=pd(o.from);for(let i=1;i<32;i++){const d=new Date(e);d.setDate(e.getDate()+i);const ds=ymd(d),h=hparts(ds);if(h.y+'-'+h.m!==o.k)break;o.to=ds}});return out}
 const schoolDays=(f,t)=>{const out=[];for(let d=pd(f);d<=pd(t);d.setDate(d.getDate()+1))if(d.getDay()<5)out.push(ymd(d));return out};
 const recOf=(D,ds,n)=>D.recs.find(x=>x.d===ds&&x.n===n);
+const dayInf=(D,ds,n)=>{const L=D.recs.filter(x=>x.d===ds&&x.n===n),a=L.find(x=>x.t);return{t:a?a.t:'',late:L.filter(x=>x.m&&x.k!=='mid').reduce((s,x)=>s+x.m,0),mid:L.filter(x=>x.m&&x.k==='mid').reduce((s,x)=>s+x.m,0)}};
+const durTxt=m=>{const h=Math.floor(m/60),r=m%60;if(!h)return m+' د';return(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(r?' و'+r+' د':'')};
 const hhmm=m=>Math.floor(m/60)+':'+pad(m%60);
 async function loadHr(){S.hrDate=S.hrDate||today();try{S.hrD=await run('hrData',S.u,S.p,S.hrDate,S.hrDate);refresh()}catch(e){toast(emsg(e))}}
 function hrStatic(){return`<h2>رصد الموظفات</h2><div class="row" style="margin-bottom:6px"><label style="max-width:220px">اليوم<input type="date" id="hrdate" value="${S.hrDate||today()}" max="${today()}"></label></div><input id="hrq" placeholder="ابحثي باسم الموظفة" style="margin-bottom:10px">`}
 function hrDyn(){const D=S.hrD;if(!D)return'<p class="note">جاري التحميل…</p>';const ds=S.hrDate||today();
  if(!D.staff.length)return'<div class="card"><b>ما فيه أسماء موظفات للحين.</b><p class="note">أضيفي صفحة «سجل الموظفات» في ملف قوقل من ملف الاستيراد.</p></div>';
- const ab=D.recs.filter(x=>x.d===ds&&x.t).length,lt=D.recs.filter(x=>x.d===ds&&x.m).length;
- let h=`<p class="note">${esc(DAYN[pd(ds).getDay()])} ${esc(hd(ds))} · غائبات ${ab} · استئذان ${lt}</p>`;
- h+=D.staff.map(s=>{const r=recOf(D,ds,s.n),open=S.hrOpen===s.n;
-  const badge=r?(r.t?`<span class="hrb a">${esc(r.t)}</span>`:`<span class="hrb l">استئذان ${r.m} د</span>`):'<span class="hrb p">حاضرة</span>';
+ const ab=D.recs.filter(x=>x.d===ds&&x.t).length,lt=D.recs.filter(x=>x.d===ds&&x.m&&x.k!=='mid').length,md=D.recs.filter(x=>x.d===ds&&x.m&&x.k==='mid').length;
+ let h=`<p class="note">${esc(DAYN[pd(ds).getDay()])} ${esc(hd(ds))} · غائبات ${ab} · تأخير ${lt} · استئذان أثناء الدوام ${md}</p>`;
+ h+=D.staff.map(s=>{const I=dayInf(D,ds,s.n),r=I.t||I.late||I.mid?I:null,open=S.hrOpen===s.n;
+  const badge=I.t?`<span class="hrb a">${esc(I.t)}</span>`:(I.late||I.mid)?`<span class="hrbs">${I.late?`<span class="hrb l">تأخير ${I.late} د</span>`:''}${I.mid?`<span class="hrb m">استئذان ${esc(durTxt(I.mid))}</span>`:''}</span>`:'<span class="hrb p">حاضرة</span>';
   let x=`<div class="hrr ${open?'open':''}" data-n="${esc(hnorm(s.n))}"><button class="hrh" data-act="hrop" data-n="${esc(s.n)}"><span><b>${esc(s.n)}</b><small>${esc(s.job)}</small></span>${badge}</button>`;
   if(open)x+=`<div class="hrp"><div class="elg"><button class="elc ${!r?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="">حاضرة</button>${HR_TYPES.map(t=>`<button class="elc ${r&&r.t===t?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-   <div class="row" style="align-items:flex-end"><label style="flex:1">استئذان (عدد الدقائق)<input type="number" inputmode="numeric" min="1" id="hrm" value="${r&&r.m?r.m:''}" placeholder="مثل: 5"></label><button data-act="hrmin" data-n="${esc(s.n)}">حفظ الاستئذان</button></div></div>`;
+   <div class="hrpm"><b>استئذان بداية الدوام (تأخير)</b><div class="row" style="align-items:flex-end"><label style="flex:1">عدد الدقائق<input type="number" inputmode="numeric" min="0" id="hrm" value="${I.late||''}" placeholder="مثل: 5"></label><button data-act="hrmin" data-n="${esc(s.n)}" data-k="">حفظ</button></div></div>
+   <div class="hrpm"><b>استئذان أثناء الدوام</b><div class="elg">${[[60,'ساعة'],[120,'ساعتين'],[180,'3 ساعات']].map(q=>`<button class="elc" data-act="hrq" data-v="${q[0]}">${q[1]}</button>`).join('')}</div><div class="row" style="align-items:flex-end"><label style="flex:1">المدة بالدقائق<input type="number" inputmode="numeric" min="0" id="hrm2" value="${I.mid||''}" placeholder="مثل: 90"></label><button data-act="hrmin" data-n="${esc(s.n)}" data-k="أثناء الدوام">حفظ</button></div><span class="note">لمسح الاستئذان اكتبي 0 واحفظي.</span></div></div>`;
   return x+'</div>'}).join('');return h}
-async function hrSave(n,t,m){const ds=S.hrDate||today();try{S.hrD=await run('hrSet',S.u,S.p,ds,n,t,m,'',ds,ds);S.hrOpen=null;toast('تم الحفظ ✓');refresh()}catch(e){toast(emsg(e))}}
+async function hrSave(n,t,m,k){const ds=S.hrDate||today();try{S.hrD=await run('hrSet',S.u,S.p,ds,n,t,m,'',ds,ds,k);S.hrOpen=null;toast('تم الحفظ ✓');refresh()}catch(e){toast(emsg(e))}}
 /* التقارير */
 function hrRepStatic(){const ms=hMonths(),mo=ms.map(o=>`<option value="${o.from}|${o.to}">${o.name}</option>`).join('');
  return`<h2 class="noprint">تقارير الموظفات</h2><div class="card noprint"><div class="rcard">
- <label>التقرير<select id="hrty"><option value="g">رصد غياب الشهر</option><option value="l">الاستئذان الشهري (دقائق)</option><option value="s">الملخص الشهري</option><option value="y">الملخص السنوي (لعدة أشهر)</option><option value="e">تقرير موظفة</option><option value="qa">مساءلة غياب</option><option value="ql">مساءلة تأخر / استئذان</option></select></label>
+ <label>التقرير<select id="hrty"><option value="g">رصد غياب الشهر</option><option value="l">الاستئذان الشهري (دقائق)</option><option value="p">المنضبطات (بدون غياب ولا استئذان)</option><option value="s">الملخص الشهري</option><option value="y">الملخص السنوي (لعدة أشهر)</option><option value="mid">الاستئذان أثناء الدوام (لعدة أشهر)</option><option value="e">تقرير موظفة</option><option value="qa">مساءلة غياب</option><option value="ql">مساءلة تأخر / استئذان</option></select></label>
  <label id="hrm1w">الشهر<select id="hrm1">${mo}</select></label><label id="hrm2w" style="display:none">إلى شهر<select id="hrm2">${mo}</select></label>
  <label id="hrsw" style="display:none">الموظفة<select id="hrs"></select></label>
  <label id="hrd1w" style="display:none">من يوم<input type="date" id="hrd1" max="${today()}"></label><label id="hrd2w" style="display:none">إلى يوم<input type="date" id="hrd2" max="${today()}"></label>
  <button data-act="hrrep">عرض</button></div></div>`}
 function hrRepUI(){const v=$('#hrty').value,sh=(id,on)=>{$('#'+id).style.display=on?'':'none'};
- sh('hrm1w',['g','l','s','y','e'].includes(v));sh('hrm2w',['y','e'].includes(v));sh('hrsw',['e','qa','ql'].includes(v));sh('hrd1w',['qa','ql'].includes(v));sh('hrd2w',v==='qa');
- $('#hrm1w').firstChild.textContent=['y','e'].includes(v)?'من شهر':'الشهر';
+ sh('hrm1w',['g','l','s','y','e','p','mid'].includes(v));sh('hrm2w',['y','e','mid'].includes(v));sh('hrsw',['e','qa','ql'].includes(v));sh('hrd1w',['qa','ql'].includes(v));sh('hrd2w',v==='qa');
+ $('#hrm1w').firstChild.textContent=['y','e','mid'].includes(v)?'من شهر':'الشهر';
  if(['e','qa','ql'].includes(v)&&!$('#hrs').options.length)hrStaffOpts()}
 async function hrStaffOpts(){try{const D=S.hrD&&S.hrD.staff.length?S.hrD:await run('hrData',S.u,S.p,today(),today());$('#hrs').innerHTML=D.staff.map(s=>`<option>${esc(s.n)}</option>`).join('')}catch(e){toast(emsg(e))}}
 async function hrRunRep(){const v=$('#hrty').value;let from,to;
  if(['qa','ql'].includes(v)){from=$('#hrd1').value;to=v==='qa'?($('#hrd2').value||from):from;if(!from)return toast('اختاري اليوم')}
- else{const a=$('#hrm1').value.split('|');from=a[0];to=a[1];if(['y','e'].includes(v)){const b=$('#hrm2').value.split('|');if(b[0]<from){to=a[1];from=b[0]}else to=b[1]}}
+ else{const a=$('#hrm1').value.split('|');from=a[0];to=a[1];if(['y','e','mid'].includes(v)){const b=$('#hrm2').value.split('|');if(b[0]<from){to=a[1];from=b[0]}else to=b[1]}}
  if(from>to)return toast('تأكدي من التواريخ');
  try{const R=await run('hrData',S.u,S.p,from,to);R.kind=v;R.who=$('#hrs').value;R.mname=$('#hrm1').selectedOptions[0].text;S.hrR=R;refresh()}catch(e){toast(emsg(e))}}
 function hrHead(title,sub){return`<div class="elh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر والروضة السابعة عشر</div><img src="${MOE}" alt="وزارة التعليم"></div><h2 class="elti">${title}</h2>${sub?`<div class="spd">${sub}</div>`:''}`}
@@ -591,26 +598,26 @@ const hrPer=R=>'من '+esc(hnum(R.from))+' إلى '+esc(hnum(R.to));
 function hrGrid(R,minutes){const days=schoolDays(R.from,R.to);
  const cg=`<colgroup><col style="width:18px"><col style="width:118px">${days.map(()=>'<col>').join('')}${minutes?'<col style="width:34px"><col style="width:30px"><col style="width:56px">':'<col style="width:30px">'}</colgroup>`;
  const head=`<tr><th rowspan="2">م</th><th rowspan="2">الاسم</th>${days.map(d=>`<th class="hdn">${['أحد','اثن','ثلا','أرب','خمس'][pd(d).getDay()]}</th>`).join('')}${minutes?'<th rowspan="2">مجموع الدقائق</th><th rowspan="2">الساعات</th><th rowspan="2">الإجراء المتخذ</th>':'<th rowspan="2">عدد الأيام</th>'}</tr><tr>${days.map(d=>`<th class="hdn">${hparts(d).d}</th>`).join('')}</tr>`;
- const rows=R.staff.map((s,i)=>{let tot=0;const cells=days.map(d=>{const r=recOf(R,d,s.n);if(!r)return'<td></td>';if(minutes){if(!r.m)return'<td></td>';tot+=r.m;return`<td class="hrc cm">${r.m}</td>`}if(!r.t)return'<td></td>';tot++;return`<td class="hrc ${hcls(r.t)}">${esc(HR_SH[r.t]||r.t)}</td>`}).join('');
+ const rows=R.staff.map((s,i)=>{let tot=0;const cells=days.map(d=>{const r=recOf(R,d,s.n)||{};if(!r.d&&!minutes)return'<td></td>';if(minutes){const lm=dayInf(R,d,s.n).late;if(!lm)return'<td></td>';tot+=lm;return`<td class="hrc cm">${lm}</td>`}if(!r.t)return'<td></td>';tot++;return`<td class="hrc ${hcls(r.t)}">${esc(HR_SH[r.t]||r.t)}</td>`}).join('');
   return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th>${cells}${minutes?`<td><b>${tot||''}</b></td><td>${tot?hhmm(tot):''}</td><td></td>`:`<td><b>${tot||''}</b></td>`}</tr>`}).join('');
  const legend=minutes?'':`<div class="hrleg">${HR_TYPES.map(t=>`<span class="${hcls(t)}"><b>${esc(HR_SH[t])}</b> ${esc(t)}</span>`).join('')}</div>`;
  const inR=R.recs.filter(r=>days.includes(r.d)&&R.staff.some(s=>s.n===r.n));
- const st=minutes?(()=>{const L=inR.filter(r=>r.m),tm=L.reduce((a,r)=>a+r.m,0);return hrStats([[L.length,'حالة استئذان'],[new Set(L.map(r=>r.n)).size,'موظفة استأذنت'],[tm,'مجموع الدقائق'],[hhmm(tm),'ساعة']])})()
+ const st=minutes?(()=>{const L=inR.filter(r=>r.m&&r.k!=='mid'),tm=L.reduce((a,r)=>a+r.m,0);return hrStats([[L.length,'حالة تأخير'],[new Set(L.map(r=>r.n)).size,'موظفة تأخرت'],[tm,'مجموع الدقائق'],[hhmm(tm),'ساعة']])})()
   :(()=>{const L=inR.filter(r=>r.t),C={};L.forEach(r=>C[r.t]=(C[r.t]||0)+1);const top=Object.entries(C).sort((a,b)=>b[1]-a[1])[0];return hrStats([[L.length,'يوم غياب وإجازة'],[new Set(L.map(r=>r.n)).size,'موظفة'],[(C['غياب بدون عذر']||0),'غياب بدون عذر'],[top?esc(top[0]):'—','الأكثر تكرارًا']])})();
  return LAND+`<div class="sp el hrg">${hrHead(minutes?`كشف الاستئذان (دقائق التأخير) لشهر ${esc(R.mname)}`:`رصد غياب الموظفات لشهر ${esc(R.mname)}`,hrPer(R))}${st}<table class="stt hrt hrgt">${cg}<thead>${head}</thead><tbody>${rows}</tbody></table>${legend}${hrSig(R)}</div>`}
 function hrSum(R,title){const C={};R.staff.forEach(s=>{C[s.n]={m:0,tot:0};HR_TYPES.forEach(t=>C[s.n][t]=0)});
- R.recs.forEach(r=>{const c=C[r.n];if(!c)return;if(r.t){c[r.t]++;c.tot++}if(r.m)c.m+=r.m});
- const head=`<tr><th>م</th><th>الاسم</th><th>المسمى</th>${HR_TYPES.map(t=>`<th class="v"><span>${esc(t)}</span></th>`).join('')}<th class="v"><span>استئذان (دقيقة)</span></th><th class="v"><span>إجمالي الغياب</span></th></tr>`;
- const rows=R.staff.map((s,i)=>{const c=C[s.n];return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td>${HR_TYPES.map(t=>`<td>${c[t]||''}</td>`).join('')}<td>${c.m||''}</td><td><b>${c.tot||''}</b></td></tr>`}).join('');
- const T={m:0,tot:0};HR_TYPES.forEach(t=>T[t]=R.staff.reduce((a,s)=>a+C[s.n][t],0));T.m=R.staff.reduce((a,s)=>a+C[s.n].m,0);T.tot=R.staff.reduce((a,s)=>a+C[s.n].tot,0);
- return LAND+`<div class="sp el hrg">${hrHead(title,hrPer(R))}${hrStats([[T.tot,'يوم غياب وإجازة'],[R.staff.filter(s=>C[s.n].tot).length,'موظفة غابت'],[T['غياب بدون عذر']||0,'غياب بدون عذر'],[T.m,'دقيقة استئذان']])}<table class="stt hrt hrs"><thead>${head}</thead><tbody>${rows}<tr class="tot"><th colspan="3">الإجمالي</th>${HR_TYPES.map(t=>`<td>${T[t]||''}</td>`).join('')}<td>${T.m||''}</td><td>${T.tot||''}</td></tr></tbody></table>${hrChart(HR_TYPES.map(t=>[t,T[t],hcls(t)]),'توزيع الغياب والإجازات حسب النوع (عدد الأيام)')}${hrSig(R)}</div>`}
+ R.recs.forEach(r=>{const c=C[r.n];if(!c)return;if(r.t){c[r.t]++;c.tot++}if(r.m){if(r.k==='mid')c.mid=(c.mid||0)+r.m;else c.m+=r.m}});
+ const head=`<tr><th>م</th><th>الاسم</th><th>المسمى</th>${HR_TYPES.map(t=>`<th class="v"><span>${esc(t)}</span></th>`).join('')}<th class="v"><span>تأخير (دقيقة)</span></th><th class="v"><span>استئذان أثناء الدوام</span></th><th class="v"><span>إجمالي الغياب</span></th></tr>`;
+ const rows=R.staff.map((s,i)=>{const c=C[s.n];return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td>${HR_TYPES.map(t=>`<td>${c[t]||''}</td>`).join('')}<td>${c.m||''}</td><td>${c.mid?hhmm(c.mid):''}</td><td><b>${c.tot||''}</b></td></tr>`}).join('');
+ const T={m:0,tot:0};HR_TYPES.forEach(t=>T[t]=R.staff.reduce((a,s)=>a+C[s.n][t],0));T.m=R.staff.reduce((a,s)=>a+C[s.n].m,0);T.mid=R.staff.reduce((a,s)=>a+(C[s.n].mid||0),0);T.tot=R.staff.reduce((a,s)=>a+C[s.n].tot,0);
+ return LAND+`<div class="sp el hrg">${hrHead(title,hrPer(R))}${hrStats([[T.tot,'يوم غياب وإجازة'],[R.staff.filter(s=>C[s.n].tot).length,'موظفة غابت'],[T['غياب بدون عذر']||0,'غياب بدون عذر'],[T.m,'دقيقة تأخير']])}<table class="stt hrt hrs"><thead>${head}</thead><tbody>${rows}<tr class="tot"><th colspan="3">الإجمالي</th>${HR_TYPES.map(t=>`<td>${T[t]||''}</td>`).join('')}<td>${T.m||''}</td><td>${T.mid?hhmm(T.mid):''}</td><td>${T.tot||''}</td></tr></tbody></table>${hrChart(HR_TYPES.map(t=>[t,T[t],hcls(t)]),'توزيع الغياب والإجازات حسب النوع (عدد الأيام)')}${hrSig(R)}</div>`}
 const staffOf=R=>R.staff.find(s=>s.n===R.who)||{n:R.who||''};
 const infoTbl=s=>`<table class="stt hrq"><tr><th>اسم المدرسة</th><td colspan="3">الابتدائية السادسة عشر والروضة السابعة عشر</td><th>السجل المدني</th><td colspan="2">${esc(s.cid||'')}</td></tr><tr><th>الاسم</th><th>المسمى الوظيفي</th><th>التخصص</th><th>الرقم الوظيفي</th><th>المستوى/ الدرجة</th><th colspan="2">العمل الحالي</th></tr><tr><td>${esc(s.n)}</td><td>${esc(s.job||'')}</td><td>${esc(s.spec||'')}</td><td>${esc(s.eno||'')}</td><td>${esc(s.lvl||'')}</td><td colspan="2">${esc(s.work||'')}</td></tr></table>`;
-function hrEmp(R){const s=staffOf(R),L=R.recs.filter(r=>r.n===s.n).sort((a,b)=>a.d<b.d?-1:1);const C={};let m=0;L.forEach(r=>{if(r.t)C[r.t]=(C[r.t]||0)+1;if(r.m)m+=r.m});
+function hrEmp(R){const s=staffOf(R),L=R.recs.filter(r=>r.n===s.n).sort((a,b)=>a.d<b.d?-1:1);const C={};let m=0,mid=0;L.forEach(r=>{if(r.t)C[r.t]=(C[r.t]||0)+1;if(r.m){if(r.k==='mid')mid+=r.m;else m+=r.m}});
  return`<div class="sp el">${hrHead('تقرير غيابات موظفة',hrPer(R))}${infoTbl(s)}
- <div class="kp" style="margin:12px 0"><div><b>${L.filter(r=>r.t).length}</b><span>أيام الغياب والإجازات</span></div><div><b>${m}</b><span>دقائق الاستئذان</span></div><div><b>${m?hhmm(m):'0'}</b><span>ساعات الاستئذان</span></div></div>
+ <div class="kp" style="margin:12px 0"><div><b>${L.filter(r=>r.t).length}</b><span>أيام الغياب والإجازات</span></div><div><b>${m}</b><span>دقائق التأخير</span></div><div><b>${mid?hhmm(mid):'0'}</b><span>استئذان أثناء الدوام (ساعة)</span></div></div>
  ${Object.keys(C).length?`<table class="stt"><thead><tr><th>النوع</th><th>عدد الأيام</th></tr></thead><tbody>${Object.entries(C).map(([k,v])=>`<tr><th class="sl">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>`:''}
- <table class="stt" style="margin-top:12px"><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${L.length?L.map((r,i)=>`<tr><td>${i+1}</td><td>${DAYN[pd(r.d).getDay()]}</td><td>${esc(hnum(r.d))}</td><td>${r.t?esc(r.t):'استئذان '+r.m+' دقيقة'}</td></tr>`).join(''):'<tr><td colspan="4">لا يوجد غياب أو استئذان في هذه الفترة</td></tr>'}</tbody></table>${hrSig(R)}</div>`}
+ <table class="stt" style="margin-top:12px"><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${L.length?L.map((r,i)=>`<tr><td>${i+1}</td><td>${DAYN[pd(r.d).getDay()]}</td><td>${esc(hnum(r.d))}</td><td>${r.t?esc(r.t):r.k==='mid'?'استئذان أثناء الدوام '+durTxt(r.m):'تأخير '+r.m+' دقيقة'}</td></tr>`).join(''):'<tr><td colspan="4">لا يوجد غياب أو استئذان في هذه الفترة</td></tr>'}</tbody></table>${hrSig(R)}</div>`}
 function hrQA(R){const s=staffOf(R),pr=esc(R.principal||S.principal||'');
  return`<div class="sp el hrf">${hrHead('مساءلــة الغيـــاب','الاستمارة ( و . م . ع . ن -04-02 )')}${infoTbl(s)}
  <p>أنه في يوم ( ${DAYN[pd(R.from).getDay()]} ) الموافق ${esc(hnum(R.from))} تغيبت عن العمل إلى يوم ( ${DAYN[pd(R.to).getDay()]} ) الموافق ${esc(hnum(R.to))}</p>
@@ -621,7 +628,7 @@ function hrQA(R){const s=staffOf(R),pr=esc(R.principal||S.principal||'');
  <h4>( 3 ) قرار قائدة المدرسة / المديرة المباشرة:</h4><p>[ &nbsp; ] تحتسب لها إجازة مرضية بعد التأكد من نظامية التقرير.<br>[ &nbsp; ] يحتسب غيابها من رصيدها للإجازات الاضطرارية لقبول عذرها إذا كان رصيدها يسمح وإلا يحسم عليها.<br>[ &nbsp; ] يعتمد الحسم لعدم قبول عذرها.</p>
  <div class="hrnote"><b>ملاحظات هامة:</b><br>• تستكمل الاستمارة من المديرة المباشرة وإصدار القرار بموجبه.<br>• إذا سبق إجازة نهاية الأسبوع غياب وألحقها غياب احتسبت مدة الغياب كاملة.<br>• يجب أن توضح المتغيبة أسباب غيابها فور تسلمها الاستمارة وتعيدها لمديرتها المباشرة.<br>• تعطى المتغيبة مدة أسبوع لتقديم ما يؤيد عذرها، فإذا انقضت المدة الزمنية تستكمل الاستمارة ويتم الحسم.</div>
  <div class="hrl"><span>اسم المديرة: ${pr}</span><span>التوقيع: ....................</span></div></div>`}
-function hrQL(R){const s=staffOf(R),r=recOf(R,R.from,s.n),pr=esc(R.principal||S.principal||'');
+function hrQL(R){const s=staffOf(R),r={m:dayInf(R,R.from,s.n).late},pr=esc(R.principal||S.principal||'');
  return`<div class="sp el hrf">${hrHead('مساءلة عن تأخر / انصراف','')}${infoTbl(s)}
  <p>السلام عليكم ورحمة الله وبركاته<br>أنه في يوم ( ${DAYN[pd(R.from).getDay()]} ) الموافق ${esc(hnum(R.from))}</p>
  <p>[ ${r&&r.m?'✓':'&nbsp;&nbsp;'} ] تأخركم عن بداية الدوام ${r&&r.m?`( ${r.m} دقيقة )`:'وحضوركم الساعة: ............'}<br>[ &nbsp;&nbsp; ] عدم تواجدكم أثناء الجولة التفقدية وذلك من الساعة ........ إلى الساعة ........<br>[ &nbsp;&nbsp; ] انصرافكم مبكرًا قبل نهاية الدوام من الساعة ........</p>
@@ -632,8 +639,21 @@ function hrQL(R){const s=staffOf(R),r=recOf(R,R.from,s.n),pr=esc(R.principal||S.
  <h4>رأي مديرة المدرسة:</h4><p>[ &nbsp;&nbsp; ] عذرها مقبول<br>[ &nbsp;&nbsp; ] عذرها غير مقبول ويحسم عليها</p>
  <div class="hrl"><span>مديرة المدرسة: ${pr}</span><span>التوقيع: ....................</span></div>
  <div class="hrnote">ملاحظة: ترفق بطاقة المساءلة مع أصل القرار في حالة عدم قبول العذر لحفظها بملف الإدارة، وأصله لملفها بالمدرسة.</div></div>`}
+function hrPunct(R){const pw=hnorm(R.principal||S.principal||'').split(' ').filter(Boolean);const isP=n=>pw.length&&pw.every(w=>hnorm(n).includes(w));
+ const staff=R.staff.filter(s=>!isP(s.n)),X={};R.recs.forEach(r=>{if(r.t||r.m)X[r.n]=1});
+ const ok=staff.filter(s=>!X[s.n]),pc=staff.length?Math.round(ok.length/staff.length*100):0;
+ const rows=ok.map((s,i)=>`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td><td class="pok">✓ منضبطة</td></tr>`).join('');
+ return LAND+`<div class="sp el hrg">${hrHead('بيان الموظفات المنضبطات لشهر '+esc(R.mname),hrPer(R))}${hrStats([[ok.length,'موظفة منضبطة'],[staff.length,'إجمالي الموظفات'],[pc+'%','نسبة الانضباط']]).replace('class="hrst"','class="hrst h3"')}
+ <table class="stt hrt hrp"><thead><tr><th>م</th><th>الاسم</th><th>المسمى الوظيفي</th><th>الحالة</th></tr></thead><tbody>${rows||'<tr><td colspan="4">لا يوجد</td></tr>'}</tbody></table>
+ <p class="hrleg" style="display:block">يشمل البيان الموظفات اللي ما سُجّل عليهن أي غياب أو إجازة أو استئذان خلال الشهر.</p>${hrSig(R)}</div>`}
+function hrMid(R){const G={};R.recs.filter(r=>r.m&&r.k==='mid').sort((a,b)=>a.d<b.d?-1:1).forEach(r=>{(G[r.n]=G[r.n]||[]).push(r)});
+ const staff=R.staff.filter(s=>G[s.n]);let tm=0,tc=0;
+ const rows=staff.map((s,i)=>{const L=G[s.n],m=L.reduce((a,r)=>a+r.m,0);tm+=m;tc+=L.length;return`<tr><td>${i+1}</td><th class="sl hrn">${esc(s.n)}</th><td class="hrj">${esc(s.job)}</td><td>${L.length}</td><td><b>${hhmm(m)}</b></td><td class="hrds">${L.map(r=>esc(hparts(r.d).d+'/'+hparts(r.d).m)+' ('+esc(durTxt(r.m))+')').join('، ')}</td></tr>`}).join('');
+ return LAND+`<div class="sp el hrg">${hrHead('بيان الاستئذان أثناء الدوام',hrPer(R))}${hrStats([[staff.length,'موظفة استأذنت'],[tc,'مرة استئذان'],[hhmm(tm),'مجموع الساعات']]).replace('class="hrst"','class="hrst h3"')}
+ <table class="stt hrt hrp"><thead><tr><th>م</th><th>الاسم</th><th>المسمى الوظيفي</th><th>عدد المرات</th><th>المجموع (ساعة:دقيقة)</th><th>التواريخ والمدة</th></tr></thead><tbody>${rows||'<tr><td colspan="6">لا يوجد استئذان أثناء الدوام في هذه الفترة</td></tr>'}</tbody>${rows?`<tfoot><tr class="tot"><th colspan="3">الإجمالي</th><td>${tc}</td><td>${hhmm(tm)}</td><td></td></tr></tfoot>`:''}</table>
+ <p class="hrleg" style="display:block">لا يشمل التأخير في بداية الدوام.</p>${hrSig(R)}</div>`}
 function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري التقرير والشهر، واضغطي «عرض».</p>';
- const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات'),e:()=>hrEmp(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
+ const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات'),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
  return`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${body}</div>`}
 
 
@@ -690,7 +710,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'elsave':elSave(b);break;
  case'hrop':S.hrOpen=S.hrOpen===b.dataset.n?null:b.dataset.n;refresh();break;
  case'hrset':hrSave(b.dataset.n,b.dataset.t,0);break;
- case'hrmin':{const v=+($('#hrm')||{}).value||0;if(v<1){toast('اكتبي عدد الدقائق');break}hrSave(b.dataset.n,'',v);break}
+ case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
+ case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
  case'uppick':S.upPick=b.dataset.k||null;refresh();break;
  case'upset':{const k=b.dataset.k;let ids=[k];if(k.indexOf('all:')===0){const g=upPending().find(x=>x[0]===k.slice(4));ids=g?g[1].map(r=>r.id):[]}if(ids.length)upMark(ids,b.dataset.t);break}
@@ -707,6 +728,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 18</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 21</div>
 </body>
 </html>
