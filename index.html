@@ -202,6 +202,11 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .pubc{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;min-height:56px;padding:8px 12px;margin-bottom:8px;text-align:start;font-weight:500}.pubc span:first-child{display:flex;flex-direction:column}.pubc small{color:var(--mut);font-size:12px}
 
 @media screen{.rep{overflow-x:auto}}
+.sigs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;vertical-align:middle}.sigs img{height:46px;max-width:170px;vertical-align:middle}
+.sigb{min-height:36px;padding:0 10px;font-size:13px;border-radius:10px}
+.sigm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;display:flex;align-items:center;justify-content:center;padding:12px}
+.sigbox{background:#fff;color:#14203a;border-radius:16px;padding:14px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px}
+.sigbox canvas{width:100%;aspect-ratio:680/300;border:2px dashed #9aa6bf;border-radius:12px;background:#fff;touch-action:none}
 </style>
 </head>
 <body>
@@ -518,7 +523,7 @@ async function elRunRep(){const v=$('#elty').value;let from,to;if(v==='m'){const
  if(!from||!to||from>to)return toast('تأكدي من تاريخ البداية والنهاية');
  try{const R=fixRows(await run('elList',S.u,S.p,from,to));R.kind=v;R.notes=$('#elnotes').checked;R.sem=$('#elsem').value;S.elR=R;refresh()}catch(e){toast(emsg(e))}}
 function elHead(title,sub){return`<div class="elh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>الإدارة العامة للتعليم بحائل<br>الإدارة المدرسية<br>الابتدائية السادسة عشر للطفولة المبكرة</div><img src="${MOE}" alt="وزارة التعليم"></div><h2 class="elti">${title}</h2>${sub?`<div class="spd">${sub}</div>`:''}`}
-const elSig=R=>`<div class="sps"><div><b>مسؤولة المنصة:</b> ${esc(R.by)}<br>التوقيع: ..............................</div><div><b>المدير المباشر:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ..............................</div></div>`;
+const elSig=R=>`<div class="sps"><div><b>مسؤولة المنصة:</b> ${esc(R.by)}<br>التوقيع: ${sigSlot('a')}</div><div><b>المدير المباشر:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ${sigSlot('b')}</div></div>`;
 function supTxt(L){const c={};L.forEach(x=>{const k=SUPS[x.s]||'دعم';c[k]=(c[k]||0)+1});return Object.entries(c).map(([k,v])=>v>1?k+' ×'+v:k).join('، ')}
 function cell(R,ds,t){const L=R.rows.filter(x=>x.d===ds&&x.t===t);if(!L.length)return'<td class="elx"></td>';
  const parts=[];if(t===SUP)parts.push(supTxt(L));if(R.notes)L.forEach(x=>{if(x.n)parts.push(x.n)});
@@ -592,7 +597,7 @@ async function hrRunRep(){const v=$('#hrty').value;let from,to;
  if(from>to)return toast('تأكدي من التواريخ');
  try{const R=await run('hrData',S.u,S.p,from,to);R.kind=v;R.who=$('#hrs').value;R.mname=$('#hrm1').selectedOptions[0].text;S.hrR=R;refresh()}catch(e){toast(emsg(e))}}
 function hrHead(title,sub){return`<div class="elh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر والروضة السابعة عشر</div><img src="${MOE}" alt="وزارة التعليم"></div><h2 class="elti">${title}</h2>${sub?`<div class="spd">${sub}</div>`:''}`}
-const hrSig=R=>`<div class="sps"><div><b>مسؤولة المتابعة:</b> ${esc(R.by)}<br>التوقيع: ..............................</div><div><b>مديرة المدرسة:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ..............................</div></div>`;
+const hrSig=R=>`<div class="sps"><div><b>مسؤولة المتابعة:</b> ${esc(R.by)}<br>التوقيع: ${sigSlot('a')}</div><div><b>مديرة المدرسة:</b> ${esc(R.principal||S.principal||'')}<br>التوقيع: ${sigSlot('b')}</div></div>`;
 const LAND='<style>@media print{@page{size:A4 portrait;margin:8mm}}</style>';
 const hcls=t=>t==='غياب بعذر'||t==='غياب بدون عذر'?'ca':'cv';
 const hrChart=(items,title)=>{const it=items.filter(x=>x[1]);if(!it.length)return'';const mx=Math.max(...it.map(x=>x[1]));return`<div class="hrch"><b>${title}</b><div class="hrcols">${it.map(x=>`<div class="hrcol"><em>${x[1]}</em><i class="${x[2]||''}" style="height:${Math.max(4,x[1]/mx*100)}%"></i><span>${esc(x[0])}</span></div>`).join('')}</div></div>`};
@@ -696,6 +701,18 @@ async function pubSend(){const R=S.hrR,to=[];if($('#pubP')&&$('#pubP').checked)t
  try{S.pubSent=await run('pubAdd',S.u,S.p,{title:(HR_TITLES[R.kind]||(()=>'تقرير'))(R),kind:R.kind,from:R.from,to2:R.to,who:R.who||'',mname:R.mname||'',to});S.pubOpen=false;toast('تم الإرسال ✓ يظهر لهن في الصفحة الرئيسية');refresh()}catch(e){toast(emsg(e))}}
 const pdfTipBox=()=>`<div class="card noprint upt"><b>طريقة الإرسال:</b> في شاشة الطباعة اللي تطلع لك، اضغطي زر المشاركة ⬆️ فوق، واختاري <b>واتساب</b>، ثم المحادثة. ويروح التقرير ملف PDF بنفس الشكل.</div>`;
 function pdfShare(b){S.pdfTip=true;refresh();setTimeout(()=>window.print(),350)}
+
+/* ---------- التوقيع باليد ---------- */
+S.sig={};
+const canSign=k=>{const m=me();return k==='a'?m.admin:m.role==='مديرة المدرسة'};
+function sigSlot(k){const img=S.sig[k];return`<span class="sigs">${img?`<img src="${img}" alt="التوقيع">`:'<span class="sigd">..............................</span>'}${canSign(k)?`<button class="sigb noprint" data-act="sign" data-k="${k}">${img?'إعادة التوقيع':'✍️ وقّعي هنا'}</button>`:''}</span>`}
+function sigOpen(k){const w=document.createElement('div');w.className='sigm noprint';w.innerHTML=`<div class="sigbox"><b>وقّعي بإصبعك داخل المربع</b><canvas width="680" height="300"></canvas><div class="row"><button data-x="ok">حفظ التوقيع</button><button class="ghost" data-x="clr">مسح</button><button class="ghost" data-x="no">إلغاء</button></div></div>`;document.body.appendChild(w);
+ const c=w.querySelector('canvas'),x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14203a';let dn=false,used=false,lp=null;
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.addEventListener('pointerdown',e=>{dn=true;used=true;lp=pt(e);c.setPointerCapture(e.pointerId);e.preventDefault()});
+ c.addEventListener('pointermove',e=>{if(!dn)return;const p=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(p[0],p[1]);x.stroke();lp=p;e.preventDefault()});
+ const up=()=>{dn=false};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ w.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.x;if(!a)return;if(a==='clr'){x.clearRect(0,0,c.width,c.height);used=false;return}if(a==='ok'){if(!used)return toast('وقّعي أول');S.sig[k]=c.toDataURL('image/png')}w.remove();refresh()})}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel'&&a!=='pubdel')S.sure=null;
  switch(a){
@@ -733,6 +750,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
  case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
+ case'sign':sigOpen(b.dataset.k);break;
  case'pubopen':S.pubOpen=!S.pubOpen;refresh();break;
  case'pubsend':pubSend();break;
  case'pubview':S.pubId=b.dataset.id;S.tab='pub';mount();break;
@@ -753,6 +771,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 26</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 27</div>
 </body>
 </html>
