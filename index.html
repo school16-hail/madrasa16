@@ -272,7 +272,7 @@ const secTabs=()=>S.tab==='pub'?[]:S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):
 function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&S.tab!=='pub'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
  $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="tab" data-t="home">→ الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
- const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic}[S.tab];if(S.tab==='hrrep'&&!S.pubSent)run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
+ const st={abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic}[S.tab];if(S.tab==='hrrep')run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
  $('#view').innerHTML=(st?st():'')+'<div id="dyn"></div>';refresh()}
 function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=({home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrup:upDyn,hrrep:hrRepDyn,pub:pubDyn}[S.tab])()}
 async function loadDay(date){try{S.day=await run('getDay',S.u,S.p,date||S.date);S.date=S.day.date;refresh()}catch(e){toast(emsg(e))}}
@@ -591,7 +591,7 @@ function hrRepUI(){const v=$('#hrty').value,sh=(id,on)=>{$('#'+id).style.display
  $('#hrm1w').firstChild.textContent=['y','e','mid'].includes(v)?'من شهر':'الشهر';
  if(['e','qa','ql'].includes(v)&&!$('#hrs').options.length)hrStaffOpts()}
 async function hrStaffOpts(){try{const D=S.hrD&&S.hrD.staff.length?S.hrD:await run('hrData',S.u,S.p,today(),today());$('#hrs').innerHTML=D.staff.map(s=>`<option>${esc(s.n)}</option>`).join('')}catch(e){toast(emsg(e))}}
-async function hrRunRep(){const v=$('#hrty').value;let from,to;
+async function hrRunRep(){S.sig={};const v=$('#hrty').value;let from,to;
  if(['qa','ql'].includes(v)){from=$('#hrd1').value;to=v==='qa'?($('#hrd2').value||from):from;if(!from)return toast('اختاري اليوم')}
  else{const a=$('#hrm1').value.split('|');from=a[0];to=a[1];if(['y','e','mid'].includes(v)){const b=$('#hrm2').value.split('|');if(b[0]<from){to=a[1];from=b[0]}else to=b[1]}}
  if(from>to)return toast('تأكدي من التواريخ');
@@ -662,7 +662,7 @@ function hrMid(R){const G={};R.recs.filter(r=>r.m&&r.k==='mid').sort((a,b)=>a.d<
 function hrRepDyn(){const R=S.hrR;if(!R)return'<p class="note noprint" style="margin-top:14px">اختاري التقرير والشهر، واضغطي «عرض».</p>';
  const body={g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات',true),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R),qa:()=>hrQA(R),ql:()=>hrQL(R)}[R.kind]();
  return`<div class="row noprint" style="margin-top:16px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button>${['qa','ql'].includes(R.kind)?'':`<button class="ghost" data-act="pubopen">إرسال للمديرة والوكيلة في التطبيق</button>`}</div>${S.pdfTip?pdfTipBox():''}
- ${S.pubOpen?`<div class="card noprint upt"><b>لمن يظهر التقرير في التطبيق؟</b><label class="chkl"><input type="checkbox" id="pubP" checked> مديرة المدرسة</label><label class="chkl"><input type="checkbox" id="pubV" checked> وكيلة الشؤون الطلابية</label><div class="row" style="margin-top:6px"><button data-act="pubsend">إرسال</button><button class="ghost" data-act="pubopen">إلغاء</button></div></div>`:''}
+ ${S.pubOpen?`<div class="card noprint upt"><b>لمن يظهر التقرير في التطبيق؟</b><label class="chkl"><input type="checkbox" id="pubP" checked> مديرة المدرسة</label><label class="chkl"><input type="checkbox" id="pubV"> وكيلة الشؤون الطلابية</label><label class="chkl"><input type="checkbox" id="pubN"> مسؤولة نظام نور</label><p class="note" style="margin:4px 0">${S.sig.a?'✓ توقيعك بيظهر معه، والمديرة توقّع في خانتها.':'ما وقّعتي للحين. وقّعي تحت قبل الإرسال إذا تبين توقيعك يظهر.'}</p><div class="row" style="margin-top:6px"><button data-act="pubsend">إرسال</button><button class="ghost" data-act="pubopen">إلغاء</button></div></div>`:''}
  <div class="rep" style="padding:0;background:transparent">${body}</div>${pubSentList()}`}
 
 
@@ -691,20 +691,20 @@ const HR_TITLES={g:R=>'رصد غياب الموظفات لشهر '+R.mname,l:R=>
 const repBody=R=>({g:()=>hrGrid(R,false),l:()=>hrGrid(R,true),s:()=>hrSum(R,'الملخص الشهري لغياب الموظفات – '+esc(R.mname)),y:()=>hrSum(R,'الملخص السنوي لغياب الموظفات',true),e:()=>hrEmp(R),p:()=>hrPunct(R),mid:()=>hrMid(R)}[R.kind]||(()=>''))();
 function pubHome(){const m=me();if(m.admin)return'';if(S.pubs===undefined){S.pubs=null;run('pubList',S.u,S.p).then(r=>{S.pubs=r;if(S.tab==='home')refresh()}).catch(()=>{S.pubs=[]})}
  const L=S.pubs||[];if(!L.length)return'';let seen={};try{seen=JSON.parse(localStorage.getItem('m16seen')||'{}')}catch(e){}
- return`<h3 style="margin:4px 0 8px">تقارير وصلتك</h3>${L.slice(0,8).map(x=>`<button class="pubc" data-act="pubview" data-id="${esc(x.id)}"><span><b>${esc(x.title)}</b><small>${esc(hd(x.date))}</small></span>${seen[x.id]?'':'<span class="hrb a">جديد</span>'}</button>`).join('')}<div style="height:8px"></div>`}
+ return`<h3 style="margin:4px 0 8px">تقارير وصلتك</h3>${L.slice(0,8).map(x=>`<button class="pubc" data-act="pubview" data-id="${esc(x.id)}"><span><b>${esc(x.title)}</b><small>${esc(hd(x.date))}</small></span>${m.role==='مديرة المدرسة'&&!x.signedB?'<span class="hrb l">بانتظار توقيعك</span>':seen[x.id]?'':'<span class="hrb a">جديد</span>'}</button>`).join('')}<div style="height:8px"></div>`}
 function pubStatic(){return'<h2 class="noprint">تقرير</h2>'}
-async function loadPub(){try{S.pubR=null;const R=await run('pubGet',S.u,S.p,S.pubId);S.pubR=R;try{const z=JSON.parse(localStorage.getItem('m16seen')||'{}');z[S.pubId]=1;localStorage.setItem('m16seen',JSON.stringify(z))}catch(e){}refresh()}catch(e){toast(emsg(e))}}
+async function loadPub(){try{S.pubR=null;S.sig={};const R=await run('pubGet',S.u,S.p,S.pubId);S.pubR=R;S.sig={a:R.sigA||null,b:R.sigB||null};try{const z=JSON.parse(localStorage.getItem('m16seen')||'{}');z[S.pubId]=1;localStorage.setItem('m16seen',JSON.stringify(z))}catch(e){}refresh()}catch(e){toast(emsg(e))}}
 function pubDyn(){const R=S.pubR;if(!R)return'<p class="note">جاري التحميل…</p>';
  return`<div class="row noprint" style="margin-top:10px;flex-wrap:wrap"><button class="gold" data-act="print">طباعة / حفظ PDF</button><button data-act="pdfshare">إرسال PDF بالواتساب</button></div>${S.pdfTip?pdfTipBox():''}<div class="rep" style="padding:0;background:transparent">${repBody(R)}</div>`}
-function pubSentList(){const L=S.pubSent;if(!L||!L.length)return'';return`<div class="card noprint" style="margin-top:16px"><b>التقارير المرسلة في التطبيق</b>${L.map(x=>`<div class="upr"><span>${esc(x.title)} · <small>${esc(x.to)}</small></span><button class="ghost" data-act="pubdel" data-id="${esc(x.id)}">${S.sure==='p'+x.id?'متأكدة؟':'حذف'}</button></div>`).join('')}</div>`}
-async function pubSend(){const R=S.hrR,to=[];if($('#pubP')&&$('#pubP').checked)to.push('مديرة المدرسة');if($('#pubV')&&$('#pubV').checked)to.push('وكيلة الشؤون الطلابية');if(!to.length)return toast('اختاري لمن');
- try{S.pubSent=await run('pubAdd',S.u,S.p,{title:(HR_TITLES[R.kind]||(()=>'تقرير'))(R),kind:R.kind,from:R.from,to2:R.to,who:R.who||'',mname:R.mname||'',to});S.pubOpen=false;toast('تم الإرسال ✓ يظهر لهن في الصفحة الرئيسية');refresh()}catch(e){toast(emsg(e))}}
+function pubSentList(){const L=S.pubSent;if(!L||!L.length)return'';return`<div class="card noprint" style="margin-top:16px"><b>التقارير المرسلة في التطبيق</b>${L.map(x=>`<div class="upr"><span>${esc(x.title)}<br><small>${esc(x.to.replace('مسؤولة الغياب','مسؤولة نظام نور'))} · ${x.signedB?'<b style="color:#1A7F45">✓ وقّعت المديرة</b>':x.to.includes('مديرة')?'بانتظار توقيع المديرة':''}</small></span><span style="display:flex;gap:6px"><button class="ghost" data-act="pubview" data-id="${esc(x.id)}">فتح</button><button class="ghost" data-act="pubdel" data-id="${esc(x.id)}">${S.sure==='p'+x.id?'متأكدة؟':'حذف'}</button></span></div>`).join('')}</div>`}
+async function pubSend(){const R=S.hrR,to=[];if($('#pubP')&&$('#pubP').checked)to.push('مديرة المدرسة');if($('#pubV')&&$('#pubV').checked)to.push('وكيلة الشؤون الطلابية');if($('#pubN')&&$('#pubN').checked)to.push('مسؤولة الغياب');if(!to.length)return toast('اختاري لمن');
+ try{S.pubSent=await run('pubAdd',S.u,S.p,{title:(HR_TITLES[R.kind]||(()=>'تقرير'))(R),kind:R.kind,from:R.from,to2:R.to,who:R.who||'',mname:R.mname||'',to,sigA:S.sig.a||''});S.pubOpen=false;toast('تم الإرسال ✓ يظهر لهن في الصفحة الرئيسية');refresh()}catch(e){toast(emsg(e))}}
 const pdfTipBox=()=>`<div class="card noprint upt"><b>طريقة الإرسال:</b> في شاشة الطباعة اللي تطلع لك، اضغطي زر المشاركة ⬆️ فوق، واختاري <b>واتساب</b>، ثم المحادثة. ويروح التقرير ملف PDF بنفس الشكل.</div>`;
 function pdfShare(b){S.pdfTip=true;refresh();setTimeout(()=>window.print(),350)}
 
 /* ---------- التوقيع باليد ---------- */
 S.sig={};
-const canSign=k=>{const m=me();return k==='a'?m.admin:m.role==='مديرة المدرسة'};
+const canSign=k=>{const m=me();if(S.tab==='pub'){return k==='b'&&m.role==='مديرة المدرسة'&&S.pubR&&!S.pubR.sigB}return k==='a'?m.admin:m.role==='مديرة المدرسة'};
 function sigSlot(k){const img=S.sig[k];return`<span class="sigs">${img?`<img src="${img}" alt="التوقيع">`:'<span class="sigd">..............................</span>'}${canSign(k)?`<button class="sigb noprint" data-act="sign" data-k="${k}">${img?'إعادة التوقيع':'✍️ وقّعي هنا'}</button>`:''}</span>`}
 function sigOpen(k){const w=document.createElement('div');w.className='sigm noprint';w.innerHTML=`<div class="sigbox"><b>وقّعي بإصبعك داخل المربع</b><canvas width="680" height="300"></canvas><div class="row"><button data-x="ok">حفظ التوقيع</button><button class="ghost" data-x="clr">مسح</button><button class="ghost" data-x="no">إلغاء</button></div></div>`;document.body.appendChild(w);
  const c=w.querySelector('canvas'),x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14203a';let dn=false,used=false,lp=null;
@@ -712,7 +712,7 @@ function sigOpen(k){const w=document.createElement('div');w.className='sigm nopr
  c.addEventListener('pointerdown',e=>{dn=true;used=true;lp=pt(e);c.setPointerCapture(e.pointerId);e.preventDefault()});
  c.addEventListener('pointermove',e=>{if(!dn)return;const p=pt(e);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(p[0],p[1]);x.stroke();lp=p;e.preventDefault()});
  const up=()=>{dn=false};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
- w.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.x;if(!a)return;if(a==='clr'){x.clearRect(0,0,c.width,c.height);used=false;return}if(a==='ok'){if(!used)return toast('وقّعي أول');S.sig[k]=c.toDataURL('image/png')}w.remove();refresh()})}
+ w.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.x;if(!a)return;if(a==='clr'){x.clearRect(0,0,c.width,c.height);used=false;return}if(a==='ok'){if(!used)return toast('وقّعي أول');const sm=document.createElement('canvas');sm.width=340;sm.height=150;sm.getContext('2d').drawImage(c,0,0,340,150);S.sig[k]=sm.toDataURL('image/png');if(S.tab==='pub'&&k==='b'&&S.pubR){run('pubSign',S.u,S.p,S.pubR.id,S.sig[k]).then(R=>{S.pubR=R;S.pubs=undefined;toast('تم اعتماد توقيعك ✓ ويوصل للمعدّة');refresh()}).catch(e=>toast(emsg(e)))}}w.remove();refresh()})}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel'&&a!=='pubdel')S.sure=null;
  switch(a){
@@ -771,6 +771,6 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e
 if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 27</div>
+<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 28</div>
 </body>
 </html>
