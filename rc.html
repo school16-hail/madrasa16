@@ -117,6 +117,7 @@ function stLabel(o){const s=o.status,r=S.rc;
  if(s===ST.P)return r==='principal'?'بانتظار التوقيع':'بانتظار اعتماد المديرة';
  return s}
 const stCls=o=>({[ST.D]:'mute',[ST.S]:'wait',[ST.P]:'wait',[ST.A]:'ok',[ST.X]:'ok',[ST.E]:'done'}[o.status]||'');
+const own=()=>S.rc==='teacher'||S.rc==='coord';
 const S={view:'home',tab:'home',sure:null,L:{list:[]},cur:null,pics:[],ed:null,month:''};
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',print:'<svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg>'};
@@ -136,7 +137,7 @@ async function go(tab){S.sure=null;S.cur=null;S.pics=[];
 
 /* ---------- الهيكل ---------- */
 function head(){return`<header class="top noprint"><div class="in"><div class="brand"><div><h1>الفهم القرائي</h1><p>${esc(S.name)} · ${esc(S.role)}</p></div><button class="back" data-a="main">الرئيسية ←</button></div></div></header>`}
-function nav(){const t=S.rc==='teacher'?[['edit','تقرير جديد','plus'],['reports','التقارير','list']]:[['home','الرئيسية','home'],['reports','التقارير والطباعة','print']];
+function nav(){const t=S.rc==='teacher'?[['edit','تقرير جديد','plus'],['reports','التقارير','list']]:S.rc==='coord'?[['home','الرئيسية','home'],['edit','تقرير جديد','plus'],['reports','التقارير والطباعة','print']]:[['home','الرئيسية','home'],['reports','التقارير والطباعة','print']];
  return`<nav class="nav noprint">${t.map(x=>`<button class="${S.tab===x[0]?'on':''}" data-a="tab" data-t="${x[0]}">${IC[x[2]]}${x[1]}</button>`).join('')}</nav>`}
 function render(){const v={home:homeV,edit:editV,view:viewV,reports:reportsV,month:monthV}[S.view]();$('#app').innerHTML=head()+v+nav()}
 
@@ -175,7 +176,7 @@ function editV(){const e=S.ed,a=attVals();
  <div class="two"><div class="st"><small>عدد الطالبات</small><b id="a-t">${a.t}</b></div><label class="fl" style="margin-top:0">الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
  <div class="st"><small>الغائبات</small><b id="a-a">${a.a}</b></div><div class="st"><small>نسبة الحضور</small><b id="a-p">${a.pc}</b></div></div>
  <div class="sbar">الشواهد (٤ صور من الكاميرا)</div><div class="pics">${[0,1,2,3].map(pic).join('')}</div>
- <div class="act"><button data-a="send">توقيع وإرسال للمنسقة</button><button class="ghost" data-a="draft">حفظ مسودة</button></div></div>`}
+ <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وحفظ التقرير':'توقيع وإرسال للمنسقة'}</button><button class="ghost" data-a="draft">حفظ مسودة</button></div></div>`}
 function updAtt(){const a=attVals();$('#a-t').textContent=a.t;$('#a-a').textContent=a.a;$('#a-p').textContent=a.pc}
 function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('ما قدرت أقرأ الصورة'));img.src=u})}
 function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري الصف';if(!e.period)return'اختاري الحصة';if(!e.day)return'اختاري اليوم';return''}
@@ -198,7 +199,7 @@ async function sendRec(){const e=S.ed,m=need();if(m)return toast(m);
 function reportsV(){const L=S.L.list,drafts=L.filter(o=>o.status===ST.D),mine=L.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month);
  let h=`<div class="wrap"><h2>${S.rc==='teacher'?'التقارير':'التقارير والطباعة'}</h2>`;
  if(S.months&&S.months.length)h+=`<label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${S.months.map(k=>{const o=L.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label><div class="row"><button data-a="monthprint">طباعة التقرير الشهري</button></div>`;
- if(drafts.length&&S.rc==='teacher')h+=`<h3>مسودات</h3><div class="list">${drafts.map(card).join('')}</div>`;
+ if(drafts.length&&own())h+=`<h3>مسودات</h3><div class="list">${drafts.map(card).join('')}</div>`;
  h+=`<h3>تقارير الشهر (${mine.length})</h3>`+(mine.length?`<div class="list">${mine.map(card).join('')}</div>`:'<p class="note">ما فيه تقارير مرسلة.</p>');
  return h+'</div>'}
 function monthV(){const rows=S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),T=S.rc!=='teacher',m=rows.length?hmon(rows[0].date):'';
@@ -214,7 +215,7 @@ async function openRec(id){S.view='view';S.cur=null;S.pics=[];S.sure=null;render
 async function editRec(){const o=S.cur;S.ed={id:o.id,date:o.date,program:o.program,textType:o.textType||'',cls:o.cls,period:o.period,day:o.day,present:o.present===''?'':String(o.present),photos:(S.pics.length?S.pics:['','','','']).slice(),busy:[0,0,0,0],showDate:false};S.view='edit';S.tab='edit';render();scrollTo(0,0)}
 function viewV(){const o=S.cur;if(!o)return'<div class="wrap"><p class="note">جاري التحميل…</p></div>';
  const b=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;let h='';
- if(S.rc==='teacher'&&o.status===ST.D)h+=b('edit','تعديل')+b('del',S.sure==='del'?'متأكدة؟ حذف المسودة':'حذف','ghost');
+ if(own()&&o.status===ST.D)h+=b('edit','تعديل')+b('del',S.sure==='del'?'متأكدة؟ حذف المسودة':'حذف','ghost');
  if(S.rc==='coord'&&o.status===ST.S)h+=b('csign','توقيع وإرسال للمديرة');
  if(S.rc==='coord'&&o.status===ST.A)h+=b('export','إرسال للتصدير');
  if(S.rc==='coord'&&o.status===ST.P)h+=b('export',S.sure==='export'?'تأكيد: المديرة بتوقّع على الورق':'إرسال للتصدير (المديرة توقّع على الورق)','ghost');
@@ -262,7 +263,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'main':location.href='index.html';break;
  case'tab':go(b.dataset.t);break;
  case'chdate':S.ed.showDate=true;{const i=$('#f-date');i.style.display='';try{i.showPicker()}catch(er){i.focus()}}break;
- case'open':{const id=b.dataset.id;const o=S.L.list.find(x=>x.id===id);if(S.rc==='teacher'&&o&&o.status===ST.D){S.view='view';S.cur=null;S.pics=[];render();try{S.cur=await run('rcGet',S.u,S.p,id);S.pics=await run('rcPics',S.u,S.p,id);editRec()}catch(er){toast(emsg(er));go('reports')}}else openRec(id);break}
+ case'open':{const id=b.dataset.id;const o=S.L.list.find(x=>x.id===id);if(own()&&o&&o.status===ST.D){S.view='view';S.cur=null;S.pics=[];render();try{S.cur=await run('rcGet',S.u,S.p,id);S.pics=await run('rcPics',S.u,S.p,id);editRec()}catch(er){toast(emsg(er));go('reports')}}else openRec(id);break}
  case'edit':editRec();break;
  case'rmpic':rmPic(+b.dataset.i);break;
  case'draft':try{await saveDraft(false)}catch(er){toast(emsg(er))}break;
