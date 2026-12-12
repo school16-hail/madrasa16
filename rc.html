@@ -176,35 +176,31 @@ function editV(){const e=S.ed,a=attVals();
  <input type="date" id="f-date" value="${esc(e.date)}" max="${esc(S.today)}" style="max-width:220px;margin-top:6px;${e.showDate?'':'display:none'}">
  <div class="two">${sel('f-program','المجال',S.programs,e.program)}${sel('f-tt','نوع النص (اختياري)',S.textTypes||[],e.textType)}</div>
  <div class="fl">الصف <small>(تقدرين تختارين أكثر من فصل)</small></div><div class="chips" id="chips">${S.classes.map(c=>`<button type="button" class="chip ${clsList(e.cls).includes(c)?'on':''}" data-a="cls" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- <div class="two">${sel('f-period','الحصة',S.periods||[],e.period)}${sel('f-day','اليوم',S.days||[],e.day)}</div>
+ <div class="two">${sel('f-day','اليوم',S.days||[],e.day)}</div>
+ <div class="fl">الحصة <small>(تقدرين تختارين أكثر من حصة)</small></div><div class="chips">${(S.periods||[]).map(c=>`<button type="button" class="chip ${clsList(e.period).includes(c)?'on':''}" data-a="per" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="sbar">بيانات الحضور</div>
  <div class="two"><div class="st"><small>عدد الطالبات</small><b id="a-t">${a.t}</b></div><label class="fl" style="margin-top:0">الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
  <div class="st"><small>الغائبات</small><b id="a-a">${a.a}</b></div><div class="st"><small>نسبة الحضور</small><b id="a-p">${a.pc}</b></div></div>
  <div class="sbar">الشواهد (من ٢ إلى ٤ صور)</div><div class="pics">${[0,1,2,3].map(pic).join('')}</div>
- <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button><button class="ghost" data-a="draft">حفظ مسودة</button></div></div>`}
+ <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button></div></div>`}
 function updAtt(){const a=attVals();$('#a-t').textContent=a.t;$('#a-a').textContent=a.a;$('#a-p').textContent=a.pc}
 function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('ما قدرت أقرأ الصورة'));img.src=u})}
-function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصل واحد على الأقل';if(!e.period)return'اختاري الحصة';if(!e.day)return'اختاري اليوم';return''}
-async function saveDraft(silent){const e=S.ed,m=need();if(m)throw new Error(m);
- const r=await run('rcSave',S.u,S.p,{id:e.id,date:e.date,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present});e.id=r.id;if(!silent)toast('تم حفظ المسودة ✓')}
-async function addPic(i,f){const e=S.ed,m=need();if(m)return toast(m+' أول');
- try{const d=await shrink(f);e.photos[i]=d;e.busy[i]=1;render();if(!e.id){e.dp=e.dp||saveDraft(true);try{await e.dp}finally{e.dp=null}}await run('rcPhoto',S.u,S.p,e.id,i,d);e.busy[i]=0;render();toast('تم رفع الشاهد '+(i+1)+' ✓')}
- catch(err){e.photos[i]='';e.busy[i]=0;render();toast(emsg(err))}}
-async function rmPic(i){const e=S.ed;if(!e.id){e.photos[i]='';return render()}
- try{e.busy[i]=1;render();await run('rcPhoto',S.u,S.p,e.id,i,'');e.photos[i]=''}catch(err){toast(emsg(err))}e.busy[i]=0;render()}
+function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصل واحد على الأقل';if(!e.period)return'اختاري حصة واحدة على الأقل';if(!e.day)return'اختاري اليوم';return''}
+async function addPic(i,f){const e=S.ed;
+ try{e.busy[i]=1;render();e.photos[i]=await shrink(f)}catch(err){e.photos[i]='';toast(emsg(err))}e.busy[i]=0;render()}
+function rmPic(i){S.ed.photos[i]='';render()}
 async function sendRec(){const e=S.ed,m=need();if(m)return toast(m);
  if(e.present==='')return toast('اكتبي عدد الحاضرات');
  if(+e.present>total())return toast('الحاضرات أكثر من عدد الطالبات ('+total()+')');
- if(e.photos.filter(Boolean).length<2)return toast('أرفقي شاهدين على الأقل (والأكثر ٤)');
- if(e.busy.some(Boolean))return toast('انتظري لين يكتمل رفع الصور');
+ const ph=e.photos.filter(Boolean);if(ph.length<2)return toast('أرفقي شاهدين على الأقل (والأكثر ٤)');
+ if(e.busy.some(Boolean))return toast('انتظري لين تجهز الصور');
  const sg=await askSig();if(!sg)return;
- try{await saveDraft(true);await run('rcSend',S.u,S.p,e.id,sg);toast('تم الإرسال للمنسقة ✓');await go('reports')}catch(err){toast(emsg(err))}}
+ try{await run('rcSubmit',S.u,S.p,{date:e.date,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg);toast(S.rc==='coord'?'تم الإرسال للتصدير ✓':'تم الإرسال للمنسقة ✓');await go(S.rc==='coord'?'home':'reports')}catch(err){toast(emsg(err))}}
 
 /* ---------- التقارير والطباعة الشهرية ---------- */
 function reportsV(){const L=S.L.list,drafts=L.filter(o=>o.status===ST.D),mine=L.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month);
  let h=`<div class="wrap"><h2>${S.rc==='teacher'?'التقارير':'التقارير والطباعة'}</h2>`;
  if(S.months&&S.months.length)h+=`<label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${S.months.map(k=>{const o=L.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label><div class="row"><button data-a="monthprint">طباعة التقرير الشهري</button></div>`;
- if(drafts.length&&own())h+=`<h3>مسودات</h3><div class="list">${drafts.map(card).join('')}</div>`;
  h+=`<h3>تقارير الشهر (${mine.length})</h3>`+(mine.length?`<div class="list">${mine.map(card).join('')}</div>`:'<p class="note">ما فيه تقارير مرسلة.</p>');
  return h+'</div>'}
 function monthV(){const rows=S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),T=S.rc!=='teacher',m=rows.length?hmon(rows[0].date):'';
@@ -268,9 +264,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'chdate':S.ed.showDate=true;{const i=$('#f-date');i.style.display='';try{i.showPicker()}catch(er){i.focus()}}break;
  case'open':{const id=b.dataset.id;const o=S.L.list.find(x=>x.id===id);if(own()&&o&&o.status===ST.D){S.view='view';S.cur=null;S.pics=[];render();try{S.cur=await run('rcGet',S.u,S.p,id);S.pics=await run('rcPics',S.u,S.p,id);editRec()}catch(er){toast(emsg(er));go('reports')}}else openRec(id);break}
  case'edit':editRec();break;
+ case'per':{const c=b.dataset.c,l=clsList(S.ed.period),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.period=(S.periods||[]).filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');break}
  case'cls':{const c=b.dataset.c,l=clsList(S.ed.cls),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.cls=S.classes.filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');updAtt();break}
  case'rmpic':rmPic(+b.dataset.i);break;
- case'draft':try{await saveDraft(false)}catch(er){toast(emsg(er))}break;
  case'send':sendRec();break;
  case'monthprint':S.view='month';render();scrollTo(0,0);break;
  case'csign':{const sg=await askSig();if(sg)act(()=>run('rcCoordSign',S.u,S.p,S.cur.id,sg),'تم التوقيع والإرسال للتصدير ✓');break}
@@ -283,7 +279,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('change',async e=>{const t=e.target,E=S.ed;
  if(t.type==='file'&&t.dataset.i!=null){const i=+t.dataset.i,f=t.files&&t.files[0];t.value='';if(f)addPic(i,f);return}
  if(t.id==='f-date'&&E){E.date=t.value||S.today;$('#dh').textContent=hd(E.date);$('#dl').firstChild.textContent=wd(E.date)+' '+hd(E.date)+' — '+gd(E.date)+' · ';const d=dayOf(E.date);if(d){E.day=d;$('#f-day').value=d}return}
- const M={'f-program':'program','f-tt':'textType','f-period':'period','f-day':'day'}[t.id];
+ const M={'f-program':'program','f-tt':'textType','f-day':'day'}[t.id];
  if(M&&E){E[M]=t.value;return}
  if(t.id==='f-month'){S.month=t.value;render();return}
  if(t.id==='bdate'&&t.value){S.date=t.value;try{await loadList()}catch(er){toast(emsg(er))}render()}});
