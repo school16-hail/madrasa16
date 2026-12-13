@@ -77,6 +77,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .sg{border:1.5px solid #D9D0EC;background:var(--pl);border-radius:10px;padding:3px 8px;text-align:center;font-size:13px}.sg .nm{min-height:20px}.sg .im{height:44px;display:flex;align-items:center;justify-content:center;border-top:1px dashed #B9A9DB;margin-top:2px}.sg .im img{max-height:40px;max-width:100%}
 .mtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.mtab th,.mtab td{border:1px solid #D9D0EC;padding:2px 6px;text-align:center}.mtab th{background:var(--pl);color:var(--pd)}
+.tw{overflow-x:auto;background:#fff;border-radius:10px}.tw .mtab{margin-top:0;min-width:0;font-size:12px}.tw .mtab th,.tw .mtab td{padding:3px 3px;line-height:1.35}.tw .b{padding:2px 6px;font-size:11px}.tw tr[data-a]{cursor:pointer}.tw tr[data-a]:active{background:var(--pl)}
 @media(max-width:600px){.dt{font-size:15px;padding:2px 14px}.dtab{font-size:12.5px}.dh{font-size:10.5px}}
 @media print{@page{size:A4;margin:8mm}.noprint,.top,.toast,.busy,.sigm,.nav{display:none!important}body{background:#fff}.docwrap{padding:0;max-width:none}.doc.rep{border:0;border-radius:0;padding:0;font-size:12.5px;min-height:0;height:auto}.dh img{width:70px;height:70px}.dtab{font-size:12px}.dph,.dph.n2,.dph.n3,.dph.n4{flex:none;height:122mm;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:61mm 61mm}.dph.n2{grid-template-rows:122mm}.dph.n1{grid-template-columns:1fr;grid-template-rows:122mm}.dph div{min-height:0}.doc.mon{border:0;padding:0}}
 </style>
@@ -99,6 +100,8 @@ const WD=new Intl.DateTimeFormat('ar-SA',{weekday:'long'});
 const HP=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',year:'numeric'});
 const HM=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long',year:'numeric'});
 const hd=s=>{try{return HD.format(pd(s))}catch(e){return s}};
+const HS=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'});
+const hs=s=>{try{return HS.format(pd(s))}catch(e){return s}};
 const gd=s=>{try{return GD.format(pd(s))+' م'}catch(e){return s}};
 const wd=s=>{try{return WD.format(pd(s))}catch(e){return ''}};
 const hkey=s=>{try{const p=HP.formatToParts(pd(s)),g=t=>(p.find(x=>x.type===t)||{}).value;return g('year')+'-'+pad(g('month'))}catch(e){return ''}};
@@ -114,14 +117,15 @@ async function run(fn,...a){pending++;$('#busy').classList.add('on');
  finally{if(--pending<=0){pending=0;$('#busy').classList.remove('on')}}}
 
 /* الحالات المخزنة كما هي، والمعروض يختلف بحسب من تشوف */
-const ST={D:'مسودة',S:'أُرسل للمنسقة',P:'بانتظار المديرة',A:'معتمد',X:'للتصدير',E:'تم التصدير'};
+const ST={D:'مسودة',S:'أُرسل للمنسقة',P:'بانتظار المديرة',A:'معتمد',X:'للتصدير',E:'تم التصدير',V:'محفوظ'};
 function stLabel(o){const s=o.status,r=S.rc;
  if(s===ST.S)return r==='coord'?'بانتظار التوقيع':'بانتظار اعتماد المنسقة';
  if(s===ST.P)return r==='principal'?'بانتظار التوقيع':'بانتظار اعتماد المديرة';
+ if(s===ST.V)return r==='teacher'?'تم الاستلام':'محفوظ';
  return s}
-const stCls=o=>({[ST.D]:'mute',[ST.S]:'wait',[ST.P]:'wait',[ST.A]:'ok',[ST.X]:'ok',[ST.E]:'done'}[o.status]||'');
+const stCls=o=>({[ST.D]:'mute',[ST.S]:'wait',[ST.P]:'wait',[ST.A]:'ok',[ST.X]:'ok',[ST.E]:'done',[ST.V]:'mute'}[o.status]||'');
 const own=()=>S.rc==='teacher'||S.rc==='coord';
-const S={view:'home',tab:'home',sure:null,L:{list:[]},cur:null,pics:[],ed:null,month:''};
+const S={view:'home',tab:'home',sure:null,L:{list:[]},cur:null,pics:[],ed:null,month:'',tf:''};
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',print:'<svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg>'};
 
@@ -147,7 +151,7 @@ function render(){const v={home:homeV,edit:editV,view:viewV,reports:reportsV,mon
 /* ---------- الرئيسية (المنسقة / المديرة / مسؤولة التطبيق) ---------- */
 function card(o){return`<button class="rcard" data-a="open" data-id="${esc(o.id)}"><span><b>${esc(o.program)} · ${esc(o.cls)}</b><small>${S.rc==='teacher'?'':esc(o.teacher)+' · '}${esc(o.day)}${o.period?' — الحصة '+esc(o.period):''} — ${esc(hd(o.date))}</small></span><span class="b ${stCls(o)}">${esc(stLabel(o))}</span></button>`}
 function groups(){const L=S.L.list,by=(...s)=>L.filter(o=>s.includes(o.status));
- if(S.rc==='coord')return[['بانتظار التوقيع',by(ST.S)],['أُرسلت لمسؤولة التطبيق',by(ST.X)],['تم التصدير',by(ST.E)]];
+ if(S.rc==='coord')return[['بانتظار التوقيع',by(ST.S)],['محفوظة عندك (لم تُرسل للتصدير)',by(ST.V)],['أُرسلت لمسؤولة التطبيق',by(ST.X)],['تم التصدير',by(ST.E)]];
  if(S.rc==='principal')return[['بانتظار التوقيع',by(ST.P)],['التقارير السابقة',by(ST.A,ST.X,ST.E)]];
  return[['ملفات للتصدير',by(ST.X)],['بانتظار المنسقة',by(ST.S)],['تم تصديرها',by(ST.E)]]}
 function board(){const B=S.L.board;if(!B)return'';if(!B.length)return'<p class="note">ما فيه معلمات بدور «معلمة» في ملف المدرسة.</p>';
@@ -183,29 +187,36 @@ function editV(){const e=S.ed,a=attVals();
  <div class="two"><div class="st"><small>عدد الطالبات</small><b id="a-t">${a.t}</b></div><label class="fl" style="margin-top:0">الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
  <div class="st"><small>الغائبات</small><b id="a-a">${a.a}</b></div><div class="st"><small>نسبة الحضور</small><b id="a-p">${a.pc}</b></div></div>
  <div class="sbar">الشواهد (شاهدان)</div><div class="pics">${[0,1].map(pic).join('')}</div>
- <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button></div></div>`}
+ <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button>${S.rc==='coord'?'<button class="ghost" data-a="sendsave">توقيع وحفظ بدون إرسال للتصدير</button>':''}</div></div>`}
 function updAtt(){const a=attVals();$('#a-t').textContent=a.t;$('#a-a').textContent=a.a;$('#a-p').textContent=a.pc}
 function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('ما قدرت أقرأ الصورة'));img.src=u})}
 function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصل واحد على الأقل';if(!e.period)return'اختاري حصة واحدة على الأقل';if(!e.day)return'اختاري اليوم';return''}
 async function addPic(i,f){const e=S.ed;
  try{e.busy[i]=1;render();e.photos[i]=await shrink(f)}catch(err){e.photos[i]='';toast(emsg(err))}e.busy[i]=0;render()}
 function rmPic(i){S.ed.photos[i]='';render()}
-async function sendRec(){const e=S.ed,m=need();if(m)return toast(m);
+async function sendRec(mode){const e=S.ed,m=need();if(m)return toast(m);
  if(e.present==='')return toast('اكتبي عدد الحاضرات');
  if(+e.present>total())return toast('الحاضرات أكثر من عدد الطالبات ('+total()+')');
  const ph=e.photos.filter(Boolean);if(ph.length!==2)return toast('أرفقي شاهدين');
  if(e.busy.some(Boolean))return toast('انتظري لين تجهز الصور');
  const sg=await askSig();if(!sg)return;
- try{await run('rcSubmit',S.u,S.p,{date:e.date,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg);toast(S.rc==='coord'?'تم الإرسال للتصدير ✓':'تم الإرسال للمنسقة ✓');await go(S.rc==='coord'?'home':'reports')}catch(err){toast(emsg(err))}}
+ const sv=S.rc==='coord'&&mode==='save';
+ try{await run('rcSubmit',S.u,S.p,{date:e.date,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg,sv?'save':'');toast(S.rc==='coord'?(sv?'تم التوقيع والحفظ ✓':'تم الإرسال للتصدير ✓'):'تم الإرسال للمنسقة ✓');await go(S.rc==='coord'?'home':'reports')}catch(err){toast(emsg(err))}}
 
 /* ---------- التقارير والطباعة الشهرية ---------- */
-function reportsV(){const L=S.L.list,drafts=L.filter(o=>o.status===ST.D),mine=L.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month);
- let h=`<div class="wrap"><h2>${S.rc==='teacher'?'التقارير':'التقارير والطباعة'}</h2>`;
- if(S.months&&S.months.length)h+=`<label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${S.months.map(k=>{const o=L.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label><div class="row"><button data-a="monthprint">طباعة التقرير الشهري</button></div>`;
- h+=`<h3>تقارير الشهر (${mine.length})</h3>`+(mine.length?`<div class="list">${mine.map(card).join('')}</div>`:'<p class="note">ما فيه تقارير مرسلة.</p>');
+function monthRows(){return S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month&&(!S.tf||o.teacher===S.tf)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function reportsV(){const L=S.L.list,T=S.rc!=='teacher',rows=monthRows();
+ let h=`<div class="wrap"><h2>${T?'التقارير والطباعة':'التقارير'}</h2>`;
+ if(S.months&&S.months.length){
+  const ts=[...new Set(L.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month).map(o=>o.teacher))].sort((a,b)=>a.localeCompare(b,'ar'));
+  h+=`<label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${S.months.map(k=>{const o=L.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label>`;
+  if(T)h+=`<label class="fl">المعلمة<select id="f-tf"><option value="">كل المعلمات</option>${ts.map(n=>`<option ${n===S.tf?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+  h+=`<div class="row"><button data-a="monthprint">طباعة الجدول</button></div>`}
+ h+=`<h3>التقارير (${rows.length})</h3>`;
+ h+=rows.length?`<div class="tw"><table class="mtab"><tr><th>م</th><th>اليوم والتاريخ</th>${T?'<th>المعلمة</th>':''}<th>المجال</th><th>الصف</th><th>الحصة</th><th>الحضور</th><th>الحالة</th></tr>${rows.map((o,i)=>`<tr data-a="open" data-id="${esc(o.id)}"><td>${i+1}</td><td>${esc(o.day)}<br>${esc(hs(o.date))}</td>${T?`<td>${esc(o.teacher)}</td>`:''}<td>${esc(o.program)}</td><td>${esc(o.cls)}</td><td>${esc(o.period)}</td><td>${esc(o.present)}</td><td><span class="b ${stCls(o)}">${esc(stLabel(o))}</span></td></tr>`).join('')}</table></div><p class="note">اضغطي على أي سطر لفتح التقرير وطباعته.</p>`:'<p class="note">ما فيه تقارير مرسلة.</p>';
  return h+'</div>'}
-function monthV(){const rows=S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),T=S.rc!=='teacher',m=rows.length?hmon(rows[0].date):'';
- return`<div class="wrap noprint"><div class="row"><button class="gold" data-a="print">طباعة / حفظ PDF</button><button class="ghost" data-a="tab" data-t="reports">رجوع</button></div></div><div class="docwrap"><div class="doc mon">${docHead(rows.length?rows[0].date:S.today)}<div class="dt">التقرير الشهري للفهم القرائي</div><p style="text-align:center;margin:2px 0">${esc(m)}${S.rc==='teacher'?' — '+esc(S.name):''}</p>
+function monthV(){const rows=monthRows(),T=S.rc!=='teacher',any=S.L.list.find(o=>hkey(o.date)===S.month),m=any?hmon(any.date):'';
+ return`<div class="wrap noprint"><div class="row"><button class="gold" data-a="print">طباعة / حفظ PDF</button><button class="ghost" data-a="tab" data-t="reports">رجوع</button></div></div><div class="docwrap"><div class="doc mon">${docHead(rows.length?rows[0].date:S.today)}<div class="dt">التقرير الشهري للفهم القرائي</div><p style="text-align:center;margin:2px 0">${esc(m)}${S.rc==='teacher'?' — '+esc(S.name):(S.tf?' — '+esc(S.tf):'')}</p>
  <table class="mtab"><tr><th>م</th>${T?'<th>المعلمة</th>':''}<th>اليوم</th><th>التاريخ</th><th>المجال</th><th>الصف</th><th>الحصة</th><th>الحضور</th><th>الحالة</th></tr>${rows.map((o,i)=>`<tr><td>${i+1}</td>${T?`<td>${esc(o.teacher)}</td>`:''}<td>${esc(o.day)}</td><td>${esc(hd(o.date))}</td><td>${esc(o.program)}</td><td>${esc(o.cls)}</td><td>${esc(o.period)}</td><td>${esc(o.present)}</td><td>${esc(stLabel(o))}</td></tr>`).join('')}</table>
  <p style="margin-top:8px">عدد التقارير: ${rows.length}</p></div></div>`}
 
@@ -218,7 +229,8 @@ async function editRec(){const o=S.cur;S.ed={id:o.id,date:o.date,program:o.progr
 function viewV(){const o=S.cur;if(!o)return'<div class="wrap"><p class="note">جاري التحميل…</p></div>';
  const b=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;let h='';
  if(own()&&o.status===ST.D)h+=b('edit','تعديل')+b('del',S.sure==='del'?'متأكدة؟ حذف المسودة':'حذف','ghost');
- if(S.rc==='coord'&&o.status===ST.S)h+=b('csign','توقيع وإرسال للتصدير');
+ if(S.rc==='coord'&&o.status===ST.S)h+=b('csign','توقيع وإرسال للتصدير')+b('csave','توقيع وحفظ بدون إرسال للتصدير','ghost');
+ if(S.rc==='coord'&&o.status===ST.V)h+=b('export','إرسال للتصدير');
  if(S.rc==='principal'&&o.status===ST.P)h+=b('psign','توقيع');
  if(S.rc==='admin'&&o.status===ST.X)h+=b('done','تم التصدير');
  if(S.rc==='admin')h+=b('del',S.sure==='del'?'متأكدة؟ حذف التقرير':'حذف','ghost');
@@ -269,8 +281,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'cls':{const c=b.dataset.c,l=clsList(S.ed.cls),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.cls=S.classes.filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');updAtt();break}
  case'rmpic':rmPic(+b.dataset.i);break;
  case'send':sendRec();break;
+ case'sendsave':sendRec('save');break;
  case'monthprint':S.view='month';render();scrollTo(0,0);break;
  case'csign':{const sg=await askSig();if(sg)act(()=>run('rcCoordSign',S.u,S.p,S.cur.id,sg),'تم التوقيع والإرسال للتصدير ✓');break}
+ case'csave':{const sg=await askSig();if(sg)act(()=>run('rcCoordSign',S.u,S.p,S.cur.id,sg,'save'),'تم التوقيع والحفظ ✓');break}
  case'psign':{const sg=await askSig();if(sg)act(()=>run('rcPrincipalSign',S.u,S.p,S.cur.id,sg),'تم التوقيع والاعتماد ✓');break}
  case'export':{if(S.cur.status===ST.P&&S.sure!=='export'){S.sure='export';render();break}S.sure=null;act(()=>run('rcExport',S.u,S.p,S.cur.id),'أُرسل للتصدير ✓');break}
  case'done':act(()=>run('rcDone',S.u,S.p,S.cur.id),'تم التصدير ✓');break;
@@ -282,7 +296,8 @@ document.addEventListener('change',async e=>{const t=e.target,E=S.ed;
  if(t.id==='f-date'&&E){E.date=t.value||S.today;$('#dh').textContent=hd(E.date);$('#dl').firstChild.textContent=wd(E.date)+' '+hd(E.date)+' — '+gd(E.date)+' · ';const d=dayOf(E.date);if(d){E.day=d;$('#f-day').value=d}return}
  const M={'f-program':'program','f-tt':'textType','f-day':'day'}[t.id];
  if(M&&E){E[M]=t.value;return}
- if(t.id==='f-month'){S.month=t.value;render();return}
+ if(t.id==='f-month'){S.month=t.value;S.tf='';render();return}
+ if(t.id==='f-tf'){S.tf=t.value;render();return}
  if(t.id==='bdate'&&t.value){S.date=t.value;try{await loadList()}catch(er){toast(emsg(er))}render()}});
 document.addEventListener('input',e=>{if(e.target.id==='f-present'&&S.ed){S.ed.present=e.target.value;updAtt()}});
 }
