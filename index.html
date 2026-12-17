@@ -741,14 +741,23 @@ const hyr=s=>{try{return HY.format(pd(s))}catch(e){return''}};
 const gsh=s=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric'}).format(pd(s))+'م'}catch(e){return s}};
 const DN5=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 function schoolDay(){const d=pd(today());while(d.getDay()>4)d.setDate(d.getDate()-1);return ymd(d)}
-function wkWeeks(){const sem=(S.cfg&&S.cfg.sem)||today(),end=pd(today());const s=pd(sem);s.setDate(s.getDate()-s.getDay());const out=[];for(let f=new Date(s);f<=end;f.setDate(f.getDate()+7)){const t=new Date(f);t.setDate(f.getDate()+4);out.push({from:ymd(f),to:ymd(t)})}return out.length?out:[{from:today(),to:today()}]}
+const CAL=(()=>{const a=(y,l)=>l.map(x=>y+'-'+x);const o=[];
+a('2026',['08-16']).forEach(d=>o.push([d,0,1]));
+a('2026',['08-23','08-30','09-06','09-13','09-20','09-27','10-04','10-11','10-18','10-25','11-01','11-08','11-15','11-29','12-06','12-13','12-20','12-27']).forEach((d,i)=>o.push([d,i+1,1]));
+o.push(['2027-01-03',19,1]);
+a('2027',['01-17','01-24','01-31','02-07','02-14','02-21','03-14','03-21','03-28','04-04','04-11','04-18','04-25','05-02','05-23','05-30','06-06','06-13','06-20']).forEach((d,i)=>o.push([d,i+1,2]));
+return o})();
+function calWeeks(end){const out=[];CAL.forEach(([f,n,sm])=>{if(f<=end){const d=new Date(f+'T12:00:00');d.setDate(d.getDate()+4);const p=x=>String(x).padStart(2,'0');out.push({from:f,to:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),n,sem:sm})}});return out}
+function wkName(w,j){return w.n===0?'عودة المعلمين والمعلمات':((w.sem===2?'الفصل الثاني – ':'')+'الأسبوع '+(WORD[w.n-1]||w.n))}
+function semStart(t){return t>='2027-01-17'?'2027-01-17':'2026-08-23'}
+function wkWeeks(){const o=calWeeks(today());return o.length?o:[{from:today(),to:today(),n:1,sem:1}]}
 function wkIdx(ds){const W=wkWeeks();let i=W.findIndex(w=>ds>=w.from&&ds<=w.to);return i<0?W.length-1:i}
 function wkSt(k){if(!S.wk[k])S.wk[k]={w:wkIdx(schoolDay()),d:schoolDay()};return S.wk[k]}
 function wkWeek(k){const W=wkWeeks(),st=wkSt(k);return W[Math.min(st.w,W.length-1)]}
 function wkSel(k){const st=wkSt(k),w=wkWeek(k);return st.d==='all'||st.d<w.from||st.d>w.to?{from:w.from,to:ymd(new Date(Math.min(pd(w.to),pd(today()))))}:{from:st.d,to:st.d}}
 function wkBar(k,noAll,bothCal){const st=wkSt(k),W=wkWeeks(),i=Math.min(st.w,W.length-1),w=W[i];
  const days=[0,1,2,3,4].map(x=>{const d=new Date(pd(w.from));d.setDate(d.getDate()+x);return ymd(d)});
- return`<div class="wkb"><select class="wksel" data-k="${k}" aria-label="الأسبوع">${W.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>الأسبوع ${WORD[j]||j+1}</option>`).join('')}</select>
+ return`<div class="wkb"><select class="wksel" data-k="${k}" aria-label="الأسبوع">${W.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(wkName(x,j))}</option>`).join('')}</select>
  <div class="wkr">من ${esc(hs(w.from))} إلى ${esc(hs(w.to))} ${esc(hyr(w.to))}${bothCal?`<br>الموافق: ${esc(gd(w.from))} – ${esc(gd(w.to))}`:''}</div>
  <div class="dcs">${noAll?'':`<button class="dc ${st.d==='all'?'on':''}" data-act="wkd" data-k="${k}" data-d="all"><b>الأسبوع</b><small>كل الأيام</small></button>`}${days.map((d,x)=>`<button class="dc ${d===st.d?'on':''} ${d===today()?'td':''}" data-act="wkd" data-k="${k}" data-d="${d}" ${d>today()?'disabled':''}><b>${DN5[x]}</b><small>${esc(hs(d))}</small>${bothCal?`<small>${esc(gsh(d))}</small>`:''}</button>`).join('')}</div>
  <button class="wkg" data-act="wkto" data-k="${k}">انتقال مباشر لليوم</button></div>`}
@@ -762,7 +771,7 @@ function gRange(){const g=S.g,t=S.tab,mode=t==='gh'?g.mode:g.gp;
  if(mode==='day'){const r=wkSel('gh');return{from:r.from,to:r.from}}
  if(mode==='week'){const w=t==='gh'?wkWeek('gh'):wkWeek('gx');return{from:w.from,to:capT(w.to)}}
  if(mode==='month'){const m=gMonths()[t==='gh'?(g.mi||0):0];return{from:m.from,to:capT(m.to)}}
- return{from:(S.cfg&&S.cfg.sem)||today(),to:today()}}
+ return{from:semStart(today()),to:today()}}
 async function loadAbs(){const r=gRange(),key=r.from+'|'+r.to;
  if(S.g.key===key&&S.g.D){refresh();return}
  S.g.D=null;S.g.key='';refresh();
@@ -777,7 +786,7 @@ function ghDyn(){const g=S.g;
  if(g.mode==='day')h+=wkBar('gh',true);
  else if(g.mode==='week')h+=wkBar('gh',true).replace(/<div class="dcs">[\s\S]*?<\/div>\s*<button class="wkg"[\s\S]*?<\/button>/,'');
  else if(g.mode==='month')h+=`<div class="wkb"><select id="gmo">${gMonths().map((m,i)=>`<option value="${i}" ${i===(g.mi||0)?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`;
- else h+=`<p class="note">من بداية الفصل (${esc(hs(S.cfg.sem))} ${esc(hyr(S.cfg.sem))}) إلى اليوم.</p>`;
+ else h+=`<p class="note">من بداية الفصل (${esc(hs(semStart(today())))} ${esc(hyr(semStart(today())))}) إلى اليوم.</p>`;
  h+=`<input id="gq" placeholder="ابحثي باسم الطالبة" value="${esc(g.q)}" style="margin:6px 0 10px"><div id="gres">${ghResults()}</div>`;return h}
 function ghResults(){const g=S.g,D=g.D;if(!D)return'<p class="note">جارٍ التحميل…</p>';
  const q=hnorm(g.q);
@@ -803,7 +812,7 @@ function grDyn(){const g=S.g,D=g.D,thr=S.cfg.thr;let h=gpBar()+gclsSel()+`<p cla
  const A=gDays(D),l=Object.keys(A).map(k=>{const[c,n]=k.split('|');return{c,n,k:A[k]}}).filter(o=>o.k>=thr&&(!g.cf||o.c===g.cf)).sort((a,b)=>b.k-a.k||a.c.localeCompare(b.c,'ar')||a.n.localeCompare(b.n,'ar'));
  h+=l.length?`<div class="scroll"><table><thead><tr><th>م</th><th>الطالبة</th><th>الفصل</th><th>أيام الغياب</th></tr></thead><tbody>${l.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${esc(o.n)}</td><td>${esc(o.c)}</td><td class="num"><span class="b bad">${o.k}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا توجد طالبات بهذا العدد في هذه الفترة.</p>';
  if(me().admin)h+=`<div class="card" style="margin-top:18px"><b>الإعدادات</b><label style="margin-top:8px">حد تكرار الغياب (بالأيام)<input id="sthr" type="number" inputmode="numeric" min="1" max="30" value="${thr}"></label><button style="margin-top:8px" data-act="savethr">حفظ الحد</button>
- <label style="margin-top:12px">بداية الفصل الدراسي (لحساب الأسابيع وفترة الفصل)<input id="ssem" type="date" value="${esc(S.cfg.sem)}"></label><button style="margin-top:8px" data-act="savesem">حفظ بداية الفصل</button></div>`;
+ <p class="note" style="margin-top:12px">بداية الفصل وأرقام الأسابيع تُحسب تلقائيًا من التقويم الدراسي ١٤٤٨/١٤٤٩هـ.</p></div>`;
  return h}
 function gpDyn(){const g=S.g,D=g.D,thr=S.cfg.thr;let h=gpBar()+gclsSel()+`<p class="note">طالبات غبن أقل من ${thr} أيام في الفترة المحددة (ومنهن من لم تغب نهائيًا).</p>`;
  if(!D)return h+'<p class="note">جارٍ التحميل…</p>';

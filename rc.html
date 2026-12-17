@@ -185,14 +185,22 @@ function render(){const v={home:homeV,edit:editV,view:viewV,reports:listV,saved:
 /* ---------- اختيار الأسبوع (هجري فقط) ---------- */
 const WORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون'];
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
-function weeks(){const out=[],end=pd(S.today);let s=pd(S.sem||S.today);s.setDate(s.getDate()-s.getDay());
- for(let f=new Date(s);f<=end;f.setDate(f.getDate()+7)){const t=new Date(f);t.setDate(f.getDate()+4);out.push({from:ymd(f),to:ymd(t)})}return out.length?out:[{from:S.today,to:S.today}]}
+const CAL=(()=>{const a=(y,l)=>l.map(x=>y+'-'+x);const o=[];
+a('2026',['08-16']).forEach(d=>o.push([d,0,1]));
+a('2026',['08-23','08-30','09-06','09-13','09-20','09-27','10-04','10-11','10-18','10-25','11-01','11-08','11-15','11-29','12-06','12-13','12-20','12-27']).forEach((d,i)=>o.push([d,i+1,1]));
+o.push(['2027-01-03',19,1]);
+a('2027',['01-17','01-24','01-31','02-07','02-14','02-21','03-14','03-21','03-28','04-04','04-11','04-18','04-25','05-02','05-23','05-30','06-06','06-13','06-20']).forEach((d,i)=>o.push([d,i+1,2]));
+return o})();
+function calWeeks(end){const out=[];CAL.forEach(([f,n,sm])=>{if(f<=end){const d=new Date(f+'T12:00:00');d.setDate(d.getDate()+4);const p=x=>String(x).padStart(2,'0');out.push({from:f,to:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),n,sem:sm})}});return out}
+function wkName(w,j){return w.n===0?'عودة المعلمين والمعلمات':((w.sem===2?'الفصل الثاني – ':'')+'الأسبوع '+(WORD[w.n-1]||w.n))}
+function semStart(t){return t>='2027-01-17'?'2027-01-17':'2026-08-23'}
+function weeks(){const o=calWeeks(S.today);return o.length?o:[{from:S.today,to:S.today,n:1,sem:1}]}
 function wkIdx(ds){const W=weeks();let i=W.findIndex(w=>ds>=w.from&&ds<=w.to);if(i<0){i=W.findIndex(w=>ds<w.from);if(i<0)i=W.length-1}return i}
 function wkInit(){if(S.wk.w<0){S.wk.w=wkIdx(S.today);if(!S.wk.d)S.wk.d=S.today}}
 function wkSel(){wkInit();const W=weeks(),w=W[Math.min(S.wk.w,W.length-1)];if(S.wk.d==='all'||S.wk.d<w.from||S.wk.d>w.to)return{from:w.from,to:w.to};return{from:S.wk.d,to:S.wk.d}}
 function wkBar(){wkInit();const W=weeks(),i=Math.min(S.wk.w,W.length-1),w=W[i];
  const days=[0,1,2,3,4].map(k=>{const d=new Date(pd(w.from));d.setDate(d.getDate()+k);return ymd(d)});
- return`<div class="wkb"><select id="f-wk" aria-label="الأسبوع">${W.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>الأسبوع ${WORD[k]||k+1}</option>`).join('')}</select>
+ return`<div class="wkb"><select id="f-wk" aria-label="الأسبوع">${W.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(wkName(x,k))}</option>`).join('')}</select>
  <div class="wkr">من ${esc(hs(w.from))} إلى ${esc(hs(w.to))} ${esc(hy(w.to))}</div>
  <div class="dcs"><button class="dc ${S.wk.d==='all'?'on':''}" data-a="wkd" data-d="all"><b>الأسبوع</b><small>كل الأيام</small></button>${days.map((d,k)=>`<button class="dc ${d===S.wk.d?'on':''} ${d===S.today?'td':''}" data-a="wkd" data-d="${d}" ${d>S.today?'disabled':''}><b>${DN[k]}</b><small>${esc(hs(d))}</small></button>`).join('')}</div>
  <button class="wkg" data-a="wkto">انتقال مباشر لليوم</button></div>`}
