@@ -8,6 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2F5486">
+<meta name="color-scheme" content="light only">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,6 +16,7 @@
 <script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light}html{background:#F3F6FB}
 :root{--bg:#F3F6FB;--ink:#1B2638;--mut:#55627A;--line:#D6DFEC;--card:#FFFFFF;--navy:#2F5486;--gold:#D9A441;--ok:#1d7a4c;--warn:#a45b00;--bad:#b3261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Tajawal",system-ui,sans-serif}
@@ -74,9 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:8px 10px;
 .late3{border-color:var(--bad)}.xform{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:start}
 .row>label{flex:1 1 150px;min-width:0}.row>button{flex:none}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1626;--ink:#e7ecf6;--mut:#9aa6bd;--line:#26324b;--card:#162036;--ok:#5fd39a;--warn:#f0b35a;--bad:#ff8a80}
-.stat b,.kp b,.own,.rep h3,.rhead .t h2{color:#e9c95a!important}.tile svg{stroke:#e9c95a}.tile{border-top-color:#D9A441}.b.done{color:#e9c95a}
-nav button[aria-current=true]{background:var(--bg);color:var(--ink)}.toast{background:#e7ecf6;color:#0f1626}}
+
 @media print{:root{--bg:#fff;--ink:#14203a;--mut:#5b667c;--line:#e3e6ee;--card:#f5f7fb}.rep h3,.kp b,.rhead .t h2{color:#1F3864!important}}
 .stat.mini{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.stat.mini div{padding:8px 10px}.stat.mini b{font-size:clamp(22px,6vw,30px)}.stat.mini span{font-size:12px}
 .sp{font-family:"Sakkal Majalla","Noto Naskh Arabic",serif;--g:#1F3864;--gl:#EEF2F9;--gb:#C9D1E0;border:1.5px solid var(--gb);border-radius:16px;padding:22px 26px;background:#fff;color:#14203a;max-width:800px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -128,7 +128,7 @@ nav button{color:#D6E2F3}
 .login input{height:52px;margin-top:6px}
 .login button{height:54px;font-size:17px}
 body.out .top{display:none}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1626;--card:#162036;--line:#26324B;--navy:#2F5486}.tile.soon span{background:#26324B;color:#c9d3e6}.login .lg img{background:#fff}}
+
 
 .elg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .elc{background:var(--card);color:var(--ink);border:1.5px solid var(--mut);font-weight:500;font-size:15px;min-height:44px;border-radius:12px;padding:0 12px}
