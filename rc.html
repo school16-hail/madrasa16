@@ -94,6 +94,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .ta{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff}
 .rcard>.b{flex:none;max-width:40%;white-space:normal;text-align:center;line-height:1.3}.rcard>span:first-child{flex:1;min-width:0}
 .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.ldg{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:700;color:#55627A}
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',lis
 /* ---------- الدخول ---------- */
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
 if(!saved||!saved.u)location.replace('index.html');else boot();
-async function boot(){S.u=saved.u;S.p=saved.p;$('#app').innerHTML='<p class="note" style="padding:20px">جاري الدخول…</p>';
+async function boot(){S.u=saved.u;S.p=saved.p;$('#app').innerHTML='<div class="ldg">جاري الدخول…</div>';
  try{Object.assign(S,await run('rcInit',S.u,S.p));S.date=S.today;S.wk.d=S.today;await loadList();
   history.replaceState({rc:1},'');history.pushState({rc:1},'');
   S.tab='home';S.view='home';if(S.rc==='principal'){S.tab='pending';S.view='pending'}render()}

@@ -223,6 +223,9 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .wkg{width:100%;margin-top:8px;min-height:40px;background:transparent;color:var(--navy);border:1.5px solid var(--navy);font-size:14px}
 .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.chip{min-height:38px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font-size:14px;font-weight:600}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;font-weight:700;font-size:17px}
+.ldg{min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:700;color:var(--mut)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.wrap{flex:1;width:100%}
+#ver{display:none;text-align:center;font-size:11px;color:var(--mut);padding:6px 0 10px}
 .gt.ok{border-top-color:var(--ok)}.gt.bad{border-top-color:var(--bad)}
 </style>
 </head>
@@ -237,6 +240,7 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
+<div id="ver">نسخة التطبيق 42</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -271,11 +275,13 @@ const waLink=c=>{const ns=(S.owners||{})[c]||[];const out=[];ns.forEach(n=>{cons
  out.push(`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(ph)}?text=${encodeURIComponent(msg)}">تذكير ${ns.length>1?esc(n):''} عبر واتساب</a>`)});return out.join('')};
 const ownerTag=c=>me().all?(ownerOf(c)?`<span class="own">المسؤولة: ${esc(ownerOf(c))}</span>`:'<span class="own none">بلا موظفة مسؤولة</span>'):'';
 const me=()=>S.me||{};
+const verSet=()=>{const v=document.getElementById('ver');if(v)v.style.display=S.me&&S.me.admin?'block':'none'};
+const isP=()=>me().role==='مديرة المدرسة';
 function rcTheme(){const v=!!S.me&&(S.me.rc==='teacher'||S.me.rc==='coord');document.body.classList.toggle('rcv',v);const t=document.querySelector('meta[name=theme-color]');if(t)t.content='#2F5486'}
 const allStu=()=>S.classes.flatMap(c=>(S.students[c]||[]).map(n=>({n,c,v:n+' — '+c})));
 
 /* ---------- login ---------- */
-function loginView(){document.body.classList.add('out');$('#nav').innerHTML='';$('#who').innerHTML='';
+function loginView(){document.body.classList.add('out');verSet();$('#nav').innerHTML='';$('#who').innerHTML='';
  $('#view').innerHTML=`<div class="login"><div class="lg"><h2>الابتدائية السادسة عشر</h2><p class="note" style="margin:0">أهلًا بك، سجّلي دخولك للمتابعة</p></div><div class="card"><label>اسم المستخدم<input id="lu" placeholder="اسم المستخدم" autocomplete="username"></label><label>كلمة المرور<input id="lp" type="password" placeholder="••••••••" autocomplete="current-password"></label><button data-act="login">دخول</button></div></div>`}
 async function doLogin(u,p,silent){try{const r=await run('login',u,p);S.u=u;S.p=p;S.me=r.me;S.rcPend=r.rcPending||0;rcTheme();S.classes=r.classes;S.students=r.students;S.owners=r.owners||{};S.phones=r.phones||{};S.principal=r.principal||'';S.pphone=r.principalPhone||'';S.date=r.today;S.cfg=r.cfg||{thr:3,sem:r.today};
  try{localStorage.setItem('m16',JSON.stringify({u,p}))}catch(e){}
@@ -284,11 +290,11 @@ function logout(){try{localStorage.removeItem('m16')}catch(e){}S.me=null;rcTheme
 
 /* ---------- shell ---------- */
 function hasStu(){const m=me();return m.all||m.classes.length||m.leave||m.late||m.exc}
-function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);if(m.absRep){t.push(['gh','الغائبات']);t.push(['gr','متكررات الغياب']);t.push(['gp','المنضبطات'])}t.push(['rep','التقارير']);return t}
+function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(isP()){t.push(['abs','حصر الغياب']);return t}if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);if(m.absRep){t.push(['gh','الغائبات']);t.push(['gr','متكررات الغياب']);t.push(['gp','المنضبطات'])}t.push(['rep','التقارير']);return t}
 const EL_TABS=[['el','مهام اليوم'],['elrep','البيانات والتقارير']];
 const HR_TABS=[['hr','رصد اليوم'],['hrup','متابعة رفع الإجازات'],['hrrep','التقارير والمساءلات']];
 const secTabs=()=>S.tab==='pub'?[]:S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):tabs();
-function mount(){document.body.classList.remove('out');if(S.tab!=='home'&&S.tab!=='pub'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
+function mount(){document.body.classList.remove('out');verSet();if(S.tab!=='home'&&S.tab!=='pub'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
  $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="goback">← رجوع</button><button data-act="tab" data-t="home">الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
  const st={gh:ghStatic,gr:grStatic,gp:gpStatic,abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic}[S.tab];if(S.tab==='hrrep')run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(['gh','gr','gp'].includes(S.tab))loadAbs();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
@@ -318,7 +324,8 @@ function rcBanner(){const m=me(),n=S.rcPend||0;if(!n||!m.rc||m.rc==='teacher')re
 function todayDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes;
  const rec=vis.filter(c=>D.status[c]);const ab=rec.reduce((s,c)=>s+D.status[c].count,0);const stu=rec.reduce((s,c)=>s+(S.students[c]||[]).length,0);
  const off=offDay(S.date),todo=m.admin||off?[]:m.classes.filter(c=>!D.status[c]);
- let h=`<div class="row" style="justify-content:space-between"><h2>أهلًا ${esc(m.name)}</h2><button class="ghost" data-act="reload">تحديث</button></div><div class="stat"><div><b>${rec.length}/${vis.length}</b><span>فصول تم رصد غيابها</span></div><div><b>${ab}</b><span>غائبة${stu?' · '+pct(ab,stu):''}</span></div>${m.all||m.leave?`<div><b>${D.leave.length}</b><span>استئذان اليوم</span></div>`:''}${m.all||m.late?`<div><b>${D.late.length}</b><span>متأخرة اليوم</span></div>`:''}</div>`;
+ let h=`<div class="row" style="justify-content:space-between"><h2>أهلًا ${esc(m.name)}</h2><button class="ghost" data-act="reload">تحديث</button></div><div class="stat"><div><b>${rec.length}/${vis.length}</b><span>فصول تم رصد غيابها</span></div><div><b>${ab}</b><span>غائبة${stu?' · '+pct(ab,stu):''}</span></div>${!isP()&&(m.all||m.leave)?`<div><b>${D.leave.length}</b><span>استئذان اليوم</span></div>`:''}${!isP()&&(m.all||m.late)?`<div><b>${D.late.length}</b><span>متأخرة اليوم</span></div>`:''}</div>`;
+ if(isP())return h;
  if(todo.length)h+=`<h3>مهامك الآن</h3><div class="grid">${todo.map(c=>`<div class="card cls wait"><div class="h"><b>${esc(c)}</b><span class="b wait">لم يُرصد</span></div><button data-act="go" data-c="${esc(c)}">رصد الغياب</button></div>`).join('')}</div>`;
  const pend=m.all&&S.date===today()&&!off?vis.filter(c=>!D.status[c]):[];if(pend.length)h+=`<h3>فصول لم يُرصد غيابها بعد (${pend.length})</h3>${tbl(['الفصل','الموظفة المسؤولة',''],pend.map(c=>`<tr><td>${esc(c)}</td><td>${esc(ownerOf(c)||'بلا موظفة مسؤولة')}</td><td>${waLink(c)}</td></tr>`))}`;
  if(off)h+='<p class="note" style="margin-top:10px">لا دوام في هذا اليوم، فلا يُطلب رصد الغياب.</p>';
@@ -331,11 +338,11 @@ function absDyn(){if(S.cls&&S.draft)return editor();const m=me(),D=S.day,isToday
  let rec=0,ab=0,stu=0;
  const cards=vis.map(c=>{const r=D.status[c],cnt=(S.students[c]||[]).length;if(r){rec++;ab+=r.count;stu+=cnt}
   const off=offDay(S.date),k=!r?(off?'':'wait'):r.noor?'done':'ok',lab=!r?(off?'لا دوام':'لم يُرصد'):r.noor?'أُدخل في نور':'تم الرصد';
-  const can=m.editAll||(m.classes.includes(c)&&isToday&&(!r||!r.noor));
-  return`<div class="card cls ${k}"><div class="h"><b>${esc(c)}</b><span class="b ${k}">${lab}</span></div>${ownerTag(c)}<span class="note">${r?`<b style="font-size:15px;color:var(--ink)">(عدد غياب اليوم) ${r.count}</b><br>عدد الطالبات ${cnt} · رصدتها ${esc(r.by)} ${esc(r.time)}`:'عدد الطالبات '+cnt}</span>${!r&&isToday&&m.all&&!off?waLink(c):''}${can?`<button ${r?'class="ghost"':''} data-act="open" data-c="${esc(c)}">${r?'تعديل':'رصد الغياب'}</button>`:''}</div>`}).join('');
+  const can=!isP()&&(m.editAll||(m.classes.includes(c)&&isToday&&(!r||!r.noor)));
+  return`<div class="card cls ${k}"><div class="h"><b>${esc(c)}</b><span class="b ${k}">${lab}</span></div>${ownerTag(c)}<span class="note">${r?`<b style="font-size:15px;color:var(--ink)">(عدد غياب اليوم) ${r.count}</b><br>عدد الطالبات ${cnt}${isP()?'':` · رصدتها ${esc(r.by)} ${esc(r.time)}`}`:'عدد الطالبات '+cnt}</span>${!r&&isToday&&m.all&&!off?waLink(c):''}${can?`<button ${r?'class="ghost"':''} data-act="open" data-c="${esc(c)}">${r?'تعديل':'رصد الغياب'}</button>`:''}</div>`}).join('');
  let h=`<div class="stat"><div><b>${rec}/${vis.length}</b><span>فصول مرصودة</span></div><div><b>${ab}</b><span>مجموع الغائبات</span></div><div><b>${pct(ab,stu)}</b><span>نسبة الغياب</span></div></div><div class="grid">${cards}</div>`;
- if(m.noor&&rec){const d=dailySum(c=>D.status[c]?D.status[c].count:null,c=>(S.students[c]||[]).length,S.classes.filter(c=>D.status[c]));d.n=S.classes.length;h='<div class="row" style="margin-bottom:12px">'+dySendBtn(S.date)+waPrincipal(S.date,d,'إرسال بالواتساب')+'</div>'+h}
- if(m.all)h+=noorList();return h}
+ if(!isP()&&m.noor&&rec){const d=dailySum(c=>D.status[c]?D.status[c].count:null,c=>(S.students[c]||[]).length,S.classes.filter(c=>D.status[c]));d.n=S.classes.length;h='<div class="row" style="margin-bottom:12px">'+dySendBtn(S.date)+waPrincipal(S.date,d,'إرسال بالواتساب')+'</div>'+h}
+ if(m.all&&!isP())h+=noorList();return h}
 const clsText=c=>c+':\n'+(S.day.abs[c]||[]).map((a,i)=>`${i+1}. ${a.n}${a.ex?' (بعذر)':''}`).join('\n');
 function noorList(){const D=S.day,ids=S.classes.filter(c=>(D.abs[c]||[]).length);
  let h=`<div class="row" style="justify-content:space-between;margin-top:26px"><h3 style="margin:0">قائمة الغائبات للإدخال في نور</h3>${ids.length?'<button class="ghost" data-act="copyall">نسخ الكل</button>':''}</div>`;
@@ -346,7 +353,7 @@ function editor(){const c=S.cls,list=S.students[c]||[];
  const n=S.draft.size;
  return`<h3 style="margin-top:0">${esc(c)} · اضغطي على اسم الغائبة</h3><div class="sts">${list.map((nm,i)=>{const on=S.draft.has(nm);return`<div class="st ${on?'on':''}"><button class="nm" data-act="tog" data-i="${i}">${esc(nm)}</button>${on?`<button class="ex" data-act="ex" data-i="${i}">${S.draft.get(nm)?'بعذر':'بدون عذر'}</button>`:''}</div>`}).join('')}</div>
  <div class="bar"><b>${n?n+' غائبة':'لا يوجد غياب'}</b><button data-act="saveabs">${n?'حفظ الغياب':'حفظ: لا يوجد غياب'}</button><button class="ghost" data-act="back">رجوع</button></div>`}
-function openCls(c){if(!me().editAll&&!me().classes.includes(c))return;S.cls=c;S.draft=new Map((S.day.abs[c]||[]).map(a=>[a.n,!!a.ex]));refresh();scrollTo(0,0)}
+function openCls(c){if(isP())return;if(!me().editAll&&!me().classes.includes(c))return;S.cls=c;S.draft=new Map((S.day.abs[c]||[]).map(a=>[a.n,!!a.ex]));refresh();scrollTo(0,0)}
 async function saveAbs(b){b.disabled=true;const c=S.cls;try{S.day=await run('saveAbs',S.u,S.p,S.date,c,[...S.draft].map(([n,ex])=>({n,ex})));S.cls=null;S.draft=null;toast('تم حفظ غياب '+c);refresh();scrollTo(0,0)}catch(e){b.disabled=false;toast(emsg(e))}}
 
 /* ---------- leave / late ---------- */
@@ -903,9 +910,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'|
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
-if(saved&&saved.u){$('#view').innerHTML='<p class="note">جاري الدخول…</p>';doLogin(saved.u,saved.p,true)}else loginView();
+if(saved&&saved.u){$('#view').innerHTML='<div class="ldg">جاري الدخول…</div>';doLogin(saved.u,saved.p,true)}else loginView();
 }
 </script>
-<div id="ver" style="text-align:center;font-size:11px;color:var(--mut);padding:10px 0 18px">نسخة التطبيق 41</div>
 </body>
 </html>
