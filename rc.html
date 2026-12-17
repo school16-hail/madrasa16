@@ -7,13 +7,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#5B3E96">
+<meta name="theme-color" content="#2F5486">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F3FB;--ink:#241F33;--mut:#5E5873;--line:#E3DDF0;--card:#FFFFFF;--p:#5B3E96;--pd:#3B2766;--pl:#F1ECF9;--acc:#E0A526;--ok:#1d7a4c;--warn:#a45b00;--bad:#b3261e;color-scheme:light}
+:root{--bg:#F3F6FB;--ink:#1B2638;--mut:#55627A;--line:#D6DFEC;--card:#FFFFFF;--p:#2F5486;--pd:#1F3864;--pl:#EAF0F8;--acc:#D9A441;--ok:#1d7a4c;--warn:#a45b00;--bad:#b3261e;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Tajawal",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -32,7 +32,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .wrap.noprint{padding-bottom:6px}
 .note{font-size:14px;color:var(--mut);margin:4px 0}
 .fl{display:block;font-size:13px;color:var(--mut);margin-top:10px}.fl input,.fl select{margin-top:3px;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{width:auto;min-height:38px;font-weight:600;padding:6px 14px;border:1.5px solid #D9CCEE;background:#fff;color:#3B2766;border-radius:999px;font:inherit;font-size:13px;box-shadow:none}.chip.on{background:#5B3E96;color:#fff;border-color:#5B3E96}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{width:auto;min-height:38px;font-weight:600;padding:6px 14px;border:1.5px solid #C9D5E8;background:#fff;color:#1F3864;border-radius:999px;font:inherit;font-size:13px;box-shadow:none}.chip.on{background:#2F5486;color:#fff;border-color:#2F5486}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dbig{font-size:26px;font-weight:700;line-height:1.3;margin-top:2px}
 .dsm{font-size:13px;color:var(--mut)}.lnk{background:none;color:var(--p);min-height:0;padding:0;font-weight:700;font-size:13px;border:0}
@@ -49,6 +49,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .phw{position:relative}
 .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:10px;background:var(--pl);color:var(--pd);text-align:center;font-size:12px;overflow:hidden;position:relative;cursor:pointer}
+.pb{display:flex;gap:6px;margin-top:6px}.pbt{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--p,#2F5486);color:var(--p,#2F5486);border-radius:10px;padding:8px 4px;font-size:13px;cursor:pointer;background:#fff}.pbt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
 .ph.has{background:#000}.ph img{width:100%;height:100%;object-fit:cover}
 .ph svg{width:24px;height:24px;stroke:var(--pd);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ph em{position:absolute;inset:0;background:#000a;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -66,24 +67,36 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .sigbox img{width:100%;max-height:150px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff}
 .docwrap{max-width:820px;margin:0 auto;padding:0 max(3vw,10px) 110px}
 /* التقرير A4 */
-.doc{font-family:"Sakkal Majalla","Noto Naskh Arabic",serif;font-size:15px;line-height:1.5;background:#fff;color:#14203a;border:1.5px solid #D9D0EC;border-radius:12px;padding:14px 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column}
+.doc{font-family:"Sakkal Majalla","Noto Naskh Arabic",serif;font-size:15px;line-height:1.5;background:#fff;color:#14203a;border:1.5px solid #C9D5E8;border-radius:12px;padding:14px 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column}
 .dh{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:12px;line-height:1.6;border-bottom:3px solid var(--acc);padding-bottom:6px}.dh img{width:60px;height:60px;object-fit:contain}.dh>div:last-child{text-align:left}
-.dt{margin:8px auto 6px;width:max-content;max-width:100%;padding:3px 24px;border:1.5px solid #D9D0EC;background:var(--pl);border-radius:999px;font-size:19px;font-weight:700;color:var(--pd);border-bottom:3px solid var(--acc);text-align:center}
-.dtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}.dtab th,.dtab td{border:1px solid #D9D0EC;padding:1px 8px;text-align:start;line-height:1.45}.dtab th{background:var(--pl);color:var(--pd);width:19%;font-weight:700}.dtab td{width:31%}.dtab td.w{width:81%}
+.dt{margin:8px auto 6px;width:max-content;max-width:100%;padding:3px 24px;border:1.5px solid #C9D5E8;background:var(--pl);border-radius:999px;font-size:19px;font-weight:700;color:var(--pd);border-bottom:3px solid var(--acc);text-align:center}
+.dtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}.dtab th,.dtab td{border:1px solid #C9D5E8;padding:1px 8px;text-align:start;line-height:1.45}.dtab th{background:var(--pl);color:var(--pd);width:19%;font-weight:700}.dtab td{width:31%}.dtab td.w{width:81%}
 .dtab.at th,.dtab.at td{width:25%;text-align:center}
 .dsh{display:flex;margin:6px 0 2px}.dsh span{margin-inline-end:auto;background:var(--p);color:#fff;border-radius:8px 8px 0 0;padding:0 14px;font-size:14px;font-weight:700}
-.dph{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;flex:1;min-height:400px}.dph div{position:relative;border:1.5px solid #B9A9DB;border-radius:8px;overflow:hidden;background:#fff;min-height:190px}.dph.n1{grid-template-columns:1fr}.dph.n2{grid-template-rows:1fr}.dph.n3,.dph.n4{grid-template-rows:1fr 1fr}.dph.n3 div:last-child{grid-column:1/-1}
+.dph{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;flex:1;min-height:400px}.dph div{position:relative;border:1.5px solid #9FB3D1;border-radius:8px;overflow:hidden;background:#fff;min-height:190px}.dph.n1{grid-template-columns:1fr}.dph.n2{grid-template-rows:1fr}.dph.n3,.dph.n4{grid-template-rows:1fr 1fr}.dph.n3 div:last-child{grid-column:1/-1}
 .dph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .sgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.sg{border:1.5px solid #D9D0EC;background:var(--pl);border-radius:10px;padding:3px 8px;text-align:center;font-size:13px}.sg .nm{min-height:20px}.sg .im{height:44px;display:flex;align-items:center;justify-content:center;border-top:1px dashed #B9A9DB;margin-top:2px}.sg .im img{max-height:40px;max-width:100%}
-.mtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.mtab th,.mtab td{border:1px solid #D9D0EC;padding:2px 6px;text-align:center}.mtab th{background:var(--pl);color:var(--pd)}
+.sg{border:1.5px solid #C9D5E8;background:var(--pl);border-radius:10px;padding:3px 8px;text-align:center;font-size:13px}.sg .nm{min-height:20px}.sg .im{height:44px;display:flex;align-items:center;justify-content:center;border-top:1px dashed #9FB3D1;margin-top:2px}.sg .im img{max-height:40px;max-width:100%}
+.mtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.mtab th,.mtab td{border:1px solid #C9D5E8;padding:2px 6px;text-align:center}.mtab th{background:var(--pl);color:var(--pd)}
 .tw{overflow-x:auto;background:#fff;border-radius:10px}.tw .mtab{margin-top:0;min-width:0;font-size:12px}.tw .mtab th,.tw .mtab td{padding:3px 3px;line-height:1.35}.tw .b{padding:2px 6px;font-size:11px}.tw tr[data-a]{cursor:pointer}.tw tr[data-a]:active{background:var(--pl)}
 @media(max-width:600px){.dt{font-size:15px;padding:2px 14px}.dtab{font-size:12.5px}.dh{font-size:10.5px}}
 @media print{@page{size:A4;margin:8mm}.noprint,.top,.toast,.busy,.sigm,.nav{display:none!important}body{background:#fff}.docwrap{padding:0;max-width:none}.doc.rep{border:0;border-radius:0;padding:0;font-size:12.5px;min-height:0;height:auto}.dh img{width:70px;height:70px}.dtab{font-size:12px}.dph,.dph.n2,.dph.n3,.dph.n4{flex:none;height:122mm;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:61mm 61mm}.dph.n2{grid-template-rows:122mm}.dph.n1{grid-template-columns:1fr;grid-template-rows:122mm}.dph div{min-height:0}.doc.mon{border:0;padding:0}}
+
+.card2{background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:12px}
+.rcard.ret{border-color:#b3261e;background:#fff6f5}.rcard .rr{color:#b3261e;font-size:12px;font-weight:700}
+.wkb{background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:10px;margin-bottom:10px}
+.wkb select{min-height:44px;font-weight:700}.wkr{font-size:13px;color:var(--mut);margin:6px 2px}
+.dcs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.dc{flex:1 0 62px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:2px 4px;font-weight:600;font-size:13px}
+.dc small{font-size:10.5px;color:var(--mut);font-weight:500}.dc.td{border-color:var(--acc);border-width:2px}.dc.on{background:var(--p);color:#fff;border-color:var(--p)}.dc.on small{color:#dce6f4}.dc:disabled{opacity:.35}
+.wkg{width:100%;margin-top:8px;min-height:40px;background:transparent;color:var(--p);border:1.5px solid var(--p);font-size:14px}
+.ta{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff}
+.rcard>.b{flex:none;max-width:40%;white-space:normal;text-align:center;line-height:1.3}.rcard>span:first-child{flex:1;min-width:0}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 </style>
 </head>
 <body>
-<script>window.onerror=function(m,s,l){var v=document.getElementById('app');if(v)v.innerHTML='<div style="padding:16px;margin:16px;border:1px solid #b3261e;border-radius:12px;color:#b3261e">صار خطأ في الصفحة: '+String(m).replace(/</g,'&lt;')+' (سطر '+l+'). صوّري هالرسالة وأرسليها.</div>'};</script>
+<script>window.onerror=function(m,s,l){var v=document.getElementById('app');if(v)v.innerHTML='<div style="padding:16px;margin:16px;border:1px solid #b3261e;border-radius:12px;color:#b3261e">حدث خطأ في الصفحة: '+String(m).replace(/</g,'&lt;')+' (سطر '+l+'). صوّري هذه الرسالة وأرسليها.</div>'};</script>
 <div class="busy" id="busy"></div>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
@@ -99,73 +112,125 @@ const GD=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'long
 const WD=new Intl.DateTimeFormat('ar-SA',{weekday:'long'});
 const HP=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',year:'numeric'});
 const HM=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{month:'long',year:'numeric'});
-const hd=s=>{try{return HD.format(pd(s))}catch(e){return s}};
 const HS=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'});
+const HY=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{year:'numeric'});
+const hd=s=>{try{return HD.format(pd(s))}catch(e){return s}};
 const hs=s=>{try{return HS.format(pd(s))}catch(e){return s}};
+const hy=s=>{try{return HY.format(pd(s))}catch(e){return ''}};
 const gd=s=>{try{return GD.format(pd(s))+' م'}catch(e){return s}};
 const wd=s=>{try{return WD.format(pd(s))}catch(e){return ''}};
 const hkey=s=>{try{const p=HP.formatToParts(pd(s)),g=t=>(p.find(x=>x.type===t)||{}).value;return g('year')+'-'+pad(g('month'))}catch(e){return ''}};
 const hmon=s=>{try{return HM.format(pd(s))}catch(e){return s}};
 const emsg=e=>(e&&e.message||String(e)).replace(/^Exception:\s*/,'');
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),Math.min(7000,2400+String(t).length*55))}
 let pending=0;
 async function run(fn,...a){pending++;$('#busy').classList.add('on');
  try{if(!window.API_URL||API_URL.indexOf('https://')!==0)throw new Error('رابط التطبيق غير مضاف في ملف config.js');
-  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})})}catch(e){throw new Error('ما فيه اتصال بالإنترنت، حاولي مرة ثانية')}
-  let j;try{j=await r.json()}catch(e){throw new Error('صار خطأ في الاتصال بملف المدرسة، حاولي مرة ثانية')}
+  let r;try{r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})})}catch(e){throw new Error('لا يوجد اتصال بالإنترنت، حاولي مرة أخرى')}
+  let j;try{j=await r.json()}catch(e){throw new Error('حدث خطأ في الاتصال بملف المدرسة، حاولي مرة أخرى')}
   if(!j.ok)throw new Error(j.error);return j.data}
  finally{if(--pending<=0){pending=0;$('#busy').classList.remove('on')}}}
 
-/* الحالات المخزنة كما هي، والمعروض يختلف بحسب من تشوف */
+/* ---------- الحالات: المخزَّن كما هو، والمعروض بحسب من يرى ---------- */
 const ST={D:'مسودة',S:'أُرسل للمنسقة',P:'بانتظار المديرة',A:'معتمد',X:'للتصدير',E:'تم التصدير',V:'محفوظ'};
 function stLabel(o){const s=o.status,r=S.rc;
- if(s===ST.S)return r==='coord'?'بانتظار التوقيع':'بانتظار اعتماد المنسقة';
- if(s===ST.P)return r==='principal'?'بانتظار التوقيع':'بانتظار اعتماد المديرة';
- if(s===ST.V)return r==='teacher'?'تم الاستلام':'محفوظ';
+ if(s===ST.S)return r==='coord'?'بانتظار توقيعك':(o.ret?'أُعيد للمنسقة':'أُرسل للمنسقة');
+ if(s===ST.X)return r==='admin'?'بانتظار مراجعتك':'تم التوقيع من قبل المنسقة';
+ if(s===ST.P)return r==='principal'?'بانتظار توقيعك':'بانتظار توقيع المديرة';
+ if(s===ST.A)return 'تم التوقيع من قبل المديرة';
  return s}
 const stCls=o=>({[ST.D]:'mute',[ST.S]:'wait',[ST.P]:'wait',[ST.A]:'ok',[ST.X]:'ok',[ST.E]:'done',[ST.V]:'mute'}[o.status]||'');
 const own=()=>S.rc==='teacher'||S.rc==='coord';
-const S={view:'home',tab:'home',sure:null,L:{list:[]},cur:null,pics:[],ed:null,month:'',tf:''};
+const S={view:'home',tab:'home',sure:null,L:{list:[]},cur:null,pics:[],ed:null,month:'',tf:'',stack:[],wk:{w:-1,d:''},ret:false};
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',print:'<svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg>'};
+const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',print:'<svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg>',pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',save:'<svg viewBox="0 0 24 24"><path d="M5 4h12l2 2v14H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg>'};
 
 /* ---------- الدخول ---------- */
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
 if(!saved||!saved.u)location.replace('index.html');else boot();
 async function boot(){S.u=saved.u;S.p=saved.p;$('#app').innerHTML='<p class="note" style="padding:20px">جاري الدخول…</p>';
- try{Object.assign(S,await run('rcInit',S.u,S.p));S.date=S.today;await loadList();
-  if(S.rc==='teacher'){S.ed=newEd();S.view='edit';S.tab='edit'}else{S.view='home';S.tab='home'}render()}
+ try{Object.assign(S,await run('rcInit',S.u,S.p));S.date=S.today;S.wk.d=S.today;await loadList();
+  history.replaceState({rc:1},'');history.pushState({rc:1},'');
+  S.tab='home';S.view='home';if(S.rc==='principal'){S.tab='pending';S.view='pending'}render()}
  catch(e){toast(emsg(e));setTimeout(()=>location.replace('index.html'),1800)}}
 async function loadList(){S.L=await run('rcList',S.u,S.p,S.date)}
 function setMonth(){const ks=[...new Set(S.L.list.filter(o=>o.status!==ST.D).map(o=>hkey(o.date)))].filter(Boolean).sort().reverse();S.months=ks;if(!ks.includes(S.month))S.month=ks[0]||''}
-async function go(tab){S.sure=null;S.cur=null;S.pics=[];
+
+/* ---------- التنقل والرجوع ---------- */
+function snap(){return{view:S.view,tab:S.tab,id:S.cur&&S.cur.id}}
+function push(){S.stack.push(snap());try{history.pushState({rc:1},'')}catch(e){}}
+async function goBack(fromPop){const p=S.stack.pop();
+ if(!p){if(fromPop){location.href='index.html'}else location.href='index.html';return}
+ if(fromPop){try{history.pushState({rc:1},'')}catch(e){}}
+ S.sure=null;S.ret=false;
+ if(p.view==='view'&&p.id){await openRec(p.id,true);return}
+ S.cur=null;S.pics=[];S.tab=p.tab;S.view=p.view;if(p.view==='edit'&&!S.ed)S.ed=newEd();
+ try{await loadList()}catch(e){}setMonth();render();scrollTo(0,0)}
+window.addEventListener('popstate',()=>goBack(true));
+async function go(tab,noPush){S.sure=null;S.ret=false;if(!noPush)push();S.cur=null;S.pics=[];
  if(tab==='edit'){S.ed=newEd();S.view='edit';S.tab='edit';render();scrollTo(0,0);return}
- S.tab=tab;S.view=tab;try{await loadList()}catch(e){toast(emsg(e))}setMonth();render();scrollTo(0,0)}
+ S.tab=tab;S.view=tab==='month'?'month':tab;try{await loadList()}catch(e){toast(emsg(e))}setMonth();render();scrollTo(0,0)}
 
 /* ---------- الهيكل ---------- */
-function head(){return`<header class="top noprint"><div class="in"><div class="brand"><div><h1>الفهم القرائي</h1><p>${esc(S.name)} · ${esc(S.role)}</p></div><button class="back" data-a="main">الرئيسية ←</button></div></div></header>`}
-function nav(){const t=S.rc==='teacher'?[['edit','تقرير جديد','plus'],['reports','التقارير','list']]:S.rc==='coord'?[['home','الرئيسية','home'],['edit','تقرير جديد','plus'],['reports','التقارير والطباعة','print']]:[['home','الرئيسية','home'],['reports','التقارير والطباعة','print']];
- return`<nav class="nav noprint">${t.map(x=>`<button class="${S.tab===x[0]?'on':''}" data-a="tab" data-t="${x[0]}">${IC[x[2]]}${x[1]}</button>`).join('')}</nav>`}
-function render(){const v={home:homeV,edit:editV,view:viewV,reports:reportsV,month:monthV}[S.view]();$('#app').innerHTML=head()+v+nav()}
+function head(){return`<header class="top noprint"><div class="in"><div class="brand"><div><h1>الفهم القرائي</h1><p>${esc(S.name)} · ${esc(S.role)}</p></div><div style="display:flex;gap:6px"><button class="back" data-a="back">← رجوع</button><button class="back" data-a="main">الرئيسية</button></div></div></div></header>`}
+function tabsFor(){const n=(st)=>S.L.list.filter(o=>st.includes(o.status)).length;
+ if(S.rc==='teacher')return[['home','الرئيسية','home'],['reports','تقاريري','list']];
+ if(S.rc==='coord')return[['home','الرئيسية','pen'],['saved','المحفوظة','save'],['sent','الصادرة','send'],['all','كل التقارير','list']];
+ if(S.rc==='admin')return[['home','الرئيسية','home'],['review','المراجعة','ok'],['atp','عند المديرة','pen'],['signed','الموقّعة','ok'],['sent','الصادرة','send']];
+ return[['pending','بانتظار توقيعك','pen'],['sent','الصادرة','send']]}
+function nav(){return`<nav class="nav noprint">${tabsFor().map(x=>`<button class="${S.tab===x[0]?'on':''}" data-a="tab" data-t="${x[0]}">${IC[x[2]]}${x[1]}</button>`).join('')}</nav>`}
+function render(){const v={home:homeV,edit:editV,view:viewV,reports:listV,saved:listV,sent:listV,all:listV,review:listV,atp:listV,signed:listV,pending:listV,month:monthV}[S.view]();$('#app').innerHTML=head()+v+nav()}
 
-/* ---------- الرئيسية (المنسقة / المديرة / مسؤولة التطبيق) ---------- */
-function card(o){return`<button class="rcard" data-a="open" data-id="${esc(o.id)}"><span><b>${esc(o.program)} · ${esc(o.cls)}</b><small>${S.rc==='teacher'?'':esc(o.teacher)+' · '}${esc(o.day)}${o.period?' — الحصة '+esc(o.period):''} — ${esc(hd(o.date))}</small></span><span class="b ${stCls(o)}">${esc(stLabel(o))}</span></button>`}
-function groups(){const L=S.L.list,by=(...s)=>L.filter(o=>s.includes(o.status));
- if(S.rc==='coord')return[['بانتظار التوقيع',by(ST.S)],['محفوظة عندك (لم تُرسل للتصدير)',by(ST.V)],['أُرسلت لمسؤولة التطبيق',by(ST.X)],['تم التصدير',by(ST.E)]];
- if(S.rc==='principal')return[['بانتظار التوقيع',by(ST.P)],['التقارير السابقة',by(ST.A,ST.X,ST.E)]];
- return[['ملفات للتصدير',by(ST.X)],['بانتظار المنسقة',by(ST.S)],['تم تصديرها',by(ST.E)]]}
-function board(){const B=S.L.board;if(!B)return'';if(!B.length)return'<p class="note">ما فيه معلمات بدور «معلمة» في ملف المدرسة.</p>';
+/* ---------- اختيار الأسبوع (هجري فقط) ---------- */
+const WORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون'];
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+function weeks(){const out=[],end=pd(S.today);let s=pd(S.sem||S.today);s.setDate(s.getDate()-s.getDay());
+ for(let f=new Date(s);f<=end;f.setDate(f.getDate()+7)){const t=new Date(f);t.setDate(f.getDate()+4);out.push({from:ymd(f),to:ymd(t)})}return out.length?out:[{from:S.today,to:S.today}]}
+function wkIdx(ds){const W=weeks();let i=W.findIndex(w=>ds>=w.from&&ds<=w.to);if(i<0){i=W.findIndex(w=>ds<w.from);if(i<0)i=W.length-1}return i}
+function wkInit(){if(S.wk.w<0){S.wk.w=wkIdx(S.today);if(!S.wk.d)S.wk.d=S.today}}
+function wkSel(){wkInit();const W=weeks(),w=W[Math.min(S.wk.w,W.length-1)];if(S.wk.d==='all'||S.wk.d<w.from||S.wk.d>w.to)return{from:w.from,to:w.to};return{from:S.wk.d,to:S.wk.d}}
+function wkBar(){wkInit();const W=weeks(),i=Math.min(S.wk.w,W.length-1),w=W[i];
+ const days=[0,1,2,3,4].map(k=>{const d=new Date(pd(w.from));d.setDate(d.getDate()+k);return ymd(d)});
+ return`<div class="wkb"><select id="f-wk" aria-label="الأسبوع">${W.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>الأسبوع ${WORD[k]||k+1}</option>`).join('')}</select>
+ <div class="wkr">من ${esc(hs(w.from))} إلى ${esc(hs(w.to))} ${esc(hy(w.to))}</div>
+ <div class="dcs"><button class="dc ${S.wk.d==='all'?'on':''}" data-a="wkd" data-d="all"><b>الأسبوع</b><small>كل الأيام</small></button>${days.map((d,k)=>`<button class="dc ${d===S.wk.d?'on':''} ${d===S.today?'td':''}" data-a="wkd" data-d="${d}" ${d>S.today?'disabled':''}><b>${DN[k]}</b><small>${esc(hs(d))}</small></button>`).join('')}</div>
+ <button class="wkg" data-a="wkto">انتقال مباشر لليوم</button></div>`}
+const inWk=o=>{const r=wkSel();return o.date>=r.from&&o.date<=r.to};
+
+/* ---------- البطاقات والقوائم ---------- */
+function card(o){const ret=o.ret&&o.status===ST.S;return`<button class="rcard ${ret?'ret':''}" data-a="open" data-id="${esc(o.id)}"><span><b>${esc(o.program)} · ${esc(o.cls)}</b><small>${S.rc==='teacher'?'':esc(o.teacher)+' · '}${esc(o.day)}${o.period?' — الحصة '+esc(o.period):''} — ${esc(hd(o.date))}</small>${ret?`<small class="rr">سبب الإرجاع: ${esc(o.ret)}</small>`:''}</span><span class="b ${stCls(o)}">${esc(stLabel(o))}</span></button>`}
+const by=(...s)=>S.L.list.filter(o=>s.includes(o.status));
+const TITLES={reports:'تقاريري',saved:'التقارير المحفوظة',sent:'التقارير الصادرة',all:'كل التقارير',review:'بانتظار مراجعتك',atp:'بانتظار توقيع المديرة',signed:'تم التوقيع من قبل المديرة',pending:'بانتظار توقيعك'};
+function listFor(t){
+ if(t==='reports')return S.L.list;
+ if(t==='saved')return by(ST.V);
+ if(t==='sent')return S.rc==='principal'?by(ST.A,ST.E):by(ST.E);
+ if(t==='all')return S.L.list;
+ if(t==='review')return by(ST.X);if(t==='atp')return by(ST.P);if(t==='signed')return by(ST.A);if(t==='pending')return by(ST.P);return[]}
+const NOWK=['review','atp','signed','pending'];/* الصفحات التي تنتظر إجراء: تُعرض كلها بلا تصفية بالأسبوع */
+function listV(){const t=S.tab;let l=listFor(t),h=`<div class="wrap"><h2>${esc(TITLES[t])}</h2>`;
+ if(!NOWK.includes(t)){h+=wkBar();l=l.filter(inWk)}
+ if(t==='all'){const ts=[...new Set(S.L.list.map(o=>o.teacher))].sort((a,b)=>a.localeCompare(b,'ar'));
+  h+=`<label class="fl" style="margin-top:0">المعلمة<select id="f-tf"><option value="">كل المعلمات</option>${ts.map(n=>`<option ${n===S.tf?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;if(S.tf)l=l.filter(o=>o.teacher===S.tf);
+  h+=`<div class="row"><button class="ghost" data-a="monthv">طباعة جدول الشهر</button></div>`}
+ h+=l.length?`<div class="list" style="margin-top:8px">${l.map(card).join('')}</div>`:`<p class="note" style="margin-top:12px">${NOWK.includes(t)?'لا توجد تقارير في هذه الصفحة.':'لا توجد تقارير في هذه الفترة.'}</p>`;
+ return h+'</div>'}
+
+/* ---------- الرئيسية ---------- */
+function board(){const B=S.L.board;if(!B)return'';if(!B.length)return'<p class="note">لا توجد معلمات بدور «معلمة» في ملف المدرسة.</p>';
  const n=B.filter(b=>b.sent).length;
- return`<label class="fl" style="max-width:240px;margin-top:0">اليوم<input type="date" id="bdate" value="${esc(S.date)}" max="${esc(S.today)}"></label><p class="dbig" style="font-size:22px">${esc(hd(S.date))}</p><p class="dsm">${esc(wd(S.date))} ${esc(hd(S.date))} — ${esc(gd(S.date))}</p>
- <div class="sum" style="margin-top:10px"><span>أرسلت اليوم</span><b>${n} من ${B.length}</b></div>`}
+ return`<div class="sum" style="margin-top:12px"><span>أرسلت اليوم</span><b>${n} من ${B.length}</b></div>`}
 function boardList(){const B=S.L.board;if(!B||!B.length)return'';return`<h3>حالة المعلمات اليوم</h3><div class="list">${B.map(b=>`<div class="brow"><b>${esc(b.n)}</b>${b.sent?`<span class="b ok">أرسلت${b.sent>1?' ('+b.sent+')':''}</span>`:b.draft?'<span class="b wait">مسودة فقط</span>':'<span class="b mute">لم ترسل بعد</span>'}</div>`).join('')}</div>`}
-function homeV(){let h='<div class="wrap">'+board();let any=false;
- groups().forEach(([t,l])=>{if(!l.length)return;any=true;h+=`<h3>${esc(t)} (${l.length})</h3><div class="list">${l.map(card).join('')}</div>`});
- if(!any)h+='<h3>التقارير</h3><p class="note">ما فيه تقارير تنتظر إجراء.</p>';
- return h+boardList()+'</div>'}
+function homeV(){const td=S.L.list.filter(o=>o.date===S.today);
+ let h=`<div class="wrap"><div class="card2"><div class="dsm">اليوم</div><div class="dbig">${esc(wd(S.today))} ${esc(hd(S.today))}</div></div>`;
+ if(S.rc==='teacher'||S.rc==='coord')h+=`<div class="act"><button data-a="tab" data-t="edit">تقرير جديد</button></div>`;
+ if(S.rc==='coord'){const p=by(ST.S);h+=`<h3>بانتظار توقيعك (${p.length})</h3>`+(p.length?`<div class="list">${p.map(card).join('')}</div>`:'<p class="note">لا توجد تقارير بانتظار توقيعك.</p>')}
+ h+=`<h3>تقارير اليوم (${td.length})</h3>`+(td.length?`<div class="list">${td.map(card).join('')}</div>`:'<p class="note">لا توجد تقارير اليوم.</p>');
+ if(S.rc==='coord'||S.rc==='admin')h+=board()+boardList();
+ return h+'</div>'}
 
-/* ---------- المحرّر (المعلمة) ---------- */
-function newEd(){const d=S.today;return{id:'',date:d,program:'',textType:'',cls:'',period:'',day:dayOf(d),present:'',photos:['','','',''],busy:[0,0,0,0],showDate:false}}
+/* ---------- المحرّر ---------- */
+function newEd(){const d=S.today;return{id:'',date:d,program:'',textType:'',cls:'',period:'',day:dayOf(d),present:'',photos:['','','',''],busy:[0,0,0,0]}}
 function dayOf(s){const n=wd(s);return(S.days||[]).includes(n)?n:''}
 const clsList=v=>String(v||'').split(/،\s*/).filter(Boolean);
 const clsSum=v=>clsList(v).reduce((a,c)=>a+((S.counts||{})[c]||0),0);
@@ -174,23 +239,24 @@ function opts(l,v){return'<option value="">اختاري</option>'+l.map(o=>`<opt
 function sel(id,lb,l,v){return`<label class="fl">${lb}<select id="${id}">${opts(l,v)}</select></label>`}
 function attVals(){const e=S.ed,t=total(),p=e.present===''?null:+e.present;return{t:e.cls?t:'—',p:p==null?'':p,a:(e.cls&&p!=null)?Math.max(0,t-p):'—',pc:(e.cls&&p!=null&&t)?Math.round(p*100/t)+'٪':'—'}}
 function pic(i){const e=S.ed,d=e.photos[i];
- return`<div class="phw"><label class="ph ${d?'has':''}">${d?`<img src="${d}" alt="شاهد ${i+1}">`:`<span>${CAM}<br>شاهد ${i+1}</span>`}${e.busy[i]?'<em>جاري الرفع…</em>':''}<input type="file" accept="image/*" capture="environment" data-i="${i}" hidden></label>${d&&!e.busy[i]?`<button class="rm" data-a="rmpic" data-i="${i}" aria-label="حذف الشاهد ${i+1}">×</button>`:''}</div>`}
+ return`<div class="phw"><div class="ph ${d?'has':''}">${d?`<img src="${d}" alt="شاهد ${i+1}">`:`<span>${CAM}<br>شاهد ${i+1}</span>`}${e.busy[i]?'<em>جاري الرفع…</em>':''}</div>${d&&!e.busy[i]?`<button class="rm" data-a="rmpic" data-i="${i}" aria-label="حذف الشاهد ${i+1}">×</button>`:''}
+ <div class="pb"><label class="pbt">${CAM} تصوير<input type="file" accept="image/*" capture="environment" data-i="${i}" hidden></label><label class="pbt">من الجهاز<input type="file" accept="image/*" data-i="${i}" hidden></label></div></div>`}
 function editV(){const e=S.ed,a=attVals();
- return`<div class="wrap"><div class="dsm">تاريخ التنفيذ</div><div class="dbig" id="dh">${esc(hd(e.date))}</div>
- <div class="dsm" id="dl">${esc(wd(e.date))} ${esc(hd(e.date))} — ${esc(gd(e.date))} · <button class="lnk" data-a="chdate">تغيير التاريخ</button></div>
- <input type="date" id="f-date" value="${esc(e.date)}" max="${esc(S.today)}" style="max-width:220px;margin-top:6px;${e.showDate?'':'display:none'}">
+ return`<div class="wrap"><div class="card2"><div class="dsm">تاريخ التنفيذ (اليوم)</div><div class="dbig">${esc(hd(e.date))}</div><div class="dsm">${esc(wd(e.date))} — ${esc(gd(e.date))}</div></div>
  <div class="two">${sel('f-program','المجال',S.programs,e.program)}${sel('f-tt','نوع النص (اختياري)',S.textTypes||[],e.textType)}</div>
- <div class="fl">الصف <small>(تقدرين تختارين أكثر من فصل)</small></div><div class="chips" id="chips">${S.classes.map(c=>`<button type="button" class="chip ${clsList(e.cls).includes(c)?'on':''}" data-a="cls" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="fl">الصف <small>(يمكن اختيار أكثر من فصل)</small></div><div class="chips" id="chips">${S.classes.map(c=>`<button type="button" class="chip ${clsList(e.cls).includes(c)?'on':''}" data-a="cls" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="two">${sel('f-day','اليوم',S.days||[],e.day)}</div>
- <div class="fl">الحصة <small>(تقدرين تختارين أكثر من حصة)</small></div><div class="chips">${(S.periods||[]).map(c=>`<button type="button" class="chip ${clsList(e.period).includes(c)?'on':''}" data-a="per" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="fl">الحصة <small>(يمكن اختيار أكثر من حصة)</small></div><div class="chips">${(S.periods||[]).map(c=>`<button type="button" class="chip ${clsList(e.period).includes(c)?'on':''}" data-a="per" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="sbar">بيانات الحضور</div>
  <div class="two"><div class="st"><small>عدد الطالبات</small><b id="a-t">${a.t}</b></div><label class="fl" style="margin-top:0">الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
  <div class="st"><small>الغائبات</small><b id="a-a">${a.a}</b></div><div class="st"><small>نسبة الحضور</small><b id="a-p">${a.pc}</b></div></div>
  <div class="sbar">الشواهد (شاهدان)</div><div class="pics">${[0,1].map(pic).join('')}</div>
+ <p class="note">للحفاظ على الخصوصية: صوّري الورقة أو العمل، ويُفضَّل ألّا يظهر وجه الطالبة.</p>
  <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button>${S.rc==='coord'?'<button class="ghost" data-a="sendsave">توقيع وحفظ بدون إرسال للتصدير</button>':''}</div></div>`}
 function updAtt(){const a=attVals();$('#a-t').textContent=a.t;$('#a-a').textContent=a.a;$('#a-p').textContent=a.pc}
-function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('ما قدرت أقرأ الصورة'));img.src=u})}
-function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصل واحد على الأقل';if(!e.period)return'اختاري حصة واحدة على الأقل';if(!e.day)return'اختاري اليوم';return''}
+const BADIMG='الصورة غير مقبولة، يرجى اختيار صورة أخرى';
+function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{if(f.type&&!/^image\//.test(f.type))return rej(new Error(BADIMG));const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{try{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))}catch(e){rej(new Error(BADIMG))}};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error(BADIMG))};img.src=u})}
+function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصلًا واحدًا على الأقل';if(!e.period)return'اختاري حصة واحدة على الأقل';if(!e.day)return'اختاري اليوم';return''}
 async function addPic(i,f){const e=S.ed;
  try{e.busy[i]=1;render();e.photos[i]=await shrink(f)}catch(err){e.photos[i]='';toast(emsg(err))}e.busy[i]=0;render()}
 function rmPic(i){S.ed.photos[i]='';render()}
@@ -198,45 +264,38 @@ async function sendRec(mode){const e=S.ed,m=need();if(m)return toast(m);
  if(e.present==='')return toast('اكتبي عدد الحاضرات');
  if(+e.present>total())return toast('الحاضرات أكثر من عدد الطالبات ('+total()+')');
  const ph=e.photos.filter(Boolean);if(ph.length!==2)return toast('أرفقي شاهدين');
- if(e.busy.some(Boolean))return toast('انتظري لين تجهز الصور');
+ if(e.busy.some(Boolean))return toast('انتظري حتى تجهز الصور');
  const sg=await askSig();if(!sg)return;
  const sv=S.rc==='coord'&&mode==='save';
- try{await run('rcSubmit',S.u,S.p,{date:e.date,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg,sv?'save':'');toast(S.rc==='coord'?(sv?'تم التوقيع والحفظ ✓':'تم الإرسال للتصدير ✓'):'تم الإرسال للمنسقة ✓');await go(S.rc==='coord'?'home':'reports')}catch(err){toast(emsg(err))}}
+ try{await run('rcSubmit',S.u,S.p,{date:S.today,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg,sv?'save':'');toast(S.rc==='coord'?(sv?'تم التوقيع والحفظ ✓':'تم الإرسال للتصدير ✓'):'تم الإرسال للمنسقة ✓');S.stack=[];await go('home',true)}catch(err){toast(emsg(err))}}
 
-/* ---------- التقارير والطباعة الشهرية ---------- */
+/* ---------- جدول الشهر للطباعة (المنسقة) ---------- */
 function monthRows(){return S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month&&(!S.tf||o.teacher===S.tf)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
-function reportsV(){const L=S.L.list,T=S.rc!=='teacher',rows=monthRows();
- let h=`<div class="wrap"><h2>${T?'التقارير والطباعة':'التقارير'}</h2>`;
- if(S.months&&S.months.length){
-  const ts=[...new Set(L.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month).map(o=>o.teacher))].sort((a,b)=>a.localeCompare(b,'ar'));
-  h+=`<label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${S.months.map(k=>{const o=L.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label>`;
-  if(T)h+=`<label class="fl">المعلمة<select id="f-tf"><option value="">كل المعلمات</option>${ts.map(n=>`<option ${n===S.tf?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
-  h+=`<div class="row"><button data-a="monthprint">طباعة الجدول</button></div>`}
- h+=`<h3>التقارير (${rows.length})</h3>`;
- h+=rows.length?`<div class="tw"><table class="mtab"><tr><th>م</th><th>اليوم والتاريخ</th>${T?'<th>المعلمة</th>':''}<th>المجال</th><th>الصف</th><th>الحصة</th><th>الحضور</th><th>الحالة</th></tr>${rows.map((o,i)=>`<tr data-a="open" data-id="${esc(o.id)}"><td>${i+1}</td><td>${esc(o.day)}<br>${esc(hs(o.date))}</td>${T?`<td>${esc(o.teacher)}</td>`:''}<td>${esc(o.program)}</td><td>${esc(o.cls)}</td><td>${esc(o.period)}</td><td>${esc(o.present)}</td><td><span class="b ${stCls(o)}">${esc(stLabel(o))}</span></td></tr>`).join('')}</table></div><p class="note">اضغطي على أي سطر لفتح التقرير وطباعته.</p>`:'<p class="note">ما فيه تقارير مرسلة.</p>';
- return h+'</div>'}
+function docHead(date){return`<div class="dh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر</div><div></div><div>${esc(hd(date))}<br>${esc(gd(date))}</div></div>`}
 function monthV(){const rows=monthRows(),T=S.rc!=='teacher',any=S.L.list.find(o=>hkey(o.date)===S.month),m=any?hmon(any.date):'';
- return`<div class="wrap noprint"><div class="row"><button class="gold" data-a="print">طباعة / حفظ PDF</button><button class="ghost" data-a="tab" data-t="reports">رجوع</button></div></div><div class="docwrap"><div class="doc mon">${docHead(rows.length?rows[0].date:S.today)}<div class="dt">التقرير الشهري للفهم القرائي</div><p style="text-align:center;margin:2px 0">${esc(m)}${S.rc==='teacher'?' — '+esc(S.name):(S.tf?' — '+esc(S.tf):'')}</p>
+ const ts=[...new Set(S.L.list.filter(o=>hkey(o.date)===S.month).map(o=>o.teacher))].sort((a,b)=>a.localeCompare(b,'ar'));
+ return`<div class="wrap noprint"><h2>جدول الشهر</h2><label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${(S.months||[]).map(k=>{const o=S.L.list.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label>
+ ${T?`<label class="fl">المعلمة<select id="f-tf"><option value="">كل المعلمات</option>${ts.map(n=>`<option ${n===S.tf?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
+ <div class="row"><button class="gold" data-a="print">طباعة / حفظ PDF</button></div></div><div class="docwrap"><div class="doc mon">${docHead(rows.length?rows[0].date:S.today)}<div class="dt">التقرير الشهري للفهم القرائي</div><p style="text-align:center;margin:2px 0">${esc(m)}${S.rc==='teacher'?' — '+esc(S.name):(S.tf?' — '+esc(S.tf):'')}</p>
  <table class="mtab"><tr><th>م</th>${T?'<th>المعلمة</th>':''}<th>اليوم</th><th>التاريخ</th><th>المجال</th><th>الصف</th><th>الحصة</th><th>الحضور</th><th>الحالة</th></tr>${rows.map((o,i)=>`<tr><td>${i+1}</td>${T?`<td>${esc(o.teacher)}</td>`:''}<td>${esc(o.day)}</td><td>${esc(hd(o.date))}</td><td>${esc(o.program)}</td><td>${esc(o.cls)}</td><td>${esc(o.period)}</td><td>${esc(o.present)}</td><td>${esc(stLabel(o))}</td></tr>`).join('')}</table>
  <p style="margin-top:8px">عدد التقارير: ${rows.length}</p></div></div>`}
 
 /* ---------- عرض تقرير ---------- */
-async function openRec(id){S.view='view';S.cur=null;S.pics=[];S.sure=null;render();
+async function openRec(id,noPush){if(!noPush)push();S.view='view';S.cur=null;S.pics=[];S.sure=null;S.ret=false;render();
  try{const o=await run('rcGet',S.u,S.p,id);S.cur=o;render();
   const pics=await run('rcPics',S.u,S.p,id);S.pics=pics;if(S.view==='view'&&S.cur&&S.cur.id===id)render()}
- catch(e){toast(emsg(e));go(S.tab==='edit'?'reports':S.tab)}}
-async function editRec(){const o=S.cur;S.ed={id:o.id,date:o.date,program:o.program,textType:o.textType||'',cls:o.cls,period:o.period,day:o.day,present:o.present===''?'':String(o.present),photos:(S.pics.length?S.pics:['','','','']).slice(),busy:[0,0,0,0],showDate:false};S.view='edit';S.tab='edit';render();scrollTo(0,0)}
+ catch(e){toast(emsg(e));goBack()}}
 function viewV(){const o=S.cur;if(!o)return'<div class="wrap"><p class="note">جاري التحميل…</p></div>';
  const b=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;let h='';
- if(own()&&o.status===ST.D)h+=b('edit','تعديل')+b('del',S.sure==='del'?'متأكدة؟ حذف المسودة':'حذف','ghost');
  if(S.rc==='coord'&&o.status===ST.S)h+=b('csign','توقيع وإرسال للتصدير')+b('csave','توقيع وحفظ بدون إرسال للتصدير','ghost');
- if(S.rc==='coord'&&o.status===ST.V)h+=b('export','إرسال للتصدير');
+ if(S.rc==='coord'&&o.status===ST.V)h+=o.sigC?b('export','إرجاع للتصدير (استثناء)'):b('csign','توقيع وإرسال للتصدير')+b('csave','توقيع وحفظ','ghost');
+ if(S.rc==='admin'&&o.status===ST.X)h+=b('sendp','إرسال للمديرة للتوقيع')+b('retopen','إرجاع للمنسقة','ghost');
  if(S.rc==='principal'&&o.status===ST.P)h+=b('psign','توقيع');
- if(S.rc==='admin'&&o.status===ST.X)h+=b('done','تم التصدير');
+ if(S.rc==='admin'&&o.status===ST.A)h+=b('done','تم التصدير');
  if(S.rc==='admin')h+=b('del',S.sure==='del'?'متأكدة؟ حذف التقرير':'حذف','ghost');
  h+=b('print','طباعة / حفظ PDF','gold');
- return`<div class="wrap noprint"><span class="b ${stCls(o)}">${esc(stLabel(o))}</span><div class="row">${h}</div></div><div class="docwrap">${rcDoc(o,S.pics)}</div>`}
-function docHead(date){return`<div class="dh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر</div><img src="moe.png" alt="وزارة التعليم"><div>${esc(hd(date))}<br>${esc(gd(date))}</div></div>`}
+ const rt=S.ret?`<div class="card2" style="margin-top:10px"><b>سبب الإرجاع (تراه المعلمة)</b><textarea class="ta" id="f-ret" maxlength="200" placeholder="مثال: الصورة غير واضحة، يرجى المراجعة"></textarea><div class="row"><button data-a="retsend">إرجاع للمنسقة</button><button class="ghost" data-a="retopen">إلغاء</button></div></div>`:'';
+ return`<div class="wrap noprint"><span class="b ${stCls(o)}">${esc(stLabel(o))}</span>${o.ret&&o.status===ST.S?`<p class="note" style="color:#b3261e;font-weight:700">سبب الإرجاع: ${esc(o.ret)}</p>`:''}<div class="row">${h}</div>${rt}</div><div class="docwrap">${rcDoc(o,S.pics)}</div>`}
 function rcDoc(o,pics){const ph=(pics||[]).filter(Boolean),t=o.classCount||clsSum(o.cls),p=o.present===''?'':+o.present;
  const sig=(tt,nm,img)=>`<div class="sg"><b>${tt}</b><div class="nm">${esc(nm||'')}</div><div class="im">${img?`<img src="${img}" alt="التوقيع">`:''}</div></div>`;
  return`<div class="doc rep">${docHead(o.date)}
@@ -269,36 +328,39 @@ function sigPad(res){const w=modal(`<b>وقّعي بإصبعك داخل المر
   w.remove();res(null)})}
 
 /* ---------- الأحداث ---------- */
-async function act(fn,okMsg){try{await fn();toast(okMsg);await go(S.rc==='teacher'?'reports':'home')}catch(e){toast(emsg(e))}}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a!=='del'&&a!=='export')S.sure=null;
+async function act(fn,okMsg){try{await fn();toast(okMsg);S.stack=[];await go(S.rc==='teacher'?'home':'home',true)}catch(e){toast(emsg(e))}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a!=='del')S.sure=null;
  switch(a){
  case'main':location.href='index.html';break;
+ case'back':goBack();break;
  case'tab':go(b.dataset.t);break;
- case'chdate':S.ed.showDate=true;{const i=$('#f-date');i.style.display='';try{i.showPicker()}catch(er){i.focus()}}break;
- case'open':{const id=b.dataset.id;const o=S.L.list.find(x=>x.id===id);if(own()&&o&&o.status===ST.D){S.view='view';S.cur=null;S.pics=[];render();try{S.cur=await run('rcGet',S.u,S.p,id);S.pics=await run('rcPics',S.u,S.p,id);editRec()}catch(er){toast(emsg(er));go('reports')}}else openRec(id);break}
- case'edit':editRec();break;
+ case'wkd':S.wk.d=b.dataset.d;render();break;
+ case'wkto':S.wk.w=wkIdx(S.today);S.wk.d=S.today;render();break;
+ case'monthv':setMonth();go('month');break;
+ case'open':openRec(b.dataset.id);break;
  case'per':{const c=b.dataset.c,l=clsList(S.ed.period),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.period=(S.periods||[]).filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');break}
  case'cls':{const c=b.dataset.c,l=clsList(S.ed.cls),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.cls=S.classes.filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');updAtt();break}
  case'rmpic':rmPic(+b.dataset.i);break;
  case'send':sendRec();break;
  case'sendsave':sendRec('save');break;
- case'monthprint':S.view='month';render();scrollTo(0,0);break;
  case'csign':{const sg=await askSig();if(sg)act(()=>run('rcCoordSign',S.u,S.p,S.cur.id,sg),'تم التوقيع والإرسال للتصدير ✓');break}
  case'csave':{const sg=await askSig();if(sg)act(()=>run('rcCoordSign',S.u,S.p,S.cur.id,sg,'save'),'تم التوقيع والحفظ ✓');break}
- case'psign':{const sg=await askSig();if(sg)act(()=>run('rcPrincipalSign',S.u,S.p,S.cur.id,sg),'تم التوقيع والاعتماد ✓');break}
- case'export':{if(S.cur.status===ST.P&&S.sure!=='export'){S.sure='export';render();break}S.sure=null;act(()=>run('rcExport',S.u,S.p,S.cur.id),'أُرسل للتصدير ✓');break}
+ case'psign':{const sg=await askSig();if(sg)act(()=>run('rcPrincipalSign',S.u,S.p,S.cur.id,sg),'تم التوقيع ✓ وعاد التقرير إلى مسؤولة التطبيق');break}
+ case'sendp':act(()=>run('rcSendPrincipal',S.u,S.p,S.cur.id),'أُرسل إلى المديرة للتوقيع ✓');break;
+ case'retopen':S.ret=!S.ret;render();break;
+ case'retsend':{const r=($('#f-ret')||{}).value||'';if(!r.trim())return toast('اكتبي سبب الإرجاع');act(()=>run('rcReturn',S.u,S.p,S.cur.id,r),'أُعيد إلى المنسقة ✓');break}
+ case'export':act(()=>run('rcExport',S.u,S.p,S.cur.id),'أُعيد التقرير إلى التصدير ✓');break;
  case'done':act(()=>run('rcDone',S.u,S.p,S.cur.id),'تم التصدير ✓');break;
  case'del':{if(S.sure!=='del'){S.sure='del';render();break}S.sure=null;act(()=>run('rcDel',S.u,S.p,S.cur.id),'تم الحذف');break}
- case'print':try{window.print()}catch(er){toast('الطباعة ما اشتغلت من هنا، جربي من الكمبيوتر')}break;
+ case'print':try{window.print()}catch(er){toast('لم تعمل الطباعة من هنا، جرّبي من الحاسوب')}break;
  }});
 document.addEventListener('change',async e=>{const t=e.target,E=S.ed;
  if(t.type==='file'&&t.dataset.i!=null){const i=+t.dataset.i,f=t.files&&t.files[0];t.value='';if(f)addPic(i,f);return}
- if(t.id==='f-date'&&E){E.date=t.value||S.today;$('#dh').textContent=hd(E.date);$('#dl').firstChild.textContent=wd(E.date)+' '+hd(E.date)+' — '+gd(E.date)+' · ';const d=dayOf(E.date);if(d){E.day=d;$('#f-day').value=d}return}
  const M={'f-program':'program','f-tt':'textType','f-day':'day'}[t.id];
  if(M&&E){E[M]=t.value;return}
+ if(t.id==='f-wk'){S.wk.w=+t.value;const W=weeks(),w=W[S.wk.w];S.wk.d=(S.today>=w.from&&S.today<=w.to)?S.today:'all';render();return}
  if(t.id==='f-month'){S.month=t.value;S.tf='';render();return}
- if(t.id==='f-tf'){S.tf=t.value;render();return}
- if(t.id==='bdate'&&t.value){S.date=t.value;try{await loadList()}catch(er){toast(emsg(er))}render()}});
+ if(t.id==='f-tf'){S.tf=t.value;render();return}});
 document.addEventListener('input',e=>{if(e.target.id==='f-present'&&S.ed){S.ed.present=e.target.value;updAtt()}});
 }
 </script>
