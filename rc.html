@@ -69,7 +69,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .docwrap{max-width:820px;margin:0 auto;padding:0 max(3vw,10px) 40px}
 /* التقرير A4 */
 .doc{font-family:"Sakkal Majalla","Noto Naskh Arabic",serif;font-size:15px;line-height:1.5;background:#fff;color:#14203a;border:1.5px solid #C9D5E8;border-radius:12px;padding:14px 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column}
-.dh{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:12px;line-height:1.6;border-bottom:3px solid var(--acc);padding-bottom:6px}.dh img{width:60px;height:60px;object-fit:contain}.dh>div:last-child{text-align:left}
+.dh{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:12px;line-height:1.6;border-bottom:3px solid var(--acc);padding-bottom:6px}.dh img{width:60px;height:60px;object-fit:contain}.dh>div:last-child{text-align:left}.dh>div:nth-child(2){text-align:center}
 .dt{margin:8px auto 6px;width:max-content;max-width:100%;padding:3px 24px;border:1.5px solid #C9D5E8;background:var(--pl);border-radius:999px;font-size:19px;font-weight:700;color:var(--pd);border-bottom:3px solid var(--acc);text-align:center}
 .dtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}.dtab th,.dtab td{border:1px solid #C9D5E8;padding:1px 8px;text-align:start;line-height:1.45}.dtab th{background:var(--pl);color:var(--pd);width:19%;font-weight:700}.dtab td{width:31%}.dtab td.w{width:81%}
 .dtab.at th,.dtab.at td{width:25%;text-align:center}
@@ -80,8 +80,16 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .sg{border:1.5px solid #C9D5E8;background:var(--pl);border-radius:10px;padding:3px 8px;text-align:center;font-size:13px}.sg .nm{min-height:20px}.sg .im{height:44px;display:flex;align-items:center;justify-content:center;border-top:1px dashed #9FB3D1;margin-top:2px}.sg .im img{max-height:40px;max-width:100%}
 .mtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.mtab th,.mtab td{border:1px solid #C9D5E8;padding:2px 6px;text-align:center}.mtab th{background:var(--pl);color:var(--pd)}
 .tw{overflow-x:auto;background:#fff;border-radius:10px}.tw .mtab{margin-top:0;min-width:0;font-size:12px}.tw .mtab th,.tw .mtab td{padding:3px 3px;line-height:1.35}.tw .b{padding:2px 6px;font-size:11px}.tw tr[data-a]{cursor:pointer}.tw tr[data-a]:active{background:var(--pl)}
-@media(max-width:600px){.dt{font-size:15px;padding:2px 14px}.dtab{font-size:12.5px}.dh{font-size:10.5px}}
-@media print{@page{size:A4;margin:8mm}.noprint,.top,.toast,.busy,.sigm,.nav{display:none!important}body{background:#fff}.docwrap{padding:0;max-width:none}.doc.rep{border:0;border-radius:0;padding:0;font-size:12.5px;min-height:0;height:auto}.dh img{width:70px;height:70px}.dtab{font-size:12px}.dph,.dph.n2,.dph.n3,.dph.n4{flex:none;height:122mm;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:61mm 61mm}.dph.n2{grid-template-rows:122mm}.dph.n1{grid-template-columns:1fr;grid-template-rows:122mm}.dph div{min-height:0}.doc.mon{border:0;padding:0}}
+/* استمارة المتابعة (الصفحة الأولى) */
+.rpt{width:100%;border-collapse:collapse;font-size:14px;margin-top:2px;table-layout:fixed}.rpt th,.rpt td{border:1px solid #9FB3D1;padding:2px 7px;text-align:start;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}.rpt th{background:var(--pl);color:var(--pd);font-weight:700;width:12%}.rpt td.f{padding:3px 8px}
+.rpt ul{margin:2px 0 0;padding:0 16px}.rpt li{margin:0}
+.ck{display:inline-block;width:12px;height:12px;border:1.5px solid var(--p);margin-inline-end:4px;vertical-align:-1px}.ck.on{background:var(--p)}.cko{margin-inline-end:14px;white-space:nowrap}
+.rpt .tx{min-height:34px}
+.fnote{margin-top:6px;font-size:12px}
+.doc.p2{margin-top:14px;min-height:560px}.pp{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:520px}.pp.n1{grid-template-rows:1fr}.pp div{position:relative;border:1.5px solid #9FB3D1;border-radius:8px;overflow:hidden;background:#fff}.pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.dt{font-size:15px;padding:2px 14px}.dtab{font-size:12.5px}.dh{font-size:10.5px}.dh img{width:44px;height:44px}.rpt{font-size:11.5px}.rpt th{width:15%}.fnote{font-size:10.5px}}
+@media print{@page{size:A4;margin:8mm}.noprint,.top,.toast,.busy,.sigm,.nav{display:none!important}body{background:#fff}.docwrap{padding:0;max-width:none}.doc.rep{border:0;border-radius:0;padding:0;font-size:12.5px;min-height:0;height:auto}.dh img{width:70px;height:70px}.dtab{font-size:12px}.dph,.dph.n2,.dph.n3,.dph.n4{flex:none;height:122mm;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:61mm 61mm}.dph.n2{grid-template-rows:122mm}.dph.n1{grid-template-columns:1fr;grid-template-rows:122mm}.dph div{min-height:0}.doc.mon{border:0;padding:0}
+.rpt{font-size:14.5px}.rpt th{width:12%}.fnote{font-size:12px}.doc.rep.p2{margin-top:0;height:268mm;min-height:0;break-before:page;page-break-before:always}.pp{min-height:0;height:100%;gap:6mm}}
 
 .card2{background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:12px}
 .rcard.ret{border-color:#b3261e;background:#fff6f5}.rcard .rr{color:#b3261e;font-size:12px;font-weight:700}
@@ -91,10 +99,11 @@ h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:18px;margin:18px 
 .dc{flex:1 0 62px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:2px 4px;font-weight:600;font-size:13px}
 .dc small{font-size:10.5px;color:var(--mut);font-weight:500}.dc.td{border-color:var(--acc);border-width:2px}.dc.on{background:var(--p);color:#fff;border-color:var(--p)}.dc.on small{color:#dce6f4}.dc:disabled{opacity:.35}
 .wkg{width:100%;margin-top:8px;min-height:40px;background:transparent;color:var(--p);border:1.5px solid var(--p);font-size:14px}
-.ta{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff}
+.ta{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff;margin-top:3px;color:var(--ink)}
 .rcard>.b{flex:none;max-width:40%;white-space:normal;text-align:center;line-height:1.3}.rcard>span:first-child{flex:1;min-width:0}
 .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.ldg{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:700;color:#55627A}
+.skl{display:grid;gap:6px}.skb{display:flex;gap:10px;align-items:flex-start;text-align:start;width:100%;min-height:46px;padding:8px 12px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;font-weight:500;font-size:15px;line-height:1.5}
+.skb i{flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--p);border-radius:5px;background:#fff}.skb.on{border-color:var(--p);background:var(--pl)}.skb.on i{background:var(--p);box-shadow:inset 0 0 0 3px #fff}
 </style>
 </head>
 <body>
@@ -150,7 +159,7 @@ const IC={plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',lis
 /* ---------- الدخول ---------- */
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
 if(!saved||!saved.u)location.replace('index.html');else boot();
-async function boot(){S.u=saved.u;S.p=saved.p;$('#app').innerHTML='<div class="ldg">جاري الدخول…</div>';
+async function boot(){S.u=saved.u;S.p=saved.p;$('#app').innerHTML='<p class="note" style="padding:20px">جاري الدخول…</p>';
  try{Object.assign(S,await run('rcInit',S.u,S.p));S.date=S.today;S.wk.d=S.today;await loadList();
   history.replaceState({rc:1},'');history.pushState({rc:1},'');
   S.tab='home';S.view='home';if(S.rc==='principal'){S.tab='pending';S.view='pending'}render()}
@@ -240,7 +249,7 @@ function homeV(){const td=S.L.list.filter(o=>o.date===S.today);
  return h+'</div>'}
 
 /* ---------- المحرّر ---------- */
-function newEd(){const d=S.today;return{id:'',date:d,program:'',textType:'',cls:'',period:'',day:dayOf(d),present:'',photos:['','','',''],busy:[0,0,0,0]}}
+function newEd(){const d=S.today;return{id:'',date:d,cls:'',period:'',day:dayOf(d),present:'',subj:'',doms:[],mast:{},strat:[],other:false,sk:{},ev:'',f:{lesson:'',title:'',goal:'',stratO:'',strength:'',improve:'',develop:''},photos:['','','',''],busy:[0,0,0,0]}}
 function dayOf(s){const n=wd(s);return(S.days||[]).includes(n)?n:''}
 const clsList=v=>String(v||'').split(/،\s*/).filter(Boolean);
 const clsSum=v=>clsList(v).reduce((a,c)=>a+((S.counts||{})[c]||0),0);
@@ -251,22 +260,48 @@ function attVals(){const e=S.ed,t=total(),p=e.present===''?null:+e.present;retur
 function pic(i){const e=S.ed,d=e.photos[i];
  return`<div class="phw"><div class="ph ${d?'has':''}">${d?`<img src="${d}" alt="شاهد ${i+1}">`:`<span>${CAM}<br>شاهد ${i+1}</span>`}${e.busy[i]?'<em>جاري الرفع…</em>':''}</div>${d&&!e.busy[i]?`<button class="rm" data-a="rmpic" data-i="${i}" aria-label="حذف الشاهد ${i+1}">×</button>`:''}
  <div class="pb"><label class="pbt">${CAM} تصوير<input type="file" accept="image/*" capture="environment" data-i="${i}" hidden></label><label class="pbt">من الجهاز<input type="file" accept="image/*" data-i="${i}" hidden></label></div></div>`}
-function editV(){const e=S.ed,a=attVals();
+const chp=(a,c,on)=>`<button type="button" class="chip ${on?'on':''}" data-a="${a}" data-c="${esc(c)}">${esc(c)}</button>`;
+function fin(k,lb,ph,max){return`<label class="fl">${lb}<input data-f="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(S.ed.f[k])}"></label>`}
+function fta(k,lb,ph,max,rows){return`<label class="fl">${lb}<textarea class="ta" data-f="${k}" maxlength="${max}" rows="${rows||2}" placeholder="${esc(ph)}" style="min-height:${rows>2?96:68}px">${esc(S.ed.f[k])}</textarea></label>`}
+function skBlock(d){const e=S.ed;return`<div class="sbar">مهارات ${esc(d)}</div><div class="skl">${(S.skills[d]||[]).map((t,i)=>`<button type="button" class="skb ${(e.sk[d]||[]).includes(t)?'on':''}" data-a="sk" data-d="${esc(d)}" data-i="${i}"><i></i><span>${esc(t)}</span></button>`).join('')}</div>`}
+function editV(){const e=S.ed,D=S.domains.filter(d=>e.doms.includes(d));
  return`<div class="wrap"><div class="card2"><div class="dsm">تاريخ التنفيذ (اليوم)</div><div class="dbig">${esc(hd(e.date))}</div><div class="dsm">${esc(wd(e.date))} — ${esc(gd(e.date))}</div></div>
- <div class="two">${sel('f-program','المجال',S.programs,e.program)}${sel('f-tt','نوع النص (اختياري)',S.textTypes||[],e.textType)}</div>
- <div class="fl">الصف <small>(يمكن اختيار أكثر من فصل)</small></div><div class="chips" id="chips">${S.classes.map(c=>`<button type="button" class="chip ${clsList(e.cls).includes(c)?'on':''}" data-a="cls" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="fl">الصف <small>(يمكن اختيار أكثر من صف)</small></div><div class="chips" id="chips">${S.classes.map(c=>`<button type="button" class="chip ${clsList(e.cls).includes(c)?'on':''}" data-a="cls" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ ${sel('f-subj','المادة',S.subjects||[],e.subj)}
+ ${fin('lesson','الدرس','اكتبي اسم الدرس',60)}
  <div class="two">${sel('f-day','اليوم',S.days||[],e.day)}</div>
  <div class="fl">الحصة <small>(يمكن اختيار أكثر من حصة)</small></div><div class="chips">${(S.periods||[]).map(c=>`<button type="button" class="chip ${clsList(e.period).includes(c)?'on':''}" data-a="per" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- <div class="sbar">بيانات الحضور</div>
- <div class="two"><div class="st"><small>عدد الطالبات</small><b id="a-t">${a.t}</b></div><label class="fl" style="margin-top:0">الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
- <div class="st"><small>الغائبات</small><b id="a-a">${a.a}</b></div><div class="st"><small>نسبة الحضور</small><b id="a-p">${a.pc}</b></div></div>
+ <label class="fl">عدد الحاضرات<input id="f-present" type="number" inputmode="numeric" min="0" value="${esc(e.present)}"></label>
+ <div class="sbar">النص القرائي</div>
+ ${fin('title','عنوان النص القرائي','اكتبي عنوان النص',80)}
+ ${fta('goal','الهدف العام من الدرس','اكتبي الهدف العام',160)}
+ <div class="sbar">المجالات المستهدفة</div><div class="chips">${S.domains.map(d=>chp('dom',d,e.doms.includes(d))).join('')}</div>
+ ${D.length?`<div class="sbar">نسبة الإتقان في المجالات الفرعية</div><div class="two">${D.map(d=>`<label class="fl" style="margin-top:0">${esc(d)} (٪)<input type="number" inputmode="numeric" min="0" max="100" data-m="${esc(d)}" placeholder="مثال: 80" value="${esc(e.mast[d]==null?'':e.mast[d])}"></label>`).join('')}</div>`:''}
+ <div class="sbar">استراتيجيات التدريس المنفذة</div><div class="chips">${S.strats.map(c=>chp('str',c,e.strat.includes(c))).join('')}${chp('stro','أخرى',e.other)}</div>
+ ${e.other?fin('stratO','الاستراتيجية الأخرى','اكتبي الاستراتيجية',60):''}
+ ${D.map(skBlock).join('')}
+ <div class="sbar">التقويم (قياس مهارة التقويم عند الطالبات)</div><div class="chips" id="evs">${S.evals.map(c=>chp('ev',c,e.ev===c)).join('')}</div>
+ <div class="sbar">الملاحظات</div>
+ ${fta('strength','نقاط القوة','اكتبي نقاط القوة',200)}
+ ${fta('improve','المهارة التي تحتاج إلى تحسين في الدروس القادمة','اكتبي المهارة',200)}
+ ${fta('develop','التطوير للمهارات','اكتبي ما ستطبقينه',200)}
  <div class="sbar">الشواهد (شاهدان)</div><div class="pics">${[0,1].map(pic).join('')}</div>
  <p class="note">للحفاظ على الخصوصية: صوّري الورقة أو العمل، ويُفضَّل ألّا يظهر وجه الطالبة.</p>
  <div class="act"><button data-a="send">${S.rc==='coord'?'توقيع وإرسال للتصدير':'توقيع وإرسال للمنسقة'}</button>${S.rc==='coord'?'<button class="ghost" data-a="sendsave">توقيع وحفظ بدون إرسال للتصدير</button>':''}</div></div>`}
-function updAtt(){const a=attVals();$('#a-t').textContent=a.t;$('#a-a').textContent=a.a;$('#a-p').textContent=a.pc}
+function updAtt(){}
 const BADIMG='الصورة غير مقبولة، يرجى اختيار صورة أخرى';
 function shrink(f,max=900,q=.7){return new Promise((res,rej)=>{if(f.type&&!/^image\//.test(f.type))return rej(new Error(BADIMG));const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{try{const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))}catch(e){rej(new Error(BADIMG))}};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error(BADIMG))};img.src=u})}
-function need(){const e=S.ed;if(!e.program)return'اختاري المجال';if(!e.cls)return'اختاري فصلًا واحدًا على الأقل';if(!e.period)return'اختاري حصة واحدة على الأقل';if(!e.day)return'اختاري اليوم';return''}
+function need(){const e=S.ed,f=e.f,D=S.domains.filter(d=>e.doms.includes(d));
+ if(!e.cls)return'اختاري فصلًا واحدًا على الأقل';if(!e.subj)return'اختاري المادة';if(!f.lesson.trim())return'اكتبي اسم الدرس';
+ if(!e.day)return'اختاري اليوم';if(!e.period)return'اختاري حصة واحدة على الأقل';
+ if(!f.title.trim())return'اكتبي عنوان النص القرائي';if(!f.goal.trim())return'اكتبي الهدف العام من الدرس';
+ if(!D.length)return'اختاري مجالًا واحدًا على الأقل';
+ for(const d of D){const v=String(e.mast[d]==null?'':e.mast[d]).trim();if(v===''||!(+v>=0&&+v<=100))return'اكتبي نسبة الإتقان في «'+d+'» من 0 إلى 100'}
+ if(!e.strat.length&&!(e.other&&f.stratO.trim()))return'اختاري استراتيجية واحدة على الأقل';
+ for(const d of D){if(!(e.sk[d]||[]).length)return'اختاري مهارة واحدة على الأقل في «'+d+'»'}
+ if(!e.ev)return'اختاري التقويم';
+ if(!f.strength.trim())return'اكتبي نقاط القوة';if(!f.improve.trim())return'اكتبي المهارة التي تحتاج إلى تحسين';if(!f.develop.trim())return'اكتبي التطوير للمهارات';
+ return''}
 async function addPic(i,f){const e=S.ed;
  try{e.busy[i]=1;render();e.photos[i]=await shrink(f)}catch(err){e.photos[i]='';toast(emsg(err))}e.busy[i]=0;render()}
 function rmPic(i){S.ed.photos[i]='';render()}
@@ -276,12 +311,13 @@ async function sendRec(mode){const e=S.ed,m=need();if(m)return toast(m);
  const ph=e.photos.filter(Boolean);if(ph.length!==2)return toast('أرفقي شاهدين');
  if(e.busy.some(Boolean))return toast('انتظري حتى تجهز الصور');
  const sg=await askSig();if(!sg)return;
- const sv=S.rc==='coord'&&mode==='save';
- try{await run('rcSubmit',S.u,S.p,{date:S.today,program:e.program,textType:e.textType,cls:e.cls,day:e.day,period:e.period,present:e.present},ph,sg,sv?'save':'');toast(S.rc==='coord'?(sv?'تم التوقيع والحفظ ✓':'تم الإرسال للتصدير ✓'):'تم الإرسال للمنسقة ✓');S.stack=[];await go('home',true)}catch(err){toast(emsg(err))}}
+ const sv=S.rc==='coord'&&mode==='save',D=S.domains.filter(d=>e.doms.includes(d)),f=e.f;
+ const rec={date:S.today,cls:e.cls,day:e.day,period:e.period,present:e.present,subj:e.subj,lesson:f.lesson,title:f.title,goal:f.goal,doms:D,mast:e.mast,strat:e.strat,stratO:e.other?f.stratO:'',sk:e.sk,ev:e.ev,strength:f.strength,improve:f.improve,develop:f.develop};
+ try{await run('rcSubmit',S.u,S.p,rec,ph,sg,sv?'save':'');toast(S.rc==='coord'?(sv?'تم التوقيع والحفظ ✓':'تم الإرسال للتصدير ✓'):'تم الإرسال للمنسقة ✓');S.stack=[];await go('home',true)}catch(err){toast(emsg(err))}}
 
 /* ---------- جدول الشهر للطباعة (المنسقة) ---------- */
 function monthRows(){return S.L.list.filter(o=>o.status!==ST.D&&hkey(o.date)===S.month&&(!S.tf||o.teacher===S.tf)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
-function docHead(date){return`<div class="dh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة تعليم منطقة حائل<br>الابتدائية السادسة عشر</div><div></div><div>${esc(hd(date))}<br>${esc(gd(date))}</div></div>`}
+function docHead(date,x){return`<div class="dh"><div><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>الإدارة العامة للتعليم بمنطقة حائل<br>الابتدائية السادسة عشر</div><div><img src="moe.png" alt="" onerror="this.style.display='none'"></div><div>${esc(hd(date))}<br>${esc(gd(date))}${x?'<br>'+x:''}</div></div>`}
 function monthV(){const rows=monthRows(),T=S.rc!=='teacher',any=S.L.list.find(o=>hkey(o.date)===S.month),m=any?hmon(any.date):'';
  const ts=[...new Set(S.L.list.filter(o=>hkey(o.date)===S.month).map(o=>o.teacher))].sort((a,b)=>a.localeCompare(b,'ar'));
  return`<div class="wrap noprint"><h2>التقارير</h2><p class="note">اختاري الشهر ثم اطبعي التقرير الشهري للفهم القرائي أو احفظيه PDF.</p><label class="fl" style="margin-top:0">الشهر (هجري)<select id="f-month">${(S.months||[]).map(k=>{const o=S.L.list.find(x=>hkey(x.date)===k);return`<option value="${k}" ${k===S.month?'selected':''}>${esc(hmon(o.date))}</option>`}).join('')}</select></label>
@@ -306,8 +342,37 @@ function viewV(){const o=S.cur;if(!o)return'<div class="wrap"><p class="note">ج
  h+=b('print','طباعة / حفظ PDF','gold');
  const rt=S.ret?`<div class="card2" style="margin-top:10px"><b>سبب الإرجاع (تراه المعلمة)</b><textarea class="ta" id="f-ret" maxlength="200" placeholder="مثال: الصورة غير واضحة، يرجى المراجعة"></textarea><div class="row"><button data-a="retsend">إرجاع للمنسقة</button><button class="ghost" data-a="retopen">إلغاء</button></div></div>`:'';
  return`<div class="wrap noprint"><span class="b ${stCls(o)}">${esc(stLabel(o))}</span>${o.ret&&o.status===ST.S?`<p class="note" style="color:#b3261e;font-weight:700">سبب الإرجاع: ${esc(o.ret)}</p>`:''}<div class="row">${h}</div>${rt}</div><div class="docwrap">${rcDoc(o,S.pics)}</div>`}
-function rcDoc(o,pics){const ph=(pics||[]).filter(Boolean),t=o.classCount||clsSum(o.cls),p=o.present===''?'':+o.present;
- const sig=(tt,nm,img)=>`<div class="sg"><b>${tt}</b><div class="nm">${esc(nm||'')}</div><div class="im">${img?`<img src="${img}" alt="التوقيع">`:''}</div></div>`;
+function rcDoc(o,pics){return o.f?rcDocNew(o,pics):rcDocOld(o,pics)}
+const sigBox=(tt,nm,img)=>`<div class="sg"><b>${tt}</b><div class="nm">${esc(nm||'')}</div><div class="im">${img?`<img src="${img}" alt="التوقيع">`:''}</div></div>`;
+/* استمارة متابعة تنفيذ الفهم القرائي اليومية: الصفحة الأولى بيانات وتواقيع، والثانية الشواهد فقط */
+function rcDocNew(o,pics){const f=o.f||{},ph=(pics||[]).filter(Boolean),t=o.classCount||clsSum(o.cls),p=o.present===''?'':+o.present;
+ const dm=String(o.program||'').split(/،\s*/).filter(Boolean),mast=f.mast||{},sk=f.sk||{};
+ const ck=(on,l)=>`<span class="cko"><span class="ck ${on?'on':''}"></span>${esc(l)}</span>`;
+ const strat=(f.strat||[]).concat(f.stratO?['أخرى: '+f.stratO]:[]).join('، ');
+ const skl=d=>(sk[d]&&sk[d].length&&dm.includes(d))?`<ul>${sk[d].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ const ms=dm.map(d=>esc(d)+' '+esc(mast[d]==null?'':mast[d])+'٪').join(' · ');
+ const att=(p===''||!t)?'':`عدد الطالبات: ${t} &nbsp;|&nbsp; الحاضرات: ${p} &nbsp;|&nbsp; الغائبات: ${Math.max(0,t-p)} &nbsp;|&nbsp; نسبة الحضور: ${Math.round(p*100/t)}٪`;
+ return`<div class="doc rep p1">${docHead(o.date,'المرفقات: شاهدان (الصفحة الثانية)')}
+ <div class="dt">استمارة متابعة تنفيذ الفهم القرائي اليومية</div>
+ <table class="rpt">
+ <tr><th>المرحلة</th><td>ابتدائي</td><th>المدرسة</th><td>الابتدائية السادسة عشر</td><th>الصف</th><td>${esc(o.cls)}</td></tr>
+ <tr><th>المعلمة</th><td colspan="3">${esc(o.teacher)}</td><th>المادة</th><td>${esc(f.subj)}</td></tr>
+ <tr><th>الدرس</th><td colspan="3">${esc(f.lesson)}</td><th>اليوم / الحصة</th><td>${esc(o.day)} / ${esc(o.period)}</td></tr>
+ <tr><th>عنوان النص</th><td colspan="2">${esc(o.textType)}</td><th>الهدف العام</th><td colspan="2">${esc(f.goal)}</td></tr>
+ <tr><th>المجالات</th><td colspan="2">${ck(dm.includes('دلالات الألفاظ'),'دلالات الألفاظ')}${ck(dm.includes('استيعاب المقروء'),'استيعاب المقروء')}</td><th>نسبة الإتقان</th><td colspan="2">${ms}</td></tr>
+ <tr><th>الحضور</th><td colspan="5">${att}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>استراتيجيات التدريس المنفذة:</b> ${esc(strat)}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>مهارات دلالات الألفاظ:</b>${skl('دلالات الألفاظ')}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>مهارات استيعاب المقروء:</b>${skl('استيعاب المقروء')}</td></tr>
+ <tr><td colspan="6" class="f"><b>التقويم (قياس مهارة التقويم عند الطالبات):</b> &nbsp; ${(S.evals||['متحقق','غير متحقق','متحقق جزئيًا']).map(c=>ck(f.ev===c,c)).join('')}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>نقاط القوة:</b> ${esc(f.strength)}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>المهارة التي تحتاج إلى تحسين في الدروس القادمة:</b> ${esc(f.improve)}</td></tr>
+ <tr><td colspan="6" class="f tx"><b>التطوير للمهارات:</b> ${esc(f.develop)}</td></tr></table>
+ <div class="sgs">${sigBox('المعلمة',o.teacher,o.sigT)}${sigBox('منسقة البرنامج',o.coordName,o.sigC)}${sigBox('مديرة المدرسة',o.principal,o.sigP)}</div>
+ <div class="fnote">• تعبأ الاستمارة بشكل يومي في الحصص المستهدفة، وتحفظ في ملف الفهم القرائي ويرفق معها شواهد التنفيذ وأوراق العمل.</div></div>
+ <div class="doc rep p2">${ph.length?`<div class="pp n${ph.length}">${ph.map((d,i)=>`<div><img src="${d}" alt="شاهد ${i+1}"></div>`).join('')}</div>`:`<p class="note" style="flex:1">${S.pics.length?'لا توجد صور مرفقة.':'جاري تحميل الصور…'}</p>`}</div>`}
+/* التقارير القديمة (قبل الاستمارة الجديدة) */
+function rcDocOld(o,pics){const ph=(pics||[]).filter(Boolean),t=o.classCount||clsSum(o.cls),p=o.present===''?'':+o.present;
  return`<div class="doc rep">${docHead(o.date)}
  <div class="dt">نموذج تعزيز المهارات القرائية والكتابية</div>
  <table class="dtab"><tr><th>المعلمة</th><td class="w" colspan="3">${esc(o.teacher)}</td></tr>
@@ -318,7 +383,7 @@ function rcDoc(o,pics){const ph=(pics||[]).filter(Boolean),t=o.classCount||clsSu
  <table class="dtab at"><tr><th>عدد الطالبات</th><th>الحاضرات</th><th>الغائبات</th><th>نسبة الحضور</th></tr><tr><td>${t||''}</td><td>${p}</td><td>${p===''||!t?'':Math.max(0,t-p)}</td><td>${p===''||!t?'':Math.round(p*100/t)+'٪'}</td></tr></table>
  <div class="dsh"><span>الشواهد</span></div>
  ${ph.length?`<div class="dph n${ph.length}">${ph.map((d,i)=>`<div><img src="${d}" alt="شاهد ${i+1}"></div>`).join('')}</div>`:`<p class="note" style="flex:1">${S.pics.length?'لا توجد صور مرفقة.':'جاري تحميل الصور…'}</p>`}
- <div class="sgs">${sig('المعلمة',o.teacher,o.sigT)}${sig('منسقة البرنامج',o.coordName,o.sigC)}${sig('مديرة المدرسة',o.principal,o.sigP)}</div></div>`}
+ <div class="sgs">${sigBox('المعلمة',o.teacher,o.sigT)}${sigBox('منسقة البرنامج',o.coordName,o.sigC)}${sigBox('مديرة المدرسة',o.principal,o.sigP)}</div></div>`}
 
 /* ---------- التوقيع باليد (محفوظ على جهازك لتستخدمينه مرة ثانية) ---------- */
 const sgKey=()=>'rcsig:'+S.u;
@@ -339,6 +404,7 @@ function sigPad(res){const w=modal(`<b>وقّعي بإصبعك داخل المر
 
 /* ---------- الأحداث ---------- */
 async function act(fn,okMsg){try{await fn();toast(okMsg);S.stack=[];await go(S.rc==='teacher'?'home':'home',true)}catch(e){toast(emsg(e))}}
+function tog(l,c){const i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a!=='del')S.sure=null;
  switch(a){
  case'main':location.href='index.html';break;
@@ -350,6 +416,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'open':openRec(b.dataset.id);break;
  case'per':{const c=b.dataset.c,l=clsList(S.ed.period),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.period=(S.periods||[]).filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');break}
  case'cls':{const c=b.dataset.c,l=clsList(S.ed.cls),i=l.indexOf(c);if(i<0)l.push(c);else l.splice(i,1);S.ed.cls=S.classes.filter(x=>l.includes(x)).join('، ');b.classList.toggle('on');updAtt();break}
+ case'dom':{tog(S.ed.doms,b.dataset.c);render();break}
+ case'str':{tog(S.ed.strat,b.dataset.c);b.classList.toggle('on');break}
+ case'stro':{S.ed.other=!S.ed.other;render();break}
+ case'sk':{const d=b.dataset.d,t=S.skills[d][+b.dataset.i];S.ed.sk[d]=S.ed.sk[d]||[];tog(S.ed.sk[d],t);b.classList.toggle('on');break}
+ case'ev':{const c=b.dataset.c;S.ed.ev=S.ed.ev===c?'':c;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===S.ed.ev));break}
  case'rmpic':rmPic(+b.dataset.i);break;
  case'send':sendRec();break;
  case'sendsave':sendRec('save');break;
@@ -366,12 +437,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  }});
 document.addEventListener('change',async e=>{const t=e.target,E=S.ed;
  if(t.type==='file'&&t.dataset.i!=null){const i=+t.dataset.i,f=t.files&&t.files[0];t.value='';if(f)addPic(i,f);return}
- const M={'f-program':'program','f-tt':'textType','f-day':'day'}[t.id];
+ const M={'f-subj':'subj','f-day':'day'}[t.id];
  if(M&&E){E[M]=t.value;return}
  if(t.id==='f-wk'){S.wk.w=+t.value;const W=weeks(),w=W[S.wk.w];S.wk.d=(S.today>=w.from&&S.today<=w.to)?S.today:'all';render();return}
  if(t.id==='f-month'){S.month=t.value;S.tf='';render();return}
  if(t.id==='f-tf'){S.tf=t.value;render();return}});
-document.addEventListener('input',e=>{if(e.target.id==='f-present'&&S.ed){S.ed.present=e.target.value;updAtt()}});
+document.addEventListener('input',e=>{const t=e.target;if(!S.ed||S.view!=='edit')return;
+ if(t.id==='f-present'){S.ed.present=t.value;updAtt()}
+ else if(t.dataset&&t.dataset.f!=null)S.ed.f[t.dataset.f]=t.value;
+ else if(t.dataset&&t.dataset.m!=null)S.ed.mast[t.dataset.m]=t.value});
 }
 </script>
 </body>
