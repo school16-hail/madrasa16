@@ -227,6 +227,26 @@ a.btn.wa{display:inline-flex;align-items:center;justify-content:center;min-heigh
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.wrap{flex:1;width:100%}
 #ver{display:none;text-align:center;font-size:11px;color:var(--mut);padding:6px 0 10px}
 .gt.ok{border-top-color:var(--ok)}.gt.bad{border-top-color:var(--bad)}
+
+/* متابعة رصد المعلمات */
+.fub{background:#FFF1D9;color:#7A4F0B;border:1.5px solid #E0A526;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin:8px 0}
+.fuw{border:1px solid var(--line);border-radius:12px;background:#fff}
+table.fut{border-collapse:collapse;width:100%;font-size:12px}table.fut th,table.fut td{border:1px solid #DCE3EE;padding:4px 3px;text-align:center}
+table.fut th{background:#1F3864;color:#fff;font-weight:700;font-size:12px;min-width:78px}table.fut th:first-child{min-width:46px}table.fut th small{font-weight:500;font-size:10.5px;opacity:.9}
+table.fut td.cl{background:#EEF2F9;font-weight:800;color:#1F3864}table.fut th.cur{background:var(--gold);color:#1a1405}table.fut td.cur{background:#FFF8E6}
+table.fut td.fc{cursor:pointer}table.fut td.e{color:#9aa6bf}
+table.fut td .n{display:block;font-weight:700;line-height:1.3;font-size:11.5px}
+.fud{display:flex;gap:3px;justify-content:center;margin-top:4px}.fud i{width:10px;height:10px;border-radius:3px;border:1px solid #b6c0d3;background:#fff;display:block}
+.fud i.y{background:#E0A526;border-color:#E0A526}.fud i.b{background:#3E6FB8;border-color:#3E6FB8}.fud i.o{background:#C0472F;border-color:#C0472F}.fud i.g{background:#1d7a4c;border-color:#1d7a4c}
+.fulg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:8px 0}.fulg span{display:flex;align-items:center;gap:4px}.fulg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.fudim{position:fixed;inset:0;background:rgba(20,32,58,.4);z-index:900}
+.fusheet{position:fixed;inset-inline:0;bottom:0;z-index:901;background:#fff;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
+.fusheet h3{margin:0;font-size:19px}.fusheet .sub{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.fuab{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:12px;min-height:52px;padding:8px 14px;margin-bottom:8px;font-weight:800;font-size:16px}
+.fuab small{font-weight:500;font-size:12.5px;color:var(--mut)}.fuab.wa{background:#1A7F45;border-color:#1A7F45;color:#fff}.fuab.wa small{color:#d6f3e2}
+.fuab.done{background:#1d7a4c14;border-color:var(--ok);color:var(--ok)}.fuab.done small{color:var(--ok)}
+.fug .fut{font-size:14px}.fug .fut td,.fug .fut th{padding:6px 5px;font-size:14px;min-width:0}.fug .fut td.n2{font-weight:700}
+@media print{.fug .fut td,.fug .fut th{padding:2.5px 4px;font-size:12px}.fug .fut tr{break-inside:avoid}.fudim,.fusheet{display:none!important}}
 </style>
 </head>
 <body>
@@ -240,7 +260,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.wrap
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
-<div id="ver">نسخة التطبيق 42</div>
+<div id="ver">نسخة التطبيق 43</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -293,21 +313,29 @@ function hasStu(){const m=me();return m.all||m.classes.length||m.leave||m.late||
 function tabs(){const m=me(),t=[['today','ملخص اليوم']];if(isP()){t.push(['abs','حصر الغياب']);return t}if(m.all||m.classes.length)t.push(['abs','حصر الغياب']);if(m.all||m.leave)t.push(['leave','الاستئذان']);if(m.all||m.late)t.push(['late','التأخر الصباحي']);if(m.all||m.exc)t.push(['exc','الأعذار']);if(m.absRep){t.push(['gh','الغائبات']);t.push(['gr','متكررات الغياب']);t.push(['gp','المنضبطات'])}t.push(['rep','التقارير']);return t}
 const EL_TABS=[['el','مهام اليوم'],['elrep','البيانات والتقارير']];
 const HR_TABS=[['hr','رصد اليوم'],['hrup','متابعة رفع الإجازات'],['hrrep','التقارير والمساءلات']];
-const secTabs=()=>S.tab==='pub'?[]:S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):tabs();
-function mount(){document.body.classList.remove('out');verSet();if(S.tab!=='home'&&S.tab!=='pub'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
- $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="goback">← رجوع</button><button data-act="tab" data-t="home">الرئيسية</button>`+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
+const FU_TABS=[['fu','رصد اليوم'],['furep','تقاريري']];
+const STU_G=[{k:'fu',ic:'fu',t:'متابعة رصد المعلمات',d:'تنبيه المعلمات وحصر الغياب وتثبيته وتقاريرك',tabs:['fu','furep']},
+ {k:'rec',ic:'stu',t:'رصد غياب الطالبات',d:'ملخص اليوم وحصر الغياب',tabs:['today','abs']},
+ {k:'perm',ic:'perm',t:'الاستئذان والتأخر والأعذار',d:'استئذان الطالبات والتأخر الصباحي والأعذار',tabs:['leave','late','exc']},
+ {k:'rpt',ic:'rpt',t:'الغائبات والتقارير',d:'الغائبات ومتكررات الغياب والمنضبطات والتقارير',tabs:['gh','gr','gp','rep']}];
+const stuTabs=g=>g.k==='fu'?(me().noor?FU_TABS:[]):tabs().filter(t=>g.tabs.includes(t[0]));
+const curG=()=>STU_G.find(g=>g.tabs.includes(S.tab));
+const secTabs=()=>S.tab==='pub'||S.tab==='stu'?[]:S.tab.indexOf('el')===0?(me().el?EL_TABS:[]):S.tab.indexOf('hr')===0?(me().admin?HR_TABS:[]):curG()?stuTabs(curG()):tabs();
+function mount(){document.body.classList.remove('out');verSet();if(S.tab!=='home'&&S.tab!=='pub'&&S.tab!=='stu'&&!secTabs().some(x=>x[0]===S.tab))S.tab='home';
+ $('#nav').innerHTML=S.tab==='home'?'':`<button data-act="goback">← رجوع</button><button data-act="tab" data-t="home">الرئيسية</button>`+(curG()?'<button data-act="tab" data-t="stu">شؤون الطالبات</button>':'')+secTabs().map(([k,v])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}">${v}</button>`).join('');
  $('#who').innerHTML=`<span class="r">${esc(me().name)} · ${esc(me().role)}<br></span><button data-act="logout">خروج</button>`;
- const st={gh:ghStatic,gr:grStatic,gp:gpStatic,abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic}[S.tab];if(S.tab==='hrrep')run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(['gh','gr','gp'].includes(S.tab))loadAbs();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();
+ const st={gh:ghStatic,gr:grStatic,gp:gpStatic,abs:absStatic,leave:leaveStatic,late:lateStatic,rep:repStatic,exc:excStatic,el:elStatic,elrep:elRepStatic,hr:hrStatic,hrup:upStatic,hrrep:hrRepStatic,pub:pubStatic,stu:stuStatic,fu:fuStatic,furep:fuRepStatic}[S.tab];if(S.tab!=='fu')S.fuSel=null;if(S.tab==='hrrep')run('pubList',S.u,S.p).then(r=>{S.pubSent=r;refresh()}).catch(()=>{});if(S.tab==='pub')loadPub();if(['gh','gr','gp'].includes(S.tab))loadAbs();if(S.tab==='hrup')loadUp();if(S.tab==='exc')loadExc();if(S.tab==='el')loadEl();if(S.tab==='hr')loadHr();if(S.tab==='fu')loadFu();
  $('#view').innerHTML=(st?st():'')+'<div id="dyn"></div>';refresh()}
-function dayBarH(){const t=S.tab,k=({today:'dy',abs:'dy',leave:'dy',late:'dy',exc:'exc',hr:'hr'})[t];if(!k)return'';if(t==='abs'&&(!me().all||S.cls))return'';if(t==='exc'&&S.xcls)return'';
- const date=t==='exc'?(S.xdate||today()):t==='hr'?(S.hrDate||today()):S.date;
+function dayBarH(){const t=S.tab,k=({today:'dy',abs:'dy',leave:'dy',late:'dy',exc:'exc',hr:'hr',fu:'fu'})[t];if(!k)return'';if(t==='abs'&&(!me().all||S.cls))return'';if(t==='exc'&&S.xcls)return'';
+ const date=t==='exc'?(S.xdate||today()):t==='hr'?(S.hrDate||today()):t==='fu'?(S.fuDate||schoolDay()):S.date;
  if(!S.wk[k]||S.wk[k].d!==date)S.wk[k]={w:wkIdx(date),d:date};
  return wkBar(k,true)+`<p class="note">${esc(DAYN[pd(date).getDay()])} ${esc(hd(date))}</p>`}
-function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=dayBarH()+({gh:ghDyn,gr:grDyn,gp:gpDyn,home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrup:upDyn,hrrep:hrRepDyn,pub:pubDyn}[S.tab])()}
+function refresh(){const d=$('#dyn');if(!d||!S.day)return;d.innerHTML=dayBarH()+({gh:ghDyn,gr:grDyn,gp:gpDyn,home:homeDyn,today:todayDyn,exc:excDyn,abs:absDyn,leave:leaveDyn,late:lateDyn,rep:repDyn,el:elDyn,elrep:elRepDyn,hr:hrDyn,hrup:upDyn,hrrep:hrRepDyn,pub:pubDyn,stu:stuDyn,fu:fuDyn,furep:fuRepDyn}[S.tab])()}
 async function loadDay(date){try{S.day=await run('getDay',S.u,S.p,date||S.date);S.date=S.day.date;if(S.day.rcPending!=null)S.rcPend=S.day.rcPending;refresh()}catch(e){toast(emsg(e))}}
 
 /* ---------- home ---------- */
 const IC={hr:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/><circle cx="8" cy="11" r=".5"/>',stu:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>',guide:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 4l2-2M19 8h2"/>',health:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',elearn:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l2 2 4-4"/>',env:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="M9 12l2 2 4-4"/>',rc:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15Z"/>'};
+IC.fu='<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>';IC.perm='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';IC.rpt='<path d="M5 20V10M12 20V4M19 20v-7"/>';
 const TILES=[{k:'stu',t:'شؤون الطالبات',d:'غياب الطالبات والاستئذان والتأخر والأعذار'},{k:'guide',t:'التوجيه الطلابي'},{k:'health',t:'الصحة المدرسية'},{k:'hr',t:'الحضور والغياب',d:'رصد غياب الموظفات والاستئذان والملخصات'},{k:'elearn',t:'التعليم الإلكتروني',d:'مهام منصة مدرستي والبيانات الشهرية والفصلية'},{k:'env',t:'البيئة المدرسية'},{k:'rc',t:'الفهم القرائي',d:'تقارير البرنامج والشواهد والتوقيع والاعتماد'}];
 function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.filter(c=>D.status[c]),ab=rec.reduce((s,c)=>s+D.status[c].count,0);
  const showSoon=m.admin;
@@ -315,7 +343,7 @@ function homeDyn(){const m=me(),D=S.day,vis=m.all?S.classes:m.classes,rec=vis.fi
  const tiles=[...TILES].sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)).filter(t=>t.k==='rc'?!!m.rc:t.k==='stu'?hasStu():t.k==='elearn'?(m.el||showSoon):showSoon).map(t=>{const live=t.k==='stu'||(t.k==='elearn'&&m.el)||(t.k==='hr'&&m.admin)||(t.k==='rc'&&!!m.rc);
   const sub=true?'':live?(vis.length?`${rec.length} من ${vis.length} فصول مرصودة · ${ab} غائبة`:`${D.leave.length} استئذان · ${D.late.length} تأخر اليوم`):'';
   const bd=t.k==='rc'&&S.rcPend>0&&m.rc!=='teacher'?`<i class="bdg">${S.rcPend}</i>`:'';
-  return`<button class="tile ${live?'':'soon'} ${t.k==='rc'?'rc':''}" ${live?(t.k==='rc'?'data-act="rc"':`data-act="tab" data-t="${{stu:'today',elearn:'el',hr:'hr'}[t.k]}"`):'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg>${bd}<b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
+  return`<button class="tile ${live?'':'soon'} ${t.k==='rc'?'rc':''}" ${live?(t.k==='rc'?'data-act="rc"':`data-act="tab" data-t="${{stu:'stu',elearn:'el',hr:'hr'}[t.k]}"`):'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t.k]}</svg>${bd}<b>${t.t}</b><span>${live?esc(t.d||''):'قريبًا'}</span>${sub?`<em>${esc(sub)}</em>`:''}</button>`}).join('');
  const hr=new Date().getHours(),greet=hr<12?'صباح الخير':'مساء الخير';
  const nums=[];if(vis.length){nums.push([`${rec.length}/${vis.length}`,'فصول مرصودة']);nums.push([ab,'غائبة اليوم'])}
  if(D.excPending!=null)nums.push([D.excPending,'بانتظار العذر']);if(m.all||m.leave)nums.push([D.leave.length,'استئذان اليوم']);if(m.all||m.late)nums.push([D.late.length,'تأخر اليوم']);
@@ -611,10 +639,13 @@ function hrDyn(){const D=S.hrD;if(!D)return'<p class="note">جارٍ التحم�
  h+=D.staff.map(s=>{const I=dayInf(D,ds,s.n),r=I.t||I.late||I.mid?I:null,open=S.hrOpen===s.n;
   const badge=I.t?`<span class="hrb a">${esc(I.t)}</span>`:(I.late||I.mid)?`<span class="hrbs">${I.late?`<span class="hrb l">تأخير ${I.late} د</span>`:''}${I.mid?`<span class="hrb m">استئذان ${esc(durTxt(I.mid))}</span>`:''}</span>`:'<span class="hrb p">حاضرة</span>';
   let x=`<div class="hrr ${open?'open':''}" data-n="${esc(hnorm(s.n))}"><button class="hrh" data-act="hrop" data-n="${esc(s.n)}"><span><b>${esc(s.n)}</b><small>${esc(s.job)}</small></span>${badge}</button>`;
-  if(open)x+=`<div class="hrp"><div class="elg"><button class="elc ${!r?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="">حاضرة</button>${HR_TYPES.map(t=>`<button class="elc ${r&&r.t===t?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  if(open)x+=`<div class="hrp">${lateRemind(s)}<div class="elg"><button class="elc ${!r?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="">حاضرة</button>${HR_TYPES.map(t=>`<button class="elc ${r&&r.t===t?'on':''}" data-act="hrset" data-n="${esc(s.n)}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
    <div class="hrpm"><b>استئذان بداية الدوام (تأخير)</b><div class="row" style="align-items:flex-end"><label style="flex:1">عدد الدقائق<input type="number" inputmode="numeric" min="0" id="hrm" value="${I.late||''}" placeholder="مثل: 5"></label><button data-act="hrmin" data-n="${esc(s.n)}" data-k="">حفظ</button></div></div>
    <div class="hrpm"><b>استئذان أثناء الدوام</b><div class="row" style="align-items:flex-end"><label style="flex:1">المدة بالدقائق<input type="number" inputmode="numeric" min="0" id="hrm2" value="${I.mid||''}" placeholder="مثل: 90"></label><button data-act="hrmin" data-n="${esc(s.n)}" data-k="أثناء الدوام">حفظ</button></div><span class="note">لمسح الاستئذان اكتبي 0 واحفظي.</span></div></div>`;
   return x+'</div>'}).join('');return h}
+function lateRemind(s){if(upExcluded(s.n))return'';
+ const msg=`السلام عليكم ورحمة الله وبركاته\nالأستاذة الفاضلة/ ${s.n} حفظها الله\n\nللتذكير بإدخال استئذان التأخير الصباحي في النظام.\n\nشاكرين لكِ تعاونكِ، وجزاكِ الله خيرًا.\nمسؤولة الغياب/ مشاعل اللحيدان`;
+ return`<a class="btn wa" style="display:flex;margin:6px 0 10px" href="https://wa.me/${s.ph||''}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">📩 تذكير بإدخال استئذان التأخير (واتساب)${s.ph?'':' (اختاري المحادثة)'}</a>`}
 async function hrSave(n,t,m,k){const ds=S.hrDate||today();try{S.hrD=await run('hrSet',S.u,S.p,ds,n,t,m,'',ds,ds,k);S.hrOpen=null;toast('تم الحفظ ✓');refresh()}catch(e){toast(emsg(e))}}
 /* التقارير */
 function hrRepStatic(){const ms=hMonths(),mo=ms.map(o=>`<option value="${o.from}|${o.to}">${o.name}</option>`).join('');
@@ -786,7 +817,7 @@ function wkBar(k,noAll,bothCal){const st=wkSt(k),W=wkWeeks(),i=Math.min(st.w,W.l
  <div class="wkr">من ${esc(hs(w.from))} إلى ${esc(hs(w.to))} ${esc(hyr(w.to))}${bothCal?`<br>الموافق: ${esc(gd(w.from))} – ${esc(gd(w.to))}`:''}</div>
  <div class="dcs">${noAll?'':`<button class="dc ${st.d==='all'?'on':''}" data-act="wkd" data-k="${k}" data-d="all"><b>الأسبوع</b><small>كل الأيام</small></button>`}${days.map((d,x)=>`<button class="dc ${d===st.d?'on':''} ${d===today()?'td':''}" data-act="wkd" data-k="${k}" data-d="${d}" ${d>today()?'disabled':''}><b>${DN5[x]}</b><small>${esc(hs(d))}</small>${bothCal?`<small>${esc(gsh(d))}</small>`:''}</button>`).join('')}</div>
  <button class="wkg" data-act="wkto" data-k="${k}">انتقال مباشر لليوم</button></div>`}
-const WKCB={dy:()=>{const d=wkSel('dy').from;S.date=d;S.cls=null;S.draft=null;loadDay(d)},exc:()=>{S.xdate=wkSel('exc').from;S.xcls=null;loadExc()},hr:()=>{S.hrDate=wkSel('hr').from;S.hrOpen=null;loadHr()},el:()=>{S.elDate=wkSel('el').from;loadEl()},gh:()=>loadAbs()};
+const WKCB={dy:()=>{const d=wkSel('dy').from;S.date=d;S.cls=null;S.draft=null;loadDay(d)},exc:()=>{S.xdate=wkSel('exc').from;S.xcls=null;loadExc()},hr:()=>{S.hrDate=wkSel('hr').from;S.hrOpen=null;loadHr()},fu:()=>{S.fuDate=wkSel('fu').from;S.fuSel=null;loadFu()},el:()=>{S.elDate=wkSel('el').from;loadEl()},gh:()=>loadAbs()};
 
 /* ---------- صفحات الغياب: الغائبات / متكررات الغياب / المنضبطات ---------- */
 const GMODES=[['day','يومي'],['week','أسبوعي'],['month','شهري'],['sem','الفصل']];
@@ -845,6 +876,66 @@ function gpDyn(){const g=S.g,D=g.D,thr=S.cfg.thr;let h=gpBar()+gclsSel()+`<p cla
  const l=all.filter(o=>o.k<thr&&(!g.cf||o.c===g.cf)).sort((a,b)=>a.k-b.k||a.c.localeCompare(b.c,'ar')||a.n.localeCompare(b.n,'ar'));
  return h+`<p class="note">العدد: <b>${l.length}</b> من ${all.filter(o=>!g.cf||o.c===g.cf).length} طالبة</p>`+(l.length?`<div class="scroll"><table><thead><tr><th>م</th><th>الطالبة</th><th>الفصل</th><th>أيام الغياب</th></tr></thead><tbody>${l.map((o,i)=>`<tr><td class="num">${i+1}</td><td>${esc(o.n)}</td><td>${esc(o.c)}</td><td class="num">${o.k?`<span class="b wait">${o.k}</span>`:'<span class="b ok">لم تغب</span>'}</td></tr>`).join('')}</tbody></table></div>`:'')}
 
+/* ---------- شؤون الطالبات: النوافذ ---------- */
+function stuStatic(){return'<h2>شؤون الطالبات</h2>'}
+function stuDyn(){const t=STU_G.map(g=>({g,tb:stuTabs(g)})).filter(x=>x.tb.length).map(x=>`<button class="tile" data-act="tab" data-t="${x.tb[0][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x.g.ic]}</svg><b>${x.g.t}</b><span>${x.g.d}</span></button>`).join('');
+ return`<div class="tiles">${t||'<p class="note">لا توجد أقسام مسندة إليك.</p>'}</div>`}
+
+/* ---------- متابعة رصد المعلمات ---------- */
+const FUP=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
+const FUC=['y','b','o','g'];
+const fuShort=t=>{const w=String(t).split(' ');return w.length>2?w[0]+' '+w[w.length-1]:t};
+const fuCl=c=>{const g=c.split(' ');const i=ORD.indexOf(g[0]);return i<0?c:(i+1)+' '+g[1]};
+function fuTimes(c,n){const a=c.start.split(':').map(Number);let t=a[0]*60+a[1];const o=[];for(let p=1;p<=n;p++){o.push({p:p,s:t,e:t+c.dur});t+=c.dur;if(p===c.brAfter)t+=c.brLen}return o}
+function fuStatic(){return'<h2>متابعة رصد المعلمات</h2>'}
+async function loadFu(){S.fuDate=S.fuDate||wkSel('fu').from;S.fuSel=null;S.fuD=null;refresh();try{S.fuD=await run('fuDay',S.u,S.p,S.fuDate);refresh()}catch(e){toast(emsg(e))}}
+function fuDyn(){const D=S.fuD;if(!D)return'<p class="note">جارٍ التحميل…</p>';
+ const c=D.cfg,pers=Object.keys(D.sched).map(Number).sort((a,b)=>a-b);
+ if(!pers.length)return'<div class="card"><b>لم يُضف جدول حصص لهذا اليوم.</b><p class="note">يُضاف الجدول في صفحة «جدول الحصص» بملف قوقل.</p></div>'+fuSet();
+ const n=Math.max(...pers),T=fuTimes(c,n),isT=D.date===today();let cur=0,ban='';
+ if(isT){const d=new Date(),m=d.getHours()*60+d.getMinutes(),x=T.find(x=>m>=x.s&&m<x.e);
+  if(x){cur=x.p;const at=x.s+c.alert;ban=m>=at?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · حان وقت التنبيه (${hhmm(at)})`:`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · التنبيه بعد ${at-m} دقيقة`}
+  else{const b=T.find(x=>x.p===c.brAfter);if(b&&c.brLen&&m>=b.e&&m<b.e+c.brLen)ban='الفسحة الآن'}}
+ const L={};D.log.forEach(x=>{L[x.p+'|'+x.c+'|'+x.a]=x});
+ const rows=D.classes.map(cl=>`<tr><td class="cl">${esc(fuCl(cl))}</td>${T.map(x=>{const t=(D.sched[x.p]||{})[cl];if(!t)return'<td class="e">—</td>';
+  return`<td class="fc ${x.p===cur?'cur':''}" data-act="fucell" data-p="${x.p}" data-c="${esc(cl)}"><span class="n">${esc(fuShort(t))}</span><span class="fud">${D.acts.map((a,i)=>`<i class="${L[x.p+'|'+cl+'|'+a]?FUC[i]:''}"></i>`).join('')}</span></td>`}).join('')}</tr>`).join('');
+ let h=(ban?`<div class="fub">${esc(ban)}</div>`:'')+`<div class="scroll fuw"><table class="fut"><thead><tr><th>الفصل</th>${T.map(x=>`<th class="${x.p===cur?'cur':''}">${x.p}<br><small>${hhmm(x.s)}</small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="fulg">${D.acts.map((a,i)=>`<span><i style="background:${['#E0A526','#3E6FB8','#C0472F','#1d7a4c'][i]}"></i>${esc(a)}</span>`).join('')}</div><p class="note">اضغطي على أي خانة لفتح أزرارها.</p>`;
+ if(S.fuSel){const sl=S.fuSel,t=(D.sched[sl.p]||{})[sl.c];if(t){
+  h+=`<div class="fudim" data-act="fuclose"></div><div class="fusheet"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h3>الحصة ${FUP[sl.p-1]||sl.p} · ${esc(sl.c)}</h3><button class="ghost" data-act="fuclose" aria-label="إغلاق">✕</button></div><div class="sub">المعلمة: ${esc(t)} · ${esc(D.day)} ${esc(hd(D.date))}</div>
+  ${D.acts.map((a,i)=>{const e=L[sl.p+'|'+sl.c+'|'+a];return`<button class="fuab ${e?'done':i===0?'wa':''}" data-act="fumark" data-a="${i}"><span>${e?'✓ ':''}${esc(a)}</span><small>${e?esc(e.time):i===0?'يسجَّل بوقته عند الضغط':''}</small></button>`}).join('')}
+  <div class="note" style="text-align:center">خطأ في الضغط؟ اضغطي الزر المسجَّل مرة أخرى لإلغائه.</div></div>`}}
+ return h+fuSet()}
+function fuSet(){if(!me().admin||!S.fuD)return'';const c=S.fuD.cfg;
+ return`<details class="card noprint" style="margin-top:12px"><summary><b>إعدادات أوقات الحصص</b></summary><div class="form" style="margin-top:10px"><label>بداية الدوام<input type="time" id="fus1" value="${esc(c.start.length===4?'0'+c.start:c.start)}"></label><label>مدة الحصة (دقيقة)<input type="number" inputmode="numeric" id="fus2" value="${c.dur}"></label><label>الفسحة بعد الحصة رقم<input type="number" inputmode="numeric" id="fus3" value="${c.brAfter}"></label><label>مدة الفسحة (دقيقة)<input type="number" inputmode="numeric" id="fus4" value="${c.brLen}"></label><label>التنبيه بعد (دقيقة من بداية الحصة)<input type="number" inputmode="numeric" id="fus5" value="${c.alert}"></label><button data-act="fusave">حفظ الأوقات</button></div></details>`}
+async function fuSaveCfg(b){b.disabled=true;try{const c=await run('fuSetting',S.u,S.p,{start:$('#fus1').value,dur:$('#fus2').value,brAfter:$('#fus3').value,brLen:$('#fus4').value,alert:$('#fus5').value});S.fuD.cfg=c;toast('تم حفظ الأوقات ✓');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
+async function fuDo(b){const a=+b.dataset.a,sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const act=D.acts[a],on=!D.log.some(x=>x.p===sl.p&&x.c===sl.c&&x.a===act);b.disabled=true;
+ try{S.fuD=await run('fuMark',S.u,S.p,D.date,sl.p,sl.c,act,on);toast(on?'تم التسجيل ✓':'أُلغي التسجيل');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
+
+/* ---------- تقارير المتابعة ---------- */
+function fuRepStatic(){return'<h2 class="noprint">تقارير متابعة الرصد</h2>'}
+function fuRepDyn(){const m=S.fuRm||'d',W=wkWeeks(),M=gMonths();
+ const sel=m==='d'?`<label>اليوم<input type="date" id="furd" value="${esc(S.fuRv||today())}" max="${today()}"></label>`
+  :m==='w'?`<label>الأسبوع<select id="furw">${W.map((w,i)=>`<option value="${i}" ${i===(S.fuRv!=null?+S.fuRv:wkIdx(today()))?'selected':''}>${esc(wkName(w,i))} · ${esc(hs(w.from))}</option>`).join('')}</select></label>`
+  :`<label>الشهر<select id="furmo">${M.map((x,i)=>`<option value="${i}" ${i===(S.fuRv!=null?+S.fuRv:0)?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`;
+ let h=`<div class="card noprint"><div class="tabs2">${[['d','يومي'],['w','أسبوعي'],['m','شهري']].map(([k,v])=>`<button class="chip ${m===k?'on':''}" data-act="furm" data-m="${k}">${v}</button>`).join('')}</div><div class="rcard">${sel}<button data-act="furun">عرض التقرير</button></div></div>`;
+ const R=S.fuR;if(!R)return h+'<p class="note noprint" style="margin-top:14px">اختاري الفترة واضغطي «عرض التقرير».</p>';
+ return h+`<div class="row noprint" style="margin-top:16px"><button class="gold" data-act="print">طباعة / حفظ PDF</button></div><div class="rep" style="padding:0;background:transparent">${fuRepBody(R)}</div>`}
+async function fuRunRep(){const m=S.fuRm||'d';let from,to,label,v;
+ if(m==='d'){v=$('#furd').value;if(!v)return toast('اختاري اليوم');from=to=v;label=DAYN[pd(v).getDay()]+' '+hd(v)}
+ else if(m==='w'){v=+$('#furw').value;const w=wkWeeks()[v];from=w.from;to=w.to;label=wkName(w,v)+' · من '+hs(w.from)+' إلى '+hs(w.to)+' '+hyr(w.to)}
+ else{v=+$('#furmo').value;const x=gMonths()[v];from=x.from;to=x.to;label='شهر '+x.name}
+ try{const R=await run('fuReport',S.u,S.p,from,to);R.mode=m;R.label=label;S.fuRv=v;S.fuR=R;S.sig={};refresh()}catch(e){toast(emsg(e))}}
+function fuRepBody(R){const A=R.acts,ttl={d:'يومي',w:'أسبوعي',m:'شهري'}[R.mode];
+ const tot=A.map(a=>R.rows.filter(x=>x.a===a).length);
+ const st=hrStats(A.map((a,i)=>[tot[i],a])).replace('class="hrst"','class="hrst" style="grid-template-columns:repeat(4,minmax(0,1fr))"');
+ let body;
+ if(R.mode==='d'){const L=[...R.rows].sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
+  body=`<table class="stt fut"><thead><tr><th>م</th><th>الوقت</th><th>الحصة</th><th>الفصل</th><th>المعلمة</th><th>الإجراء</th></tr></thead><tbody>${L.length?L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.time)}</td><td>${esc(x.p)}</td><td>${esc(fuCl(x.c))}</td><td>${esc(x.t)}</td><td>${esc(x.a)}</td></tr>`).join(''):'<tr><td colspan="6">لا يوجد تسجيل في هذا اليوم</td></tr>'}</tbody></table>`}
+ else{const days=schoolDays(R.from,R.to).filter(d=>d<=today());
+  body=`<table class="stt fut"><thead><tr><th>اليوم</th><th>التاريخ</th>${A.map(a=>`<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${days.map(d=>`<tr><td class="n2">${DAYN[pd(d).getDay()]}</td><td>${esc(hnum(d))}<br><small>${esc(gsh(d))}</small></td>${A.map(a=>{const n=R.rows.filter(x=>x.d===d&&x.a===a).length;return`<td>${n||'<span style="color:#9aa6bf">0</span>'}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${2+A.length}">لا توجد أيام</td></tr>`}<tr class="tot"><th colspan="2">الإجمالي</th>${tot.map(n=>`<td>${n}</td>`).join('')}</tr></tbody></table>`}
+ return LAND+`<div class="sp el hrg fug">${hrHead('تقرير متابعة رصد غياب الطالبات ('+ttl+')',esc(R.label))}${st}${body}${hrSig(R)}</div>`}
+
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,c=b.dataset.c;if(a!=='del'&&a!=='xdel'&&a!=='eldel'&&a!=='pubdel')S.sure=null;
  switch(a){
@@ -891,6 +982,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
  case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
+ case'fucell':S.fuSel={p:b.dataset.p,c:c};refresh();break;
+ case'fuclose':S.fuSel=null;refresh();break;
+ case'fumark':fuDo(b);break;
+ case'fusave':fuSaveCfg(b);break;
+ case'furm':S.fuRm=b.dataset.m;S.fuR=null;S.fuRv=null;refresh();break;
+ case'furun':fuRunRep();break;
  case'sign':sigOpen(b.dataset.k);break;
  case'dysend':{b.disabled=true;try{await run('pubAdd',S.u,S.p,{kind:'dy',title:'إحصائية الغياب اليومية – '+hd(b.dataset.d),from:b.dataset.d,to2:b.dataset.d,to:[]});S.pubs=undefined;toast('أُرسل إلى المديرة ✓ يعود إليك بعد توقيعها في الصفحة الرئيسية')}catch(err){toast(emsg(err))}b.disabled=false;break}
  case'pubopen':S.pubOpen=!S.pubOpen;refresh();break;
@@ -907,6 +1004,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('wksel')){const k=t.dataset.k,st=wkSt(k);st.w=+t.value;const w=wkWeeks()[st.w];st.d=(schoolDay()>=w.from&&schoolDay()<=w.to)?schoolDay():w.from;(WKCB[k]||refresh)();refresh();return}if(t.id==='gmo'){S.g.mi=+t.value;loadAbs();return}if(t.id==='gcf'){S.g.cf=t.value;refresh();return}if(t.id==='hrdate'&&t.value){S.hrDate=t.value;S.hrOpen=null;loadHr()}if(t.id==='hrty'){hrRepUI();S.hrR=null;refresh()}if(t.id==='eldate'&&t.value){S.elDate=t.value;loadEl()}if(t.id==='elty'){elRepUI();S.elR=null;refresh()}if(t.id==='elmo'||t.id==='elf'||t.id==='elt'||t.id==='elsem'||t.id==='elnotes'){S.elR=null;refresh()}if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
 let xqt;document.addEventListener('input',e=>{if(e.target.id==='gq'){S.g.q=e.target.value;const r=$('#gres');if(r)r.innerHTML=ghResults();return}if(e.target.id==='hrq'){const q=hnorm(e.target.value);document.querySelectorAll('.hrr').forEach(r=>r.style.display=!q||r.dataset.n.indexOf(q)>-1?'':'none')}if(e.target.classList&&e.target.classList.contains('eln')&&S.elW)S.elW.notes[e.target.dataset.t]=e.target.value;if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lu'))doLogin($('#lu').value.trim(),$('#lp').value.trim())});
+setInterval(()=>{if(S.me&&S.tab==='fu'&&!S.fuSel&&S.fuD&&document.visibilityState==='visible')refresh()},30000);
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
