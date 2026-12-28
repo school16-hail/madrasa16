@@ -246,6 +246,9 @@ table.fut td .n{display:block;font-weight:700;line-height:1.3;font-size:11.5px}
 .fuab small{font-weight:500;font-size:12.5px;color:var(--mut)}.fuab.wa{background:#1A7F45;border-color:#1A7F45;color:#fff}.fuab.wa small{color:#d6f3e2}
 .fuab.done{background:#1d7a4c14;border-color:var(--ok);color:var(--ok)}.fuab.done small{color:var(--ok)}
 .fut td.ab{background:#EEEDFE!important}.fut .mv{display:inline-block;margin-top:4px;background:#534AB7;color:#fff;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:700;white-space:nowrap}.fut .mv.ok{background:#1d7a4c}
+.futb{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0}.fuic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fuic button{min-height:46px;padding:3px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:11.5px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.fuic svg{width:19px;height:19px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fupk{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-top:4px}.fupk button{min-height:34px;padding:0 8px;background:transparent;color:var(--bad);font-size:12.5px}
+.fuw td.cl,.fuw th:first-child{position:sticky;inset-inline-start:0;z-index:2}table.fut td.pk{background:#F9E3B0!important;box-shadow:inset 0 0 0 2px #BA7517}table.fut td.cl,table.fut th[data-act]{cursor:pointer}
 .fuab.mvb{background:#534AB7;border-color:#534AB7;color:#fff}.fuab.mvb small{color:#e3e0ff}
 .fuk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.fuk button{background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:0 6px;font-size:14px}.fuk button.on{background:#FFF1D9;border-color:#E0A526;color:#7A4F0B}
 .fum{background:#EAF6EE;color:#14361f;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.7;margin-bottom:8px;white-space:pre-line}
@@ -276,7 +279,7 @@ a.fuab{text-decoration:none}.fusheet{max-height:92vh;overflow-y:auto}
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
-<div id="ver">نسخة التطبيق 51</div>
+<div id="ver">نسخة التطبيق 52</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -934,17 +937,26 @@ const fuShort=t=>{const w=String(t).split(' ');return w.length>2?w[0]+' '+w[w.le
 const fuCl=c=>{const g=c.split(' ');const i=ORD.indexOf(g[0]);return i<0?c:(i+1)+' '+g[1]};
 function fuTimes(c,n){const a=c.start.split(':').map(Number);let t=a[0]*60+a[1];const o=[];for(let p=1;p<=n;p++){o.push({p:p,s:t,e:t+c.dur});t+=c.dur;if(p===c.brAfter)t+=c.brLen}return o}
 function fuStatic(){return'<h2>متابعة رصد المعلمات</h2>'}
-async function loadFu(){S.fuDate=S.fuDate||wkSel('fu').from;S.fuSel=null;S.fuD=null;refresh();try{S.fuD=await run('fuDay',S.u,S.p,S.fuDate);refresh()}catch(e){toast(emsg(e))}}
-/* معلمة الحصة الأولى غائبة: تُدخل المسؤولة الغياب بدلًا عنها (باقي الحصص تعبّيها المنصة) */
-const fuNeed=(D,p,t)=>+p===1&&(D.absent||[]).includes(t)?{l:D.acts[3],a:D.acts[3]}:null;
-/* تثبيت أو تعديل على كل حصص الفصل بضغطة واحدة */
-const fuAlls=D=>D.alls||['',D.all];
-const FUK={n:'لم ترصد الغياب',e:'يوجد تعديل'};
-function fuMsg(D,sl,t,k){const w=`غياب فصل ${sl.c} للحصة ${FUP[sl.p-1]||sl.p}${D.date===today()?'':' ليوم '+D.day+' '+hd(D.date)} في منصة مدرستي`;
- return`السلام عليكم ورحمة الله وبركاته\nالأستاذة/ ${t}\n${k==='e'?'نأمل مراجعة '+w+' وتعديله.':'نأمل رصد '+w+'.'}\nشاكرين تعاونك.`}
-async function fuSent(){const sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const act=D.acts[0];if(D.log.some(x=>x.p===sl.p&&x.c===sl.c&&x.a===act))return;
- try{S.fuD=await run('fuMark',S.u,S.p,D.date,sl.p,sl.c,act,true);toast('سُجّل التنبيه ✓');refresh()}catch(e){toast(emsg(e))}}
-async function fuPoll(){const d=S.fuD;if(!d||S.fuSel)return;try{const r=await run('fuDay',S.u,S.p,d.date);if(S.tab==='fu'&&!S.fuSel&&S.fuD===d&&S.fuDate===d.date){S.fuD=r;const w=document.querySelector('.fuw'),x=w?w.scrollLeft:0;refresh();const n=document.querySelector('.fuw');if(n)n.scrollLeft=x}}catch(e){}}
+async function loadFu(){S.fuDate=S.fuDate||wkSel('fu').from;S.fuSel=null;S.fuPick=null;S.fuSure=null;S.fuD=null;refresh();try{S.fuD=await run('fuDay',S.u,S.p,S.fuDate);refresh()}catch(e){toast(emsg(e))}}
+/* معلمة الحصة غائبة: تُدخل المسؤولة الغياب بدلًا عنها */
+const fuNeed=(D,t)=>(D.absent||[]).includes(t);
+const FUI={bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',ok:'<path d="M5 13l4 4 10-11"/>',edit:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',add:'<path d="M12 5v14M5 12h14"/>',all:'<path d="M2 13l4 4 8-9M11 16l1 1 9-10"/>',off:'<circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6M16 15l5 5M21 15l-5 5"/>',pick:'<rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3 3"/><path d="M8 12l3 3 5-6"/>'};
+const FUCO=['#a45b00','#1d7a4c','#C0472F','#3E6FB8'],FUIC=['bell','ok','edit','add'],FUSH=['تنبيه','تثبيت','تعديل','إدخال غياب'];
+const fuCells=D=>{const o=[];Object.keys(D.sched).forEach(p=>D.classes.forEach(c=>{if(D.sched[p][c])o.push([p,c])}));return o};
+const fuHas=(D,x,a)=>D.log.some(l=>l.p===x[0]&&l.c===x[1]&&l.a===a);
+const fuPicked=()=>Object.keys(S.fuPick||{}).map(k=>k.split('|'));
+function fuTb(D){const b=(a,x,i,co,t)=>`<button data-act="${a}" ${x}><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:${co}">${FUI[i]}</svg><span>${t}</span></button>`;
+ if(S.fuPick){const n=fuPicked().length;return`<div class="futb"><div class="fuic">${D.acts.map((a,i)=>b('fubulk',`data-a="${i}"`,FUIC[i],FUCO[i],S.fuSure==='p'+i?'إلغاء؟':FUSH[i])).join('')}</div><div class="fupk"><span>${n?`المحدد: <b>${n}</b>`:'اضغطي الحصص، أو اسم الفصل، أو رقم الحصة'}</span><button data-act="fupickx">إلغاء التحديد ✕</button></div></div>`}
+ const all=fuCells(D),lb=(i,t)=>S.fuSure!=='a'+i?t:all.every(x=>fuHas(D,x,D.acts[i]))?'إلغاء الكل؟':'متأكدة؟',na=all.filter(x=>fuNeed(D,D.sched[x[0]][x[1]])).length;
+ return`<div class="futb"><div class="fuic">${b('fuall','data-a="1"','all',FUCO[1],lb(1,'تثبيت للكل'))}${b('fuall','data-a="2"','edit',FUCO[2],lb(2,'تعديل للكل'))}${b('fuabs','','off','#534AB7',na?`الغائبات (${na})`:'الغائبات')}${b('fupick','','pick','#2F5486','تحديد')}</div></div>`}
+/* يعيد الرسم مع بقاء الجدول في مكانه */
+function fuRef(){const w=document.querySelector('.fuw'),x=w?w.scrollLeft:0;refresh();const n=document.querySelector('.fuw');if(n)n.scrollLeft=x}
+async function fuBulk(cells,i,k){const D=S.fuD,act=D.acts[i],on=!cells.every(x=>fuHas(D,x,act));
+ if((k[0]==='a'||!on)&&S.fuSure!==k){S.fuSure=k;fuRef();return}
+ S.fuSure=null;const n=cells.filter(x=>fuHas(D,x,act)!==on).length;
+ try{S.fuD=await run('fuMark',S.u,S.p,D.date,cells,act,on);S.fuPick=null;toast(on?'تم التسجيل: '+act+' ('+n+') ✓':'أُلغي: '+act+' ('+n+')')}catch(e){toast(emsg(e))}fuRef()}
+function fuFlip(cells){const P=S.fuPick;if(!P||!cells.length)return;S.fuSure=null;const f=cells.every(x=>P[x.join('|')]);cells.forEach(x=>{if(f)delete P[x.join('|')];else P[x.join('|')]=1});fuRef()}
+async function fuPoll(){const d=S.fuD;if(!d||S.fuSel)return;try{const r=await run('fuDay',S.u,S.p,d.date);if(S.tab==='fu'&&!S.fuSel&&S.fuD===d&&S.fuDate===d.date){S.fuD=r;fuRef()}}catch(e){}}
 function fuDyn(){const D=S.fuD;if(!D)return'<p class="note">جارٍ التحميل…</p>';
  const c=D.cfg,pers=Object.keys(D.sched).map(Number).sort((a,b)=>a-b);
  if(!pers.length)return'<div class="card"><b>لم يُضف جدول حصص لهذا اليوم.</b><p class="note">يُضاف الجدول في صفحة «جدول الحصص» بملف قوقل.</p></div>'+fuSet();
@@ -953,28 +965,20 @@ function fuDyn(){const D=S.fuD;if(!D)return'<p class="note">جارٍ التحم�
   if(x){cur=x.p;const at=x.s+c.alert;ban=x.p>1?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)}`:m>=at?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · حان وقت التنبيه (${hhmm(at)})`:`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · التنبيه بعد ${at-m} دقيقة`}
   else{const b=T.find(x=>x.p===c.brAfter);if(b&&c.brLen&&m>=b.e&&m<b.e+c.brLen)ban='الفسحة الآن'}}
  const L={};D.log.forEach(x=>{L[x.p+'|'+x.c+'|'+x.a]=x});
- const rows=D.classes.map(cl=>`<tr><td class="cl">${esc(fuCl(cl))}</td>${T.map(x=>{const t=(D.sched[x.p]||{})[cl];if(!t)return'<td class="e">—</td>';const nd=fuNeed(D,x.p,t),dn=nd&&L[x.p+'|'+cl+'|'+nd.a];
-  return`<td class="fc ${x.p===cur?'cur':''} ${nd?'ab':''}" data-act="fucell" data-p="${x.p}" data-c="${esc(cl)}"><span class="n">${esc(fuShort(t))}</span><span class="fud">${D.acts.map((a,i)=>`<i class="${L[x.p+'|'+cl+'|'+a]||((i===1||i===2)&&L[D.allP+'|'+cl+'|'+fuAlls(D)[i-1]])?FUC[i]:''}"></i>`).join('')}</span>${nd?`<span class="mv ${dn?'ok':''}">${dn?'✓ تم':nd.l}</span>`:''}</td>`}).join('')}</tr>`).join('');
- let h=(ban?`<div class="fub">${esc(ban)}</div>`:'')+`<div class="scroll fuw"><table class="fut"><thead><tr><th>الفصل</th>${T.map(x=>`<th class="${x.p===cur?'cur':''}">${x.p}<br><small>${hhmm(x.s)}</small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ const rows=D.classes.map(cl=>`<tr><td class="cl" data-act="furow" data-c="${esc(cl)}">${esc(fuCl(cl))}</td>${T.map(x=>{const t=(D.sched[x.p]||{})[cl];if(!t)return'<td class="e">—</td>';const nd=fuNeed(D,t),dn=nd&&L[x.p+'|'+cl+'|'+D.acts[3]];
+  return`<td class="fc ${x.p===cur?'cur':''} ${nd?'ab':''} ${S.fuPick&&S.fuPick[x.p+'|'+cl]?'pk':''}" data-act="fucell" data-p="${x.p}" data-c="${esc(cl)}"><span class="n">${esc(fuShort(t))}</span><span class="fud">${D.acts.map((a,i)=>`<i class="${L[x.p+'|'+cl+'|'+a]?FUC[i]:''}"></i>`).join('')}</span>${nd?`<span class="mv ${dn?'ok':''}">${dn?'✓ تم':esc(D.acts[3])}</span>`:''}</td>`}).join('')}</tr>`).join('');
+ let h=(ban?`<div class="fub">${esc(ban)}</div>`:'')+fuTb(D)+`<div class="scroll fuw"><table class="fut"><thead><tr><th>الفصل</th>${T.map(x=>`<th class="${x.p===cur?'cur':''}" data-act="fucol" data-p="${x.p}">${x.p}<br><small>${hhmm(x.s)}</small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
  <div class="fulg">${D.acts.map((a,i)=>`<span><i style="background:${['#E0A526','#1d7a4c','#C0472F','#3E6FB8'][i]}"></i>${esc(a)}</span>`).join('')}</div><p class="note">المعلمة ترصد الحصة الأولى، والمنصة تعبّي باقي الحصص تلقائيًا. اضغطي على أي خانة لفتح أزرارها.</p>`;
  if(S.fuSel){const sl=S.fuSel,t=(D.sched[sl.p]||{})[sl.c];if(t){
   h+=`<div class="fudim" data-act="fuclose"></div><div class="fusheet"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h3>الحصة ${FUP[sl.p-1]||sl.p} · ${esc(sl.c)}</h3><button class="ghost" data-act="fuclose" aria-label="إغلاق">✕</button></div><div class="sub">المعلمة: ${esc(t)} · ${esc(D.day)} ${esc(hd(D.date))}</div>
-  ${(()=>{const nd=fuNeed(D,sl.p,t),k=S.fuKind||'n',ph=(D.phones||{})[t]||'',ms=fuMsg(D,sl,t,k);
-   const btn=(a,i,lab,cls)=>{const e=L[sl.p+'|'+sl.c+'|'+a];return`<button class="fuab ${e?'done':cls||''}" data-act="fumark" data-a="${i}"><span>${e?'✓ ':''}${esc(lab||a)}</span></button>`};
-   const al=L[sl.p+'|'+sl.c+'|'+D.acts[0]];
-   let o='';
-   if(nd)o+=`<p class="note" style="color:#534AB7;font-weight:700">المعلمة غائبة اليوم: أدخلي الغياب بدلًا عنها في منصة مدرستي، ثم اضغطي «إدخال غياب».</p>`;
-   const en=()=>btn(D.acts[3],3,'',nd?'mvb':'');if(nd)o+=en();
-   if(!nd)o+=`<b>تنبيه معلمة</b><div class="fuk">${(+sl.p===1?['n','e']:['e']).map(x=>`<button class="${k===x?'on':''}" data-act="fukind" data-k="${x}" aria-pressed="${k===x}">${FUK[x]}</button>`).join('')}</div><div class="fum">${esc(ms)}</div><a class="fuab wa" data-act="fuwa" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(ms)}"><span>إرسال بالواتساب</span><small>${ph?'':'اختاري المحادثة'}</small></a>`;
-   if(al)o+=btn(D.acts[0],0);
-      return o+[1,2].map(i=>btn(D.acts[i],i)).join('')+(!nd&&(+sl.p===1||L[sl.p+'|'+sl.c+'|'+D.acts[3]])?en():'')+(fuAlls(D).filter(Boolean).length?`<b>كل حصص ${esc(sl.c)}</b><div style="height:6px"></div>`:'')+fuAlls(D).map((a,i)=>{if(!a)return'';const ea=L[D.allP+'|'+sl.c+'|'+a];return`<button class="fuab ${ea?'done':''}" data-act="fumark" data-a="all${i}"><span>${ea?'✓ ':''}${esc(a)}</span></button>`}).join('')})()}
+  ${fuNeed(D,t)?'<p class="note" style="color:#534AB7;font-weight:700">المعلمة غائبة اليوم: أدخلي الغياب بدلًا عنها في منصة مدرستي، ثم اضغطي «إدخال غياب».</p>':''}${D.acts.map((a,i)=>{const e=L[sl.p+'|'+sl.c+'|'+a];return`<button class="fuab ${e?'done':i===3&&fuNeed(D,t)?'mvb':''}" data-act="fumark" data-a="${i}"><span>${e?'✓ ':''}${esc(a)}</span></button>`}).join('')}
   <div class="note" style="text-align:center">خطأ في الضغط؟ اضغطي الزر المسجَّل مرة أخرى لإلغائه.</div></div>`}}
  return h+fuSet()}
 function fuSet(){if(!me().admin||!S.fuD)return'';const c=S.fuD.cfg;
  return`<details class="card noprint" style="margin-top:12px"><summary><b>إعدادات أوقات الحصص</b></summary><div class="form" style="margin-top:10px"><label>بداية الدوام<input type="time" id="fus1" value="${esc(c.start.length===4?'0'+c.start:c.start)}"></label><label>مدة الحصة (دقيقة)<input type="number" inputmode="numeric" id="fus2" value="${c.dur}"></label><label>الفسحة بعد الحصة رقم<input type="number" inputmode="numeric" id="fus3" value="${c.brAfter}"></label><label>مدة الفسحة (دقيقة)<input type="number" inputmode="numeric" id="fus4" value="${c.brLen}"></label><label>التنبيه بعد (دقيقة من بداية الحصة)<input type="number" inputmode="numeric" id="fus5" value="${c.alert}"></label><button data-act="fusave">حفظ الأوقات</button></div></details>`}
 async function fuSaveCfg(b){b.disabled=true;try{const c=await run('fuSetting',S.u,S.p,{start:$('#fus1').value,dur:$('#fus2').value,brAfter:$('#fus3').value,brLen:$('#fus4').value,alert:$('#fus5').value});S.fuD.cfg=c;toast('تم حفظ الأوقات ✓');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
-async function fuDo(b){const a=b.dataset.a,sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const all=a.indexOf('all')===0,act=all?fuAlls(D)[+a.slice(3)]:D.acts[+a],on=!D.log.some(x=>x.p===(all?D.allP:sl.p)&&x.c===sl.c&&x.a===act);b.disabled=true;
- try{S.fuD=await run('fuMark',S.u,S.p,D.date,sl.p,sl.c,act,on);toast(on?'تم التسجيل ✓':'أُلغي التسجيل');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
+async function fuDo(b){const sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const act=D.acts[+b.dataset.a],c=[sl.p,sl.c],on=!fuHas(D,c,act);b.disabled=true;
+ try{S.fuD=await run('fuMark',S.u,S.p,D.date,[c],act,on);toast(on?'تم التسجيل ✓':'أُلغي التسجيل');fuRef()}catch(e){b.disabled=false;toast(emsg(e))}}
 
 /* ---------- تقارير المتابعة ---------- */
 function fuRepStatic(){return'<h2 class="noprint">تقارير متابعة الرصد</h2>'}
@@ -994,8 +998,9 @@ function fuRepBody(R){const A=R.acts,ttl={d:'يومي',w:'أسبوعي',m:'شه�
  const tot=A.map(a=>R.rows.filter(x=>x.a===a).length);
  const st=hrStats(A.map((a,i)=>[tot[i],a])).replace('class="hrst"','class="hrst" style="grid-template-columns:repeat('+(A.length>4?3:4)+',minmax(0,1fr))"');
  let body;
- if(R.mode==='d'){const cs=S.classes,W={},L=[];R.rows.forEach(x=>{const k=x.c+'|'+x.a;if(!x.all)return L.push({...x,n:1});if(W[k])return void W[k].n++;L.push(W[k]={...x,p:'الكل',t:'—',n:1})});L.sort((a,b)=>cs.indexOf(a.c)-cs.indexOf(b.c)||A.indexOf(a.a)-A.indexOf(b.a)||a.p-b.p);
-  body=`<table class="stt fut"><thead><tr><th>م</th><th>الفصل</th><th>الحصة</th><th>المعلمة</th><th>الإجراء</th><th>العدد</th></tr></thead><tbody>${L.length?L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(fuCl(x.c))}</td><td>${esc(x.p)}</td><td>${esc(x.t)}</td><td>${esc(x.a)}</td><td>${x.n}</td></tr>`).join(''):'<tr><td colspan="6">لا يوجد تسجيل في هذا اليوم</td></tr>'}</tbody></table>`}
+ if(R.mode==='d'){const nm=a=>{const T={};R.rows.filter(x=>x.a===a&&x.t&&x.t!=='—').forEach(x=>T[x.t]=(T[x.t]||0)+1);return Object.keys(T).sort((x,y)=>x.localeCompare(y,'ar')).map(t=>esc(fuShort(t))+' ('+T[t]+')').join('، ')},al=nm(A[0]),en=nm(A[3]);
+  body=`<table class="stt fut"><thead><tr><th>الفصل</th>${A.map(a=>`<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${S.classes.map(c=>`<tr><td class="n2">${esc(fuCl(c))}</td>${A.map(a=>{const n=R.rows.filter(x=>x.c===c&&x.a===a).length;return`<td>${n||'<span style="color:#9aa6bf">0</span>'}</td>`}).join('')}</tr>`).join('')}<tr class="tot"><th>الإجمالي</th>${tot.map(n=>`<td>${n}</td>`).join('')}</tr></tbody></table>
+  ${al||en?`<div class="hrnote">${al?`<b>المعلمات اللاتي نُبّهن (عدد الحصص):</b> ${al}`:''}${al&&en?'<br>':''}${en?`<b>أُدخل الغياب بدلًا عنهن (عدد الحصص):</b> ${en}`:''}</div>`:''}`}
  else{const days=schoolDays(R.from,R.to).filter(d=>d<=today());
   body=`<table class="stt fut wm"><thead><tr><th>اليوم</th><th>التاريخ</th>${A.map(a=>`<th>${esc(a)}</th>`).join('')}</tr></thead><tbody>${days.map(d=>`<tr><td class="n2">${DAYN[pd(d).getDay()]}</td><td>${esc(hnum(d))}<br><small>${esc(gsh(d))}</small></td>${A.map(a=>{const n=R.rows.filter(x=>x.d===d&&x.a===a).length;return`<td>${n||'<span style="color:#9aa6bf">0</span>'}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${2+A.length}">لا توجد أيام</td></tr>`}<tr class="tot"><th colspan="2">الإجمالي</th>${tot.map(n=>`<td>${n}</td>`).join('')}</tr></tbody></table>`}
  return LAND+`<div class="sp el hrg fug">${hrHead('تقرير متابعة رصد غياب الطالبات ('+ttl+')',esc(R.label))}${st}${body}${hrSig(R)}</div>`}
@@ -1049,10 +1054,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
  case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
- case'fucell':S.fuSel={p:b.dataset.p,c:c};S.fuKind=+b.dataset.p===1?'n':'e';refresh();break;
- case'fukind':S.fuKind=b.dataset.k;refresh();break;
- case'fuwa':setTimeout(fuSent,300);break;
- case'fuclose':S.fuSel=null;refresh();break;
+ case'fucell':if(S.fuPick)fuFlip([[b.dataset.p,c]]);else{S.fuSure=null;S.fuSel={p:b.dataset.p,c:c};fuRef()}break;
+ case'furow':fuFlip(fuCells(S.fuD).filter(x=>x[1]===c));break;
+ case'fucol':fuFlip(fuCells(S.fuD).filter(x=>x[0]===b.dataset.p));break;
+ case'fupick':S.fuSure=null;S.fuPick={};fuRef();break;
+ case'fupickx':S.fuSure=null;S.fuPick=null;fuRef();break;
+ case'fuabs':{const D=S.fuD,A=fuCells(D).filter(x=>fuNeed(D,D.sched[x[0]][x[1]]));S.fuSure=null;if(!A.length){fuRef();toast('لا توجد معلمات غائبات مسجّلات لهذا اليوم');break}S.fuPick={};fuFlip(A);break}
+ case'fuall':fuBulk(fuCells(S.fuD),+b.dataset.a,'a'+b.dataset.a);break;
+ case'fubulk':{const P=fuPicked();if(!P.length){toast('حددي حصة واحدة على الأقل');break}fuBulk(P,+b.dataset.a,'p'+b.dataset.a);break}
+ case'fuclose':S.fuSel=null;fuRef();break;
  case'fumark':fuDo(b);break;
  case'fusave':fuSaveCfg(b);break;
  case'furm':S.fuRm=b.dataset.m;S.fuR=null;S.fuRv=null;refresh();break;
@@ -1073,7 +1083,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('wksel')){const k=t.dataset.k,st=wkSt(k);st.w=+t.value;const w=wkWeeks()[st.w];st.d=(schoolDay()>=w.from&&schoolDay()<=w.to)?schoolDay():w.from;(WKCB[k]||refresh)();refresh();return}if(t.id==='gmo'){S.g.mi=+t.value;loadAbs();return}if(t.id==='gcf'){S.g.cf=t.value;refresh();return}if(t.id==='hrdate'&&t.value){S.hrDate=t.value;S.hrOpen=null;loadHr()}if(t.id==='hrty'){hrRepUI();S.hrR=null;refresh()}if(t.id==='eldate'&&t.value){S.elDate=t.value;loadEl()}if(t.id==='elty'){elRepUI();S.elR=null;refresh()}if(t.id==='elmo'||t.id==='elf'||t.id==='elt'||t.id==='elsem'||t.id==='elnotes'){S.elR=null;refresh()}if(t.id==='xdate'&&t.value){S.xdate=t.value;S.xcls=null;loadExc()}if(t.classList&&t.classList.contains('xk')){t.closest('.xrow').classList.toggle('on',t.checked)}if(t.id==='rtype'){const w=t.value==='wk'||t.value==='dy';$('#rwkl').textContent=t.value==='dy'?'اليوم':'أي يوم من الأسبوع';$('#rwkw').style.display=w?'':'none';$('#rperw').style.display=w?'none':'';if(w){$('#rfw').style.display=$('#rtw').style.display='none'}}if(t.id==='rper'){const c=t.value==='c';$('#rfw').style.display=$('#rtw').style.display=c?'':'none'}if(t.id==='rtype'||t.id==='rper'||t.id==='rcls'){S.rep=null;refresh()}if((t.id==='adate'||t.id==='ddate')&&t.value){S.date=t.value;S.cls=null;S.draft=null;loadDay()}});
 let xqt;document.addEventListener('input',e=>{if(e.target.id==='gq'){S.g.q=e.target.value;const r=$('#gres');if(r)r.innerHTML=ghResults();return}if(e.target.id==='hrq'){const q=hnorm(e.target.value);document.querySelectorAll('.hrr').forEach(r=>r.style.display=!q||r.dataset.n.indexOf(q)>-1?'':'none')}if(e.target.classList&&e.target.classList.contains('eln')&&S.elW)S.elW.notes[e.target.dataset.t]=e.target.value;if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lu'))doLogin($('#lu').value.trim(),$('#lp').value.trim())});
-setInterval(()=>{if(S.me&&S.tab==='fu'&&!S.fuSel&&S.fuD&&document.visibilityState==='visible')refresh()},30000);
+setInterval(()=>{if(S.me&&S.tab==='fu'&&!S.fuSel&&S.fuD&&document.visibilityState==='visible')fuRef()},30000);
 setInterval(()=>{if(S.me&&S.tab==='fu'&&document.visibilityState==='visible')fuPoll()},60000);
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
 
