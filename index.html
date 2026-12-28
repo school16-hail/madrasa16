@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الابتدائية السادسة عشر</title>
+<title>رَصْد — الابتدائية السادسة عشر</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مدرستي ١٦">
+<meta name="apple-mobile-web-app-title" content="رَصْد">
 <script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -237,7 +237,7 @@ table.fut td.cl{background:#EEF2F9;font-weight:800;color:#1F3864}table.fut th.cu
 table.fut td.fc{cursor:pointer}table.fut td.e{color:#9aa6bf}
 table.fut td .n{display:block;font-weight:700;line-height:1.3;font-size:11.5px}
 .fud{display:flex;gap:3px;justify-content:center;margin-top:4px}.fud i{width:10px;height:10px;border-radius:3px;border:1px solid #b6c0d3;background:#fff;display:block}
-.fud i.y{background:#E0A526;border-color:#E0A526}.fud i.b{background:#3E6FB8;border-color:#3E6FB8}.fud i.o{background:#C0472F;border-color:#C0472F}.fud i.g{background:#1d7a4c;border-color:#1d7a4c}
+.fud i.y{background:#E0A526;border-color:#E0A526}.fud i.b{padding:0;border-radius:3px;background:#3E6FB8;border-color:#3E6FB8}.fud i.o{background:#C0472F;border-color:#C0472F}.fud i.g{background:#1d7a4c;border-color:#1d7a4c}
 .fulg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:8px 0}.fulg span{display:flex;align-items:center;gap:4px}.fulg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .fudim{position:fixed;inset:0;background:rgba(20,32,58,.4);z-index:900}
 .fusheet{position:fixed;inset-inline:0;bottom:0;z-index:901;background:#fff;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
@@ -245,6 +245,11 @@ table.fut td .n{display:block;font-weight:700;line-height:1.3;font-size:11.5px}
 .fuab{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:12px;min-height:52px;padding:8px 14px;margin-bottom:8px;font-weight:800;font-size:16px}
 .fuab small{font-weight:500;font-size:12.5px;color:var(--mut)}.fuab.wa{background:#1A7F45;border-color:#1A7F45;color:#fff}.fuab.wa small{color:#d6f3e2}
 .fuab.done{background:#1d7a4c14;border-color:var(--ok);color:var(--ok)}.fuab.done small{color:var(--ok)}
+.fut td.ab{background:#EEEDFE!important}.fut .mv{display:inline-block;margin-top:4px;background:#534AB7;color:#fff;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:700;white-space:nowrap}.fut .mv.ok{background:#1d7a4c}
+.fuab.mvb{background:#534AB7;border-color:#534AB7;color:#fff}.fuab.mvb small{color:#e3e0ff}
+.fuk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}.fuk button{background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:0 6px;font-size:14px}.fuk button.on{background:#FFF1D9;border-color:#E0A526;color:#7A4F0B}
+.fum{background:#EAF6EE;color:#14361f;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.7;margin-bottom:8px;white-space:pre-line}
+a.fuab{text-decoration:none}.fusheet{max-height:92vh;overflow-y:auto}
 .fug .fut{font-size:14px}.fug .fut td,.fug .fut th{padding:6px 5px;font-size:14px;min-width:0}.fug .fut td.n2{font-weight:700}
 @media print{.fug .fut td,.fug .fut th{padding:2.5px 4px;font-size:12px}.fug .fut tr{break-inside:avoid}.fudim,.fusheet{display:none!important}}
 </style>
@@ -254,13 +259,13 @@ table.fut td .n{display:block;font-weight:700;line-height:1.3;font-size:11.5px}
 <div class="busy" id="busy"></div>
 <header class="top"><div class="in">
  <div class="brand">
-  <div><h1>الابتدائية السادسة عشر</h1><p id="dt"></p></div>
+  <div><h1>رَصْد</h1><p>الابتدائية السادسة عشر</p><p id="dt"></p></div>
   <div class="who" id="who"></div>
  </div>
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
-<div id="ver">نسخة التطبيق 43</div>
+<div id="ver">نسخة التطبيق 47</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -302,7 +307,7 @@ const allStu=()=>S.classes.flatMap(c=>(S.students[c]||[]).map(n=>({n,c,v:n+' —
 
 /* ---------- login ---------- */
 function loginView(){document.body.classList.add('out');verSet();$('#nav').innerHTML='';$('#who').innerHTML='';
- $('#view').innerHTML=`<div class="login"><div class="lg"><h2>الابتدائية السادسة عشر</h2><p class="note" style="margin:0">أهلًا بك، سجّلي دخولك للمتابعة</p></div><div class="card"><label>اسم المستخدم<input id="lu" placeholder="اسم المستخدم" autocomplete="username"></label><label>كلمة المرور<input id="lp" type="password" placeholder="••••••••" autocomplete="current-password"></label><button data-act="login">دخول</button></div></div>`}
+ $('#view').innerHTML=`<div class="login"><div class="lg"><h2 style="font-size:40px">رَصْد</h2><b>الابتدائية السادسة عشر</b><p class="note" style="margin:0">أهلًا بك، سجّلي دخولك للمتابعة</p></div><div class="card"><label>اسم المستخدم<input id="lu" placeholder="اسم المستخدم" autocomplete="username"></label><label>كلمة المرور<input id="lp" type="password" placeholder="••••••••" autocomplete="current-password"></label><button data-act="login">دخول</button></div></div>`}
 async function doLogin(u,p,silent){try{const r=await run('login',u,p);S.u=u;S.p=p;S.me=r.me;S.rcPend=r.rcPending||0;rcTheme();S.classes=r.classes;S.students=r.students;S.owners=r.owners||{};S.phones=r.phones||{};S.principal=r.principal||'';S.pphone=r.principalPhone||'';S.date=r.today;S.cfg=r.cfg||{thr:3,sem:r.today};
  try{localStorage.setItem('m16',JSON.stringify({u,p}))}catch(e){}
  $('#stl').innerHTML=allStu().map(s=>`<option value="${esc(s.v)}"></option>`).join('');await loadDay();mount()}catch(e){if(!silent)toast(emsg(e));loginView()}}
@@ -883,33 +888,50 @@ function stuDyn(){const t=STU_G.map(g=>({g,tb:stuTabs(g)})).filter(x=>x.tb.lengt
 
 /* ---------- متابعة رصد المعلمات ---------- */
 const FUP=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
-const FUC=['y','b','o','g'];
+const FUC=['y','g','o','b'];
 const fuShort=t=>{const w=String(t).split(' ');return w.length>2?w[0]+' '+w[w.length-1]:t};
 const fuCl=c=>{const g=c.split(' ');const i=ORD.indexOf(g[0]);return i<0?c:(i+1)+' '+g[1]};
 function fuTimes(c,n){const a=c.start.split(':').map(Number);let t=a[0]*60+a[1];const o=[];for(let p=1;p<=n;p++){o.push({p:p,s:t,e:t+c.dur});t+=c.dur;if(p===c.brAfter)t+=c.brLen}return o}
 function fuStatic(){return'<h2>متابعة رصد المعلمات</h2>'}
 async function loadFu(){S.fuDate=S.fuDate||wkSel('fu').from;S.fuSel=null;S.fuD=null;refresh();try{S.fuD=await run('fuDay',S.u,S.p,S.fuDate);refresh()}catch(e){toast(emsg(e))}}
+/* معلمة الحصة الأولى غائبة: تُدخل المسؤولة الغياب بدلًا عنها (باقي الحصص تعبّيها المنصة) */
+const fuNeed=(D,p,t)=>+p===1&&(D.absent||[]).includes(t)?{l:D.acts[3],a:D.acts[3]}:null;
+const FUK={n:'لم ترصد الغياب',e:'يوجد تعديل'};
+function fuMsg(D,sl,t,k){const w=`غياب فصل ${sl.c} للحصة ${FUP[sl.p-1]||sl.p}${D.date===today()?'':' ليوم '+D.day+' '+hd(D.date)} في منصة مدرستي`;
+ return`السلام عليكم ورحمة الله وبركاته\nالأستاذة/ ${t}\n${k==='e'?'نأمل مراجعة '+w+' وتعديله.':'نأمل رصد '+w+'.'}\nشاكرين تعاونك.`}
+async function fuSent(){const sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const act=D.acts[0];if(D.log.some(x=>x.p===sl.p&&x.c===sl.c&&x.a===act))return;
+ try{S.fuD=await run('fuMark',S.u,S.p,D.date,sl.p,sl.c,act,true);toast('سُجّل التنبيه بوقته ✓');refresh()}catch(e){toast(emsg(e))}}
+async function fuPoll(){const d=S.fuD;if(!d||S.fuSel)return;try{const r=await run('fuDay',S.u,S.p,d.date);if(S.tab==='fu'&&!S.fuSel&&S.fuD===d&&S.fuDate===d.date){S.fuD=r;const w=document.querySelector('.fuw'),x=w?w.scrollLeft:0;refresh();const n=document.querySelector('.fuw');if(n)n.scrollLeft=x}}catch(e){}}
 function fuDyn(){const D=S.fuD;if(!D)return'<p class="note">جارٍ التحميل…</p>';
  const c=D.cfg,pers=Object.keys(D.sched).map(Number).sort((a,b)=>a-b);
  if(!pers.length)return'<div class="card"><b>لم يُضف جدول حصص لهذا اليوم.</b><p class="note">يُضاف الجدول في صفحة «جدول الحصص» بملف قوقل.</p></div>'+fuSet();
  const n=Math.max(...pers),T=fuTimes(c,n),isT=D.date===today();let cur=0,ban='';
  if(isT){const d=new Date(),m=d.getHours()*60+d.getMinutes(),x=T.find(x=>m>=x.s&&m<x.e);
-  if(x){cur=x.p;const at=x.s+c.alert;ban=m>=at?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · حان وقت التنبيه (${hhmm(at)})`:`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · التنبيه بعد ${at-m} دقيقة`}
+  if(x){cur=x.p;const at=x.s+c.alert;ban=x.p>1?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)}`:m>=at?`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · حان وقت التنبيه (${hhmm(at)})`:`الحصة ${FUP[x.p-1]} بدأت ${hhmm(x.s)} · التنبيه بعد ${at-m} دقيقة`}
   else{const b=T.find(x=>x.p===c.brAfter);if(b&&c.brLen&&m>=b.e&&m<b.e+c.brLen)ban='الفسحة الآن'}}
  const L={};D.log.forEach(x=>{L[x.p+'|'+x.c+'|'+x.a]=x});
- const rows=D.classes.map(cl=>`<tr><td class="cl">${esc(fuCl(cl))}</td>${T.map(x=>{const t=(D.sched[x.p]||{})[cl];if(!t)return'<td class="e">—</td>';
-  return`<td class="fc ${x.p===cur?'cur':''}" data-act="fucell" data-p="${x.p}" data-c="${esc(cl)}"><span class="n">${esc(fuShort(t))}</span><span class="fud">${D.acts.map((a,i)=>`<i class="${L[x.p+'|'+cl+'|'+a]?FUC[i]:''}"></i>`).join('')}</span></td>`}).join('')}</tr>`).join('');
+ const rows=D.classes.map(cl=>`<tr><td class="cl">${esc(fuCl(cl))}</td>${T.map(x=>{const t=(D.sched[x.p]||{})[cl];if(!t)return'<td class="e">—</td>';const nd=fuNeed(D,x.p,t),dn=nd&&L[x.p+'|'+cl+'|'+nd.a];
+  return`<td class="fc ${x.p===cur?'cur':''} ${nd?'ab':''}" data-act="fucell" data-p="${x.p}" data-c="${esc(cl)}"><span class="n">${esc(fuShort(t))}</span><span class="fud">${D.acts.map((a,i)=>`<i class="${L[x.p+'|'+cl+'|'+a]||(i===2&&L[D.allP+'|'+cl+'|'+D.all])?FUC[i]:''}"></i>`).join('')}</span>${nd?`<span class="mv ${dn?'ok':''}">${dn?'✓ تم':nd.l}</span>`:''}</td>`}).join('')}</tr>`).join('');
  let h=(ban?`<div class="fub">${esc(ban)}</div>`:'')+`<div class="scroll fuw"><table class="fut"><thead><tr><th>الفصل</th>${T.map(x=>`<th class="${x.p===cur?'cur':''}">${x.p}<br><small>${hhmm(x.s)}</small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
- <div class="fulg">${D.acts.map((a,i)=>`<span><i style="background:${['#E0A526','#3E6FB8','#C0472F','#1d7a4c'][i]}"></i>${esc(a)}</span>`).join('')}</div><p class="note">اضغطي على أي خانة لفتح أزرارها.</p>`;
+ <div class="fulg">${D.acts.map((a,i)=>`<span><i style="background:${['#E0A526','#1d7a4c','#C0472F','#3E6FB8'][i]}"></i>${esc(a)}</span>`).join('')}</div><p class="note">المعلمة ترصد الحصة الأولى، والمنصة تعبّي باقي الحصص تلقائيًا. اضغطي على أي خانة لفتح أزرارها.</p>`;
  if(S.fuSel){const sl=S.fuSel,t=(D.sched[sl.p]||{})[sl.c];if(t){
   h+=`<div class="fudim" data-act="fuclose"></div><div class="fusheet"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h3>الحصة ${FUP[sl.p-1]||sl.p} · ${esc(sl.c)}</h3><button class="ghost" data-act="fuclose" aria-label="إغلاق">✕</button></div><div class="sub">المعلمة: ${esc(t)} · ${esc(D.day)} ${esc(hd(D.date))}</div>
-  ${D.acts.map((a,i)=>{const e=L[sl.p+'|'+sl.c+'|'+a];return`<button class="fuab ${e?'done':i===0?'wa':''}" data-act="fumark" data-a="${i}"><span>${e?'✓ ':''}${esc(a)}</span><small>${e?esc(e.time):i===0?'يسجَّل بوقته عند الضغط':''}</small></button>`}).join('')}
+  ${(()=>{const nd=fuNeed(D,sl.p,t),k=S.fuKind||'n',ph=(D.phones||{})[t]||'',ms=fuMsg(D,sl,t,k);
+   const btn=(a,i,lab,cls)=>{const e=L[sl.p+'|'+sl.c+'|'+a];return`<button class="fuab ${e?'done':cls||''}" data-act="fumark" data-a="${i}"><span>${e?'✓ ':''}${esc(lab||a)}</span><small>${e?esc(e.time):''}</small></button>`};
+   const al=L[sl.p+'|'+sl.c+'|'+D.acts[0]];
+   let o='';
+   if(nd)o+=`<p class="note" style="color:#534AB7;font-weight:700">المعلمة غائبة اليوم: أدخلي الغياب بدلًا عنها في منصة مدرستي، ثم اضغطي «إدخال غياب».</p>`;
+   const en=()=>btn(D.acts[3],3,'',nd?'mvb':'');if(nd)o+=en();
+   if(!nd)o+=`<b>تنبيه معلمة</b><div class="fuk">${(+sl.p===1?['n','e']:['e']).map(x=>`<button class="${k===x?'on':''}" data-act="fukind" data-k="${x}" aria-pressed="${k===x}">${FUK[x]}</button>`).join('')}</div><div class="fum">${esc(ms)}</div><a class="fuab wa" data-act="fuwa" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(ms)}"><span>إرسال بالواتساب</span><small>${ph?'يسجَّل بوقته':'اختاري المحادثة'}</small></a>`;
+   if(al)o+=btn(D.acts[0],0);
+   const ea=L[D.allP+'|'+sl.c+'|'+D.all];
+   return o+[1,2].map(i=>btn(D.acts[i],i)).join('')+`<button class="fuab ${ea?'done':''}" data-act="fumark" data-a="all"><span>${ea?'✓ ':''}${esc(D.all)}</span><small>${ea?esc(ea.time):esc(sl.c)}</small></button>`+(!nd&&(+sl.p===1||L[sl.p+'|'+sl.c+'|'+D.acts[3]])?en():'')})()}
   <div class="note" style="text-align:center">خطأ في الضغط؟ اضغطي الزر المسجَّل مرة أخرى لإلغائه.</div></div>`}}
  return h+fuSet()}
 function fuSet(){if(!me().admin||!S.fuD)return'';const c=S.fuD.cfg;
  return`<details class="card noprint" style="margin-top:12px"><summary><b>إعدادات أوقات الحصص</b></summary><div class="form" style="margin-top:10px"><label>بداية الدوام<input type="time" id="fus1" value="${esc(c.start.length===4?'0'+c.start:c.start)}"></label><label>مدة الحصة (دقيقة)<input type="number" inputmode="numeric" id="fus2" value="${c.dur}"></label><label>الفسحة بعد الحصة رقم<input type="number" inputmode="numeric" id="fus3" value="${c.brAfter}"></label><label>مدة الفسحة (دقيقة)<input type="number" inputmode="numeric" id="fus4" value="${c.brLen}"></label><label>التنبيه بعد (دقيقة من بداية الحصة)<input type="number" inputmode="numeric" id="fus5" value="${c.alert}"></label><button data-act="fusave">حفظ الأوقات</button></div></details>`}
 async function fuSaveCfg(b){b.disabled=true;try{const c=await run('fuSetting',S.u,S.p,{start:$('#fus1').value,dur:$('#fus2').value,brAfter:$('#fus3').value,brLen:$('#fus4').value,alert:$('#fus5').value});S.fuD.cfg=c;toast('تم حفظ الأوقات ✓');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
-async function fuDo(b){const a=+b.dataset.a,sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const act=D.acts[a],on=!D.log.some(x=>x.p===sl.p&&x.c===sl.c&&x.a===act);b.disabled=true;
+async function fuDo(b){const a=b.dataset.a,sl=S.fuSel,D=S.fuD;if(!sl||!D)return;const all=a==='all',act=all?D.all:D.acts[+a],on=!D.log.some(x=>x.p===(all?D.allP:sl.p)&&x.c===sl.c&&x.a===act);b.disabled=true;
  try{S.fuD=await run('fuMark',S.u,S.p,D.date,sl.p,sl.c,act,on);toast(on?'تم التسجيل ✓':'أُلغي التسجيل');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
 
 /* ---------- تقارير المتابعة ---------- */
@@ -928,7 +950,7 @@ async function fuRunRep(){const m=S.fuRm||'d';let from,to,label,v;
  try{const R=await run('fuReport',S.u,S.p,from,to);R.mode=m;R.label=label;S.fuRv=v;S.fuR=R;S.sig={};refresh()}catch(e){toast(emsg(e))}}
 function fuRepBody(R){const A=R.acts,ttl={d:'يومي',w:'أسبوعي',m:'شهري'}[R.mode];
  const tot=A.map(a=>R.rows.filter(x=>x.a===a).length);
- const st=hrStats(A.map((a,i)=>[tot[i],a])).replace('class="hrst"','class="hrst" style="grid-template-columns:repeat(4,minmax(0,1fr))"');
+ const st=hrStats(A.map((a,i)=>[tot[i],a])).replace('class="hrst"','class="hrst" style="grid-template-columns:repeat('+A.length+',minmax(0,1fr))"');
  let body;
  if(R.mode==='d'){const L=[...R.rows].sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
   body=`<table class="stt fut"><thead><tr><th>م</th><th>الوقت</th><th>الحصة</th><th>الفصل</th><th>المعلمة</th><th>الإجراء</th></tr></thead><tbody>${L.length?L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.time)}</td><td>${esc(x.p)}</td><td>${esc(fuCl(x.c))}</td><td>${esc(x.t)}</td><td>${esc(x.a)}</td></tr>`).join(''):'<tr><td colspan="6">لا يوجد تسجيل في هذا اليوم</td></tr>'}</tbody></table>`}
@@ -982,7 +1004,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrmin':{const k=b.dataset.k||'',v=+($(k?'#hrm2':'#hrm')||{}).value||0;if(v<0){toast('اكتبي المدة');break}hrSave(b.dataset.n,'',v,k);break}
  case'hrq':{const i=$('#hrm2');if(i)i.value=b.dataset.v;break}
  case'hrrep':hrRunRep();break;
- case'fucell':S.fuSel={p:b.dataset.p,c:c};refresh();break;
+ case'fucell':S.fuSel={p:b.dataset.p,c:c};S.fuKind=+b.dataset.p===1?'n':'e';refresh();break;
+ case'fukind':S.fuKind=b.dataset.k;refresh();break;
+ case'fuwa':setTimeout(fuSent,300);break;
  case'fuclose':S.fuSel=null;refresh();break;
  case'fumark':fuDo(b);break;
  case'fusave':fuSaveCfg(b);break;
@@ -1005,6 +1029,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classL
 let xqt;document.addEventListener('input',e=>{if(e.target.id==='gq'){S.g.q=e.target.value;const r=$('#gres');if(r)r.innerHTML=ghResults();return}if(e.target.id==='hrq'){const q=hnorm(e.target.value);document.querySelectorAll('.hrr').forEach(r=>r.style.display=!q||r.dataset.n.indexOf(q)>-1?'':'none')}if(e.target.classList&&e.target.classList.contains('eln')&&S.elW)S.elW.notes[e.target.dataset.t]=e.target.value;if(e.target.id==='xq'){clearTimeout(xqt);xqt=setTimeout(()=>{S.xq=e.target.value.trim();refresh()},300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='lu'))doLogin($('#lu').value.trim(),$('#lp').value.trim())});
 setInterval(()=>{if(S.me&&S.tab==='fu'&&!S.fuSel&&S.fuD&&document.visibilityState==='visible')refresh()},30000);
+setInterval(()=>{if(S.me&&S.tab==='fu'&&document.visibilityState==='visible')fuPoll()},60000);
 setInterval(()=>{if(S.me&&!S.draft&&document.visibilityState==='visible'&&['home','today','abs'].includes(S.tab))loadDay()},60000);
 
 let saved=null;try{saved=JSON.parse(localStorage.getItem('m16')||'null')}catch(e){}
