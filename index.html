@@ -282,7 +282,7 @@ a.fuab{text-decoration:none}.fusheet{max-height:92vh;overflow-y:auto}
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
-<div id="ver">نسخة التطبيق 55</div>
+<div id="ver">نسخة التطبيق 56</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -810,11 +810,17 @@ function upDyn(){const D=S.upD;if(!D)return'<p class="note">جارٍ التحم�
  return`<p class="note"><b>${G.length}</b> موظفة · <b>${G.reduce((a,g)=>a+g[1].length,0)}</b> يوم ينتظر الرفع</p>`+G.map(([n,L])=>{const url='https://wa.me/'+(ph[n]||'')+'?text='+encodeURIComponent(upMsg(n,L));
   return`<div class="card upc"><div class="uph"><b>${esc(n)}</b><span class="hrb a">${L.length===1?'يوم':L.length===2?'يومان':L.length<=10?L.length+' أيام':L.length+' يومًا'}</span></div>
   ${L.map(r=>`<div class="upr"><span>${esc(r.t)} · ${DAYN[pd(r.d).getDay()]} ${esc(hnum(r.d))}</span><button class="ghost" data-act="uppick" data-k="${esc(r.id)}">تم الرفع</button></div>${S.upPick===r.id?upTypes(r.id):''}`).join('')}
-  <div class="row" style="margin-top:8px">${upExcluded(n)?'':`<a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a><button class="gold" data-act="hqgo" data-k="qa" data-n="${esc(n)}">مساءلة غياب</button>`}<button data-act="uppick" data-k="all:${esc(n)}">تم رفع الكل</button></div>${S.upPick==='all:'+n?upTypes('all:'+n):''}</div>`}).join('')}
+  <div class="row" style="margin-top:8px">${upExcluded(n)?'':`<a class="btn wa" href="${url}" target="_blank" rel="noopener">واتساب${ph[n]?'':' (اختاري المحادثة)'}</a><button class="gold" data-act="hqgo" data-k="qa" data-n="${esc(n)}">مساءلة غياب</button>`}<button data-act="uppick" data-k="all:${esc(n)}">تم رفع الكل</button></div>${S.upPick==='all:'+n?upTypes('all:'+n):''}${hqPick(n,L)}</div>`}).join('')}
 /* ---------- المساءلات الجاهزة: تُبنى من سجل الدوام مباشرة ولا تُحفظ في الملف ---------- */
 function hqStatic(){return`<h2 class="noprint">المساءلات الجاهزة</h2>`}
 /* أيام الغياب تُضم في نموذج واحد فقط إذا لم يفصل بينها يوم دراسي */
-function hqAbs(){const out=[];upPending().forEach(([n,L])=>{if(upExcluded(n))return;let g=null;L.forEach(r=>{if(g&&r.d>=g.to&&schoolDays(g.to,r.d).length<=2){if(r.d!==g.to){g.to=r.d;g.k++}}else{g={kind:'qa',n,from:r.d,to:r.d,k:1};out.push(g)}})});return out.sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:a.n.localeCompare(b.n))}
+function hqGrp(n,L){const out=[];let g=null;L.forEach(r=>{if(g&&r.d>=g.to&&schoolDays(g.to,r.d).length<=2){if(r.d!==g.to){g.to=r.d;g.k++}}else{g={kind:'qa',n,from:r.d,to:r.d,k:1};out.push(g)}});return out}
+/* اختيار أيام المساءلة من بطاقة الموظفة */
+function hqPick(n,L){const P=S.hqP;if(!P||P.n!==n)return'';const c=L.filter(r=>P.d[r.d]),k=hqGrp(n,c).length;
+ return`<div class="upt"><b>اختاري أيام المساءلة</b><div class="elg">${L.map(r=>`<button class="elc ${P.d[r.d]?'on':''}" data-act="hqday" data-d="${r.d}" aria-pressed="${!!P.d[r.d]}">${P.d[r.d]?'✓ ':''}${DAYN[pd(r.d).getDay()]} ${esc(hs(r.d))}</button>`).join('')}</div>${k>1?`<p class="note" style="margin:0 0 8px">الأيام غير متتالية، فيطلع ${k===2?'نموذجان':k<=10?k+' نماذج':k+' نموذجًا'}.</p>`:''}<div class="row"><button class="gold" data-act="hqrun" ${c.length?'':'disabled'}>فتح المساءلة</button><button class="ghost" data-act="hqdall">${c.length===L.length?'إلغاء التحديد':'تحديد الكل'}</button><button class="ghost" data-act="hqpx">إغلاق</button></div></div>`}
+function hqOpen(k,o){if(!o.length)return;pushNav();S.hqP=null;S.hqGo={k,m:null,n:0,open:o,src:1};S.tab='hrq';mount();scrollTo(0,0)}
+const hqDays=()=>(upPending().find(x=>x[0]===(S.hqP||{}).n)||[0,[]])[1];
+function hqAbs(){const out=[];upPending().forEach(([n,L])=>{if(!upExcluded(n))out.push(...hqGrp(n,L))});return out.sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:a.n.localeCompare(b.n))}
 function hqLate(){const D=S.upD,H=S.hq,mo=hMonths()[H.m||0],G={};if(!mo)return[];D.recs.forEach(r=>{if(r.t||!r.m||r.k==='mid'||r.d<mo.from||r.d>mo.to||upExcluded(r.n))return;const k=r.d+'|'+r.n;(G[k]=G[k]||{kind:'ql',n:r.n,from:r.d,to:r.d,m:0}).m+=r.m});return Object.values(G).filter(x=>x.m>=H.n).sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:a.n.localeCompare(b.n))}
 const hqList=()=>S.hq.k==='qa'?hqAbs():hqLate();
 const hqForm=x=>{const R=Object.assign({},S.upD,{kind:x.kind,who:x.n,from:x.from,to:x.to});return x.kind==='qa'?hrQA(R):hrQL(R)};
@@ -1090,7 +1096,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  case'hrrep':hrRunRep();break;
  case'hqopen':S.hq.open=[hqList()[+b.dataset.i]];S.pdfTip=false;refresh();scrollTo(0,0);break;
  case'hqall':S.hq.open=hqList();S.pdfTip=false;refresh();scrollTo(0,0);break;
- case'hqgo':{const n=b.dataset.n,k=b.dataset.k,ds=S.hrDate||today(),o=k==='qa'?hqAbs().filter(x=>x.n===n):[{kind:'ql',n,from:ds,to:ds}];if(!o.length)break;pushNav();S.hqGo={k,m:null,n:0,open:o,src:1};S.tab='hrq';mount();scrollTo(0,0);break}
+ case'hqgo':{const n=b.dataset.n,ds=S.hrDate||today();if(b.dataset.k==='ql'){hqOpen('ql',[{kind:'ql',n,from:ds,to:ds}]);break}S.hqP=S.hqP&&S.hqP.n===n?null:{n,d:{}};if(!S.hqP){refresh();break}const L=hqDays();if(L.length===1)hqOpen('qa',hqGrp(n,L));else refresh();break}
+ case'hqday':{const P=S.hqP.d,d=b.dataset.d;if(P[d])delete P[d];else P[d]=1;refresh();break}
+ case'hqdall':{const L=hqDays(),P=S.hqP;P.d=L.every(r=>P.d[r.d])?{}:Object.fromEntries(L.map(r=>[r.d,1]));refresh();break}
+ case'hqpx':S.hqP=null;refresh();break;
+ case'hqrun':hqOpen('qa',hqGrp(S.hqP.n,hqDays().filter(r=>S.hqP.d[r.d])));break;
  case'hqback':S.hq.open=null;S.pdfTip=false;refresh();break;
  case'fucell':if(S.fuPick)fuFlip([[b.dataset.p,c]]);else{S.fuSure=null;S.fuSel={p:b.dataset.p,c:c};fuRef()}break;
  case'furow':fuFlip(fuCells(S.fuD).filter(x=>x[1]===c));break;
