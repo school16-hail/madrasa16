@@ -268,7 +268,7 @@ a.fuab{text-decoration:none}.fusheet{max-height:92vh;overflow-y:auto}
 @media print{.fug .fut td,.fug .fut th{padding:2.5px 4px;font-size:12px}.fug .fut tr{break-inside:avoid}.fudim,.fusheet{display:none!important}}
 
 .hqh{display:flex;justify-content:space-between;align-items:flex-start;line-height:1.7;font-weight:700}.hqh>div{text-align:center}.hqh img{width:110px}.hrf .hqc{text-align:center}.hqa h2{margin:2px 0 8px;font-size:20px}.hrf .hqb{text-align:center;font-weight:700;border:1px solid #ccc;padding:4px}.hq3{display:flex;justify-content:space-between;font-size:14px;padding-inline-end:12%}.hqa .hrq th{background:#E3E7EC!important;color:#14203a!important;border:1px solid #333}.hqa .hrq td{border:1px solid #333}.hrf h4.hqr{color:#8B1A1A}
-@media print{#ver{display:none!important}html,body{min-height:0!important;background:#fff!important}.hqa{color:#000}.hqa p{line-height:1.7;margin:3px 0}.hqa .dots{height:22px}.hqa h4{margin:6px 0 0}}
+@media print{.sps,.sps div{break-inside:avoid}.rep table.elt{break-inside:auto!important}.rep table.elt thead{display:table-header-group}#ver{display:none!important}html,body{min-height:0!important;background:#fff!important}.hqa{color:#000}.hqa p{line-height:1.7;margin:3px 0}.hqa .dots{height:22px}.hqa h4{margin:6px 0 0}}
 </style>
 </head>
 <body>
@@ -282,7 +282,7 @@ a.fuab{text-decoration:none}.fusheet{max-height:92vh;overflow-y:auto}
  <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="view"></main>
-<div id="ver">نسخة التطبيق 56</div>
+<div id="ver">نسخة التطبيق 57</div>
 <datalist id="stl"></datalist>
 <div class="toast" id="toast"></div>
 <script>
@@ -591,12 +591,12 @@ function repExc(R){const rs=R.rows.filter(x=>!R.cls||x[2]===R.cls),cl=R.cls?[R.c
 
 /* ---------- التعليم الإلكتروني ---------- */
 const SUP='دعم فني';
-const EL_DAILY=['متابعة تحضير المعلمات','ربط طلاب بالفصول','إعلان','طباعة تقارير','خدمات متفرقة'];
+const EL_DAILY=['متابعة تحضير المعلمات','ربط طلاب بالفصول','إسناد مهام','إعلان','طباعة تقارير','خدمات متفرقة'];
 const EL_SUP=['تعديل كلمة مرور','إرسال بريد إلكتروني','تعديل بريد إلكتروني','رفع بلاغ','إرسال رابط المنصة','إرسال دليل أو شرح'];
-const EL_YEAR=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي'];
-const ELM=['متابعة تحضير المعلمات','ربط طلاب بالفصول','إعلان','تعديل وقت الجدول الدراسي',SUP,'طباعة تقارير','خدمات متفرقة'];
-const ELMW={'متابعة تحضير المعلمات':10,'ربط طلاب بالفصول':10,'إعلان':26,'تعديل وقت الجدول الدراسي':9,'دعم فني':15,'طباعة تقارير':11,'خدمات متفرقة':14};
-const ELY=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','ربط طلاب بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي',SUP,'طباعة تقارير','خدمات متفرقة'];
+const EL_YEAR=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي','إعداد جدول الاختبارات'];
+const ELM=['متابعة تحضير المعلمات','ربط طلاب بالفصول','إسناد مهام','إعلان','تعديل وقت الجدول الدراسي',SUP,'طباعة تقارير','خدمات متفرقة'];
+const ELMW={'متابعة تحضير المعلمات':12,'ربط طلاب بالفصول':9,'إسناد مهام':9,'إعلان':20,'تعديل وقت الجدول الدراسي':8,'دعم فني':14,'طباعة تقارير':10,'خدمات متفرقة':13};
+const ELY=['إسناد المواد للمعلمات','ربط المعلمات بالفصول','ربط طلاب بالفصول','تثبيت رائدة فصل','إدخال الجدول المدرسي','تعديل الجدول','تعديل وقت الجدول الدراسي','إعداد جدول الاختبارات',SUP,'طباعة تقارير','خدمات متفرقة'];
 const ELALL=[...EL_DAILY,SUP,...EL_YEAR];
 const HDR={'تعديل وقت الجدول الدراسي':'تعديل توقيت'};
 const SUPS={'تعديل كلمة مرور':'كلمة مرور','إرسال بريد إلكتروني':'إرسال بريد','تعديل بريد إلكتروني':'تعديل بريد','رفع بلاغ':'بلاغ','إرسال رابط المنصة':'رابط المنصة','إرسال دليل أو شرح':'دليل/شرح'};
@@ -632,8 +632,8 @@ async function elSave(b){const L=elDayList(),W=S.elW,add=[],del=[];
  EL_SUP.forEach(s=>{const sv=L.filter(x=>x.t===SUP&&x.s===s),want=W.sup[s];for(let i=sv.length;i<want;i++)add.push({t:SUP,s,n:s==='إرسال دليل أو شرح'?(W.notes['sup-guide']||''):''});sv.slice(want).forEach(x=>del.push(x.id))});
  b.disabled=true;const r=monthRange(S.elDate||today());
  try{S.elD=fixRows(await run('elSync',S.u,S.p,S.elDate||today(),add,del,r.from,r.to));elInit();toast('تم حفظ مهام اليوم ✓');refresh()}catch(e){b.disabled=false;toast(emsg(e))}}
-function gMonths(){const out=[];const d=new Date();for(let i=0;i<12;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(ymd(x))}return out}
-function elRepStatic(){const ms=gMonths();
+function elMonths(){const out=[];const d=new Date();for(let i=0;i<12;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(ymd(x))}return out}
+function elRepStatic(){const ms=elMonths();
  return`<h2 class="noprint">البيانات والتقارير</h2><div class="card noprint"><div class="rcard">
  <label>نوع التقرير<select id="elty"><option value="m">بيان الأعمال المنفذة (شهري)</option><option value="y">بيان ربط المعلمات والطالبات بالفصول (فصلي)</option><option value="a">تقرير إنجاز للملف (أرقام فقط)</option></select></label>
  <label id="elmow">الشهر<select id="elmo">${ms.map(m=>{const d=pd(m);return`<option value="${m}">شهر ${d.getMonth()+1} / ${d.getFullYear()}م</option>`}).join('')}</select></label>
